@@ -1,0 +1,289 @@
+{
+  "id": "afib_rvr",
+  "version": "1.0.0",
+  "title": "Rung Nhĩ Đáp Ứng Thất Nhanh (AFib with RVR)",
+  "subtitle": "Kiểm soát tần số · Diễn tiến tụt huyết áp · Sốc điện đồng bộ & Chống đông",
+  "description": "Người bệnh nam 70 tuổi tăng huyết áp, nhập cấp cứu vì hồi hộp, khó thở nhẹ, nhịp tim nhanh không đều ~158 l/p. Thực hành kiểm soát tần số an toàn, nhận diện chuyển trạng thái không ổn định cần sốc điện đồng bộ và chiến lược chống đông ngừa đột quỵ.",
+  "difficulty": "Intermediate",
+  "estimatedMinutes": 5,
+  "tags": ["ACLS", "AFib", "RVR", "Cardioversion", "Anticoagulation"],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "category": "Tầng 1 · Tiếp nhận",
+      "title": "Rung nhĩ đáp ứng thất nhanh — Huyết động còn ổn định",
+      "scene": "bradycardia",
+      "statusBadge": "NHỊP NHANH KHÔNG ĐỀU",
+      "statusColor": "amber",
+      "vitals": {
+        "hr": 158,
+        "bp": "124/78",
+        "spo2": 95,
+        "ecg": "afib_rvr",
+        "ecgLabel": "Rung nhĩ đáp ứng thất nhanh (~158 bpm, không đều)",
+        "pacer": null
+      },
+      "clinicalText": "Nam 70 tuổi tăng huyết áp, hồi hộp, khó thở nhẹ từ 3 ngày nay, còn tỉnh, không đau ngực. Xử trí đầu tiên?",
+      "prompt": "Người bệnh tỉnh táo, HA 124/78 mmHg, khởi phát 3 ngày nay, monitor hiện nhịp nhanh phức bộ hẹp không đều ~158 l/p. Xử trí đầu tiên?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa xử trí",
+        "tag": "suboptimal",
+        "points": -10,
+        "next": "afib_unstable",
+        "feedback": "Tần số thất quá nhanh kéo dài làm giảm đổ đầy thất và người bệnh bắt đầu tụt huyết áp!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Kiểm soát tần số thất (Diltiazem IV hoặc Metoprolol IV) + tìm nguyên nhân kích phát",
+          "tag": "optimal",
+          "points": 25,
+          "next": "afib_unstable",
+          "feedback": "Đúng chuẩn! Với AFib RVR ổn định khởi phát > 48 giờ, ưu tiên kiểm soát tần số thất (rate control) và không sốc chuyển nhịp ngay nếu chưa loại trừ huyết khối nhĩ trái. Tuy nhiên vài phút sau huyết động bất ngờ tụt xuống!"
+        },
+        {
+          "id": "B",
+          "label": "Sốc điện chuyển nhịp ngay dù huyết động ổn định và đã khởi phát 3 ngày",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "shock": true,
+          "feedback": "Nguy cơ đột quỵ thuyên tắc mạch cao! Rung nhĩ > 48 giờ huyết động ổn định không được sốc chuyển nhịp nếu chưa chống đông đủ 3 tuần hoặc siêu âm thực quản (TEE) loại trừ huyết khối."
+        },
+        {
+          "id": "C",
+          "label": "Tiêm nhanh Adenosine 12 mg IV để cắt cơn rung nhĩ",
+          "tag": "suboptimal",
+          "points": -10,
+          "next": "afib_unstable",
+          "feedback": "Adenosine không cắt được rung nhĩ và chỉ làm chậm dẫn truyền thoáng qua vài giây!"
+        },
+        {
+          "id": "D",
+          "label": "Sốc điện không đồng bộ (Defib 200J) ngay lập tức",
+          "tag": "critical",
+          "points": -30,
+          "next": "afib_vf_complication",
+          "shock": true,
+          "feedback": "Sai nghiêm trọng! Sốc không đồng bộ trúng pha dễ tổn thương đã kích phát rung thất mất mạch!"
+        }
+      ]
+    },
+    "afib_unstable": {
+      "category": "Tầng 2 · Chuyển trạng thái không ổn định",
+      "title": "Huyết động xấu đi — Đau ngực, phù phổi nhẹ, HA tụt 74/46!",
+      "scene": "pacing",
+      "statusBadge": "KHÔNG ỔN ĐỊNH",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 168,
+        "bp": "74/46",
+        "spo2": 88,
+        "ecg": "afib_rvr",
+        "ecgLabel": "Rung nhĩ đáp ứng thất rất nhanh · Sốc tụt áp",
+        "pacer": null
+      },
+      "clinicalText": "Người bệnh đột ngột khó thở tăng, đau thắt ngực, vã mồ hôi, lơ mơ, huyết áp tụt 74/46 mmHg. Xử trí ngay?",
+      "prompt": "Người bệnh chuyển sang không ổn định (đau ngực, lơ mơ, HA 74/46 mmHg) do nhịp quá nhanh. Xử trí tức thì?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa chuyển nhịp",
+        "tag": "critical",
+        "points": -25,
+        "next": "outcome_failed",
+        "feedback": "Chậm xử trí trên nền tụt huyết áp và thiếu máu cơ tim dẫn đến sốc tim không hồi phục."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Sốc điện đồng bộ (Synchronized Cardioversion 120–200J biphasic) ngay lập tức",
+          "tag": "optimal",
+          "points": 25,
+          "next": "afib_stabilized",
+          "shock": true,
+          "feedback": "Chính xác! Khi rung nhĩ đáp ứng thất nhanh gây rối loạn huyết động nặng (tụt áp, đau ngực, lơ mơ, phù phổi), ưu tiên hàng đầu là sốc điện đồng bộ ngay (kèm chống đông sớm nhất có thể)."
+        },
+        {
+          "id": "B",
+          "label": "Tiêm thêm liều cao Metoprolol IV để ép nhịp xuống",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Chẹn beta IV khi HA đang 74/46 mmHg làm tụt huyết áp trầm trọng và gây ngưng tim!"
+        },
+        {
+          "id": "C",
+          "label": "Hoãn sốc điện, chờ làm siêu âm tim qua thực quản (TEE) ngày mai",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Khi huyết động không ổn định đe dọa tính mạng, KHÔNG được trì hoãn sốc điện đồng bộ để chờ TEE!"
+        },
+        {
+          "id": "D",
+          "label": "Sốc điện không đồng bộ (Defib 200J)",
+          "tag": "critical",
+          "points": -25,
+          "next": "afib_vf_complication",
+          "shock": true,
+          "feedback": "Quên bật chế độ SYNC làm xung điện đánh trúng đỉnh sóng T và kích phát rung thất!"
+        }
+      ]
+    },
+    "afib_vf_complication": {
+      "category": "Tầng 2b · Biến chứng Code Blue",
+      "title": "Biến chứng: Sốc không đồng bộ gây Rung thất mất mạch!",
+      "scene": "arrest",
+      "statusBadge": "RUNG THẤT · CPR",
+      "statusColor": "red",
+      "cprActive": true,
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 64,
+        "ecg": "vf",
+        "ecgLabel": "Rung thất do hiện tượng R-on-T",
+        "pacer": null
+      },
+      "clinicalText": "Sau cú sốc, người bệnh đột ngột mất ý thức, ngưng thở, không bắt được mạch cảnh! Đảo ngược ngay!",
+      "prompt": "Cú sốc không đồng bộ đã kích phát rung thất (R-on-T). Thao tác đảo ngược ngay?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa phá rung",
+        "tag": "critical",
+        "points": -30,
+        "next": "outcome_failed",
+        "feedback": "Chậm phá rung trong rung thất khiến hồi sức thất bại."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Phá rung không đồng bộ (Defib 200J) + CPR chất lượng cao ngay",
+          "tag": "optimal",
+          "points": 30,
+          "next": "afib_stabilized",
+          "shock": true,
+          "feedback": "Đảo ngược thành công! Phá rung kịp thời kết hợp CPR đã tái lập tuần hoàn và đưa người bệnh ra khỏi nguy kịch!"
+        },
+        {
+          "id": "B",
+          "label": "Bật lại chế độ SYNC để sốc lại",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Chế độ SYNC không bắt được sóng R trên rung thất nên máy không phát xung!"
+        },
+        {
+          "id": "C",
+          "label": "Tiêm Diltiazem IV để làm chậm nhịp",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Diltiazem không có tác dụng trong rung thất mất mạch."
+        },
+        {
+          "id": "D",
+          "label": "Chỉ bóp bóng oxy và theo dõi",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Không phá rung và ép tim thì không thể cứu người bệnh khỏi rung thất."
+        }
+      ]
+    },
+    "afib_stabilized": {
+      "category": "Tầng 3 · Chăm sóc sau ổn định",
+      "title": "Huyết động đã ổn định — Chiến lược phòng đột quỵ & theo dõi",
+      "scene": "pacing",
+      "statusBadge": "ĐÃ ỔN ĐỊNH",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 84,
+        "bp": "118/74",
+        "spo2": 97,
+        "ecg": "afib_controlled",
+        "ecgLabel": "Tần số thất kiểm soát tốt ~84 bpm",
+        "pacer": null
+      },
+      "clinicalText": "Người bệnh tỉnh táo trở lại, hết đau ngực, huyết áp 118/74 mmHg. Bước quan trọng tiếp theo để ngừa biến chứng?",
+      "prompt": "Huyết động đã ổn định sau xử trí cấp cứu ở người bệnh nam 70 tuổi tăng huyết áp. Bước quan trọng tiếp theo?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa đánh giá chống đông",
+        "tag": "suboptimal",
+        "points": -5,
+        "next": "outcome_saved",
+        "feedback": "Cần khởi động chống đông sớm (Heparin/DOAC) theo thang điểm CHA₂DS₂-VASc và tầm soát nguyên nhân nền (tuyến giáp, điện giải, nhiễm trùng)."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Khởi động chống đông (Heparin/DOAC) theo CHA₂DS₂-VASc + tìm nguyên nhân nền (TSH, điện giải, siêu âm tim)",
+          "tag": "optimal",
+          "points": 25,
+          "next": "outcome_saved",
+          "feedback": "Hoàn hảo! Người bệnh 70 tuổi có tăng huyết áp (CHA₂DS₂-VASc ≥ 2) bắt buộc dùng chống đông ngừa đột quỵ và tầm soát nguyên nhân kích phát rung nhĩ."
+        },
+        {
+          "id": "B",
+          "label": "Chỉ kê Aspirin đơn thuần thay cho thuốc chống đông",
+          "tag": "suboptimal",
+          "points": -10,
+          "next": "outcome_saved",
+          "feedback": "Aspirin đơn thuần không đủ bảo vệ ngừa đột quỵ trong rung nhĩ nguy cơ cao (CHA₂DS₂-VASc ≥ 2)."
+        },
+        {
+          "id": "C",
+          "label": "Không cần chống đông vì huyết áp đã ổn định",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Bỏ quên chống đông sau sốc chuyển nhịp rung nhĩ > 48 giờ dẫn đến đột quỵ thuyên tắc não nặng!"
+        },
+        {
+          "id": "D",
+          "label": "Cho xuất viện ngay không cần theo dõi thêm",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Người bệnh vừa trải qua biến cố tụt huyết áp/chuyển nhịp khẩn cấp cần được theo dõi và chỉnh phác đồ nội trú."
+        }
+      ]
+    },
+    "outcome_saved": {
+      "end": true,
+      "success": true,
+      "title": "Kiểm soát thành công Rung nhĩ đáp ứng thất nhanh!",
+      "scene": "stable",
+      "statusBadge": "HOÀN TẤT · HR 84",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 84,
+        "bp": "120/76",
+        "spo2": 98,
+        "ecg": "afib_controlled",
+        "ecgLabel": "Tần số thất ổn định ~84 bpm",
+        "pacer": null
+      },
+      "summary": "Người bệnh tỉnh táo, hết khó thở, tần số tim kiểm soát tốt 84 l/p, HA 120/76 mmHg và đã được bảo vệ chống đông ngừa đột quỵ theo đúng phác đồ!"
+    },
+    "outcome_failed": {
+      "end": true,
+      "success": false,
+      "title": "Biến chứng nặng — Cần xem lại phác đồ AFib RVR",
+      "scene": "arrest",
+      "statusBadge": "THẤT BẠI",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 0,
+        "ecg": "asystole",
+        "ecgLabel": "Đường đẳng điện kéo dài",
+        "pacer": null
+      },
+      "summary": "Quyết định chưa phù hợp (bỏ qua sốc đồng bộ khi tụt áp, sốc sai chế độ hoặc quên chống đông) đã gây biến chứng nặng. Hãy thử lại nhánh tối ưu!"
+    }
+  }
+}

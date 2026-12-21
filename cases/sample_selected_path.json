@@ -1,0 +1,74 @@
+{
+  "case_id": "bradycardia_chb",
+  "case_file": "cases/bradycardia_chb.json",
+  "outcome": "outcome_saved",
+  "success": true,
+  "score": 160,
+  "rescued_from_arrest": false,
+  "exported_at": "2026-12-21T18:45:00+07:00",
+  "path": [
+    {
+      "node": "start",
+      "choice": "A",
+      "label": "Atropine 1 mg IV",
+      "tag": "optimal",
+      "points": 20,
+      "shock": false,
+      "next": "atropine_failed"
+    },
+    {
+      "node": "atropine_failed",
+      "choice": "A",
+      "label": "Tạo nhịp qua da (TCP) ngay",
+      "tag": "optimal",
+      "points": 25,
+      "shock": false,
+      "next": "pacing_no_capture"
+    },
+    {
+      "node": "pacing_no_capture",
+      "choice": "A",
+      "label": "Tăng cường độ dòng điện (mA) đến khi bắt nhịp",
+      "tag": "optimal",
+      "points": 25,
+      "shock": false,
+      "next": "pacing_captured"
+    },
+    {
+      "node": "pacing_captured",
+      "choice": "A",
+      "label": "Bắt mạch (cảnh/bẹn) đối chiếu từng nhịp",
+      "tag": "optimal",
+      "points": 20,
+      "shock": false,
+      "next": "pacing_loss_capture"
+    },
+    {
+      "node": "pacing_loss_capture",
+      "choice": "A",
+      "label": "Kiểm tra pad/tăng dòng + Epinephrine 2–10 mcg/phút",
+      "tag": "optimal",
+      "points": 25,
+      "shock": false,
+      "next": "check_causes"
+    },
+    {
+      "node": "check_causes",
+      "choice": "A",
+      "label": "Thiếu máu, hạ oxy, tăng K+, thuốc (BB/CCB/Digoxin)",
+      "tag": "optimal",
+      "points": 20,
+      "shock": false,
+      "next": "long_term"
+    },
+    {
+      "node": "long_term",
+      "choice": "A",
+      "label": "Đặt máy tạo nhịp vĩnh viễn (Permanent Pacemaker)",
+      "tag": "optimal",
+      "points": 25,
+      "shock": false,
+      "next": "outcome_saved"
+    }
+  ]
+}

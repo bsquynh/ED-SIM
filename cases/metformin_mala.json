@@ -1,0 +1,165 @@
+{
+  "id": "metformin_mala",
+  "version": "1.0.0",
+  "title": "Ngộ Độc Metformin — Toan Lactic Nặng (MALA)",
+  "subtitle": "Suy thận cấp + Metformin · Lactate 16.5 mmol/L · pH 6.98 · Lọc máu cấp cứu",
+  "description": "Người bệnh nữ 68 tuổi đái tháo đường type 2 đang uống Metformin, tiêu chảy mất nước 3 ngày gây suy thận cấp (Creatinine 480 µmol/L), lơ mơ, thở nhanh sâu, pH 6.98, Lactate 16.5 mmol/L, HA 82/50 mmHg.",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 5,
+  "tags": ["Toxicology", "Metformin", "Lactic Acidosis", "Dialysis"],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "category": "Tầng 1 · Hồi sức ban đầu & Nhận diện MALA",
+      "title": "Toan lactic rất nặng (pH 6.98, Lactate 16.5 mmol/L) trên nền dùng Metformin + suy thận cấp",
+      "scene": "bradycardia",
+      "statusBadge": "TOAN LACTIC NẶNG",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 120,
+        "bp": "82/50",
+        "spo2": 94,
+        "ecg": "sinus_tachy",
+        "ecgLabel": "Nhịp nhanh xoang 120 bpm · Sốc toan chuyển hóa",
+        "pacer": null
+      },
+      "clinicalText": "Nữ 68 tuổi uống Metformin, tiêu chảy 3 ngày, lơ mơ, pH 6.98, Lactate 16.5 mmol/L, Creatinine 480 µmol/L. Bước đầu tiên?",
+      "prompt": "Người bệnh uống Metformin có suy thận cấp, pH 6.98, Lactate 16.5 mmol/L, HA 82/50 mmHg. Hồi sức ban đầu?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa hồi sức",
+        "tag": "critical",
+        "points": -25,
+        "next": "mala_dialysis",
+        "feedback": "Toan lactic nặng kèm tụt huyết áp diễn tiến rất nhanh sang sốc kháng trị và ngưng tim!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Ngừng ngay Metformin + hồi sức dịch tinh thể & Norepinephrine giữ MAP ≥ 65 mmHg + báo lọc máu cấp cứu ngay",
+          "tag": "optimal",
+          "points": 25,
+          "next": "mala_dialysis",
+          "feedback": "Chuẩn EXTRIP! Ngừng Metformin, ổn định huyết động (MAP ≥ 65 mmHg) và kích hoạt sớm lọc máu cấp cứu là chìa khóa sống còn trong MALA."
+        },
+        {
+          "id": "B",
+          "label": "Tiếp tục cho uống Metformin để kiểm soát đường huyết, chỉ truyền dịch nhỏ giọt",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Tiếp tục Metformin khi đang suy thận cấp và toan lactic nặng dẫn đến tử vong!"
+        },
+        {
+          "id": "C",
+          "label": "Chờ cấy máu 48 giờ xem có nhiễm trùng huyết không rồi mới xử trí toan",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "pH 6.98 và Lactate 16.5 mmol/L đe dọa ngưng tim trong vài giờ — không thể chờ đợi!"
+        },
+        {
+          "id": "D",
+          "label": "Cho uống thuốc chống tiêu chảy Loperamide và NSAID giảm đau",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "NSAID làm suy thận cấp nặng hơn và tăng tích tụ Metformin!"
+        }
+      ]
+    },
+    "mala_dialysis": {
+      "category": "Tầng 2 · Biện pháp loại bỏ Metformin triệt để",
+      "title": "Huyết áp tạm giữ 94/58 mmHg với vận mạch nhưng pH vẫn 7.02, Lactate 15.8 mmol/L",
+      "scene": "pacing",
+      "statusBadge": "LỌC MÁU CẤP CỨU",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 112,
+        "bp": "94/58",
+        "spo2": 96,
+        "ecg": "sinus_tachy",
+        "ecgLabel": "Nhịp nhanh xoang 112 bpm · Toan nặng kéo dài",
+        "pacer": null
+      },
+      "clinicalText": "Huyết áp đã giữ 94/58 mmHg nhờ vận mạch nhưng pH vẫn 7.02, Lactate 15.8 mmol/L, vô niệu. Biện pháp điều trị quyết định?",
+      "prompt": "MALA nặng có pH 7.02, Lactate 15.8 mmol/L và suy thận vô niệu. Biện pháp điều trị triệt để sống còn?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa lọc máu",
+        "tag": "critical",
+        "points": -25,
+        "next": "outcome_failed",
+        "feedback": "Không lọc máu để thải Metformin làm toan lactic kéo dài dẫn đến ngưng tim."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Lọc máu ngắt quãng cấp cứu (Intermittent Hemodialysis — hoặc CRRT nếu sốc quá nặng) để thải Metformin & chỉnh toan",
+          "tag": "optimal",
+          "points": 30,
+          "next": "outcome_saved",
+          "feedback": "Hoàn hảo! Theo khuyến cáo EXTRIP (Lactate > 20, pH ≤ 7.0, sốc hoặc suy thận), lọc máu cấp cứu (ưu tiên IHD) là biện pháp hiệu quả nhất thải trực tiếp Metformin và cứu sống người bệnh!"
+        },
+        {
+          "id": "B",
+          "label": "Không cần lọc máu, chỉ truyền Natri bicarbonate liên tục đến khi pH về 7.4",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Chỉ truyền Bicarbonate không thải được Metformin, lại gây quá tải dịch/tăng Natri nặng trên người bệnh vô niệu!"
+        },
+        {
+          "id": "C",
+          "label": "Tiêm Fomepizole IV làm thuốc giải độc đặc hiệu cho Metformin",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Metformin không có thuốc giải độc đặc hiệu (Fomepizole dùng cho Methanol/Ethylene glycol) — trụ cột điều trị là lọc máu!"
+        },
+        {
+          "id": "D",
+          "label": "Ngưng vận mạch và chỉ cho uống nước điện giải",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Ngưng vận mạch khi đang sốc toan nặng làm tụt áp và ngưng tim ngay lập tức!"
+        }
+      ]
+    },
+    "outcome_saved": {
+      "end": true,
+      "success": true,
+      "title": "Lọc máu cứu sống thành công ca Ngộ độc Metformin (MALA)!",
+      "scene": "stable",
+      "statusBadge": "HOÀN TẤT · HR 82",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 82,
+        "bp": "118/74",
+        "spo2": 98,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang đều 82 bpm · pH 7.36, Lactate giảm mạnh",
+        "pacer": null
+      },
+      "summary": "Nhờ nhận diện sớm MALA, ổn định huyết động và lọc máu cấp cứu thải Metformin kịp thời, pH và Lactate đã cải thiện ngoạn mục, người bệnh tỉnh táo an toàn!"
+    },
+    "outcome_failed": {
+      "end": true,
+      "success": false,
+      "title": "Hồi sức thất bại — Cần xem lại phác đồ MALA",
+      "scene": "arrest",
+      "statusBadge": "THẤT BẠI",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 0,
+        "ecg": "asystole",
+        "ecgLabel": "Đường đẳng điện kéo dài",
+        "pacer": null
+      },
+      "summary": "Bỏ qua lọc máu cấp cứu hoặc tiếp tục dùng thuốc độc thận/Metformin trong toan lactic nặng đã dẫn đến tử vong."
+    }
+  }
+}

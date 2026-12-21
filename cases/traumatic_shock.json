@@ -1,0 +1,285 @@
+{
+  "id": "traumatic_shock",
+  "version": "1.0.0",
+  "title": "Sốc Chấn Thương — Đa Chấn Thương Vỡ Khung Chậu",
+  "subtitle": "ATLS · Đai chậu · TXA trong 3 giờ · Truyền máu 1:1:1 & Kiểm soát tổn thương",
+  "description": "Người bệnh nam 26 tuổi tai nạn xe máy tốc độ cao, biến dạng khung chậu và đùi phải, da xanh tái, mạch 138 l/p, HA 72/44 mmHg. Thực hành hồi sức kiểm soát tổn thương (Damage Control Resuscitation).",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 5,
+  "tags": ["Trauma", "Shock", "ATLS", "TXA", "MTP"],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "category": "Tầng 1 · Kiểm soát chảy máu & Đường truyền",
+      "title": "Sốc mất máu độ III–IV sau tai nạn giao thông vỡ khung chậu",
+      "scene": "bradycardia",
+      "statusBadge": "SỐC MẤT MÁU",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 138,
+        "bp": "72/44",
+        "spo2": 92,
+        "ecg": "sinus_tachy",
+        "ecgLabel": "Nhịp nhanh xoang 138 bpm · Sốc mất máu",
+        "pacer": null
+      },
+      "clinicalText": "Nam 26 tuổi tai nạn xe máy, đau biến dạng khung chậu, da lạnh tái, vật vã, không chấn thương sọ não. Xử trí đầu tiên?",
+      "prompt": "Người bệnh đa chấn thương vỡ khung chậu, mạch 138 l/p, HA 72/44 mmHg, da lạnh tái. Ưu tiên xử trí đầu tiên?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa cầm máu",
+        "tag": "critical",
+        "points": -25,
+        "next": "trauma_arrest",
+        "feedback": "Mất máu ồ ạt từ khung chậu không được cố định kịp khiến người bệnh tụt sang ngưng tim!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Đặt đai cố định khung chậu (Pelvic Binder) + 2 đường truyền lớn + kích hoạt truyền máu khẩn (MTP 1:1:1)",
+          "tag": "optimal",
+          "points": 25,
+          "next": "trauma_txa",
+          "feedback": "Chuẩn ATLS! Cố định khung chậu giúp giảm thể tích khoang chậu để cầm máu tĩnh mạch, đồng thời kích hoạt truyền máu tỷ lệ 1:1:1 sớm."
+        },
+        {
+          "id": "B",
+          "label": "Đổ nhanh 4 lít NaCl 0.9% lạnh rồi chờ chụp CT toàn thân",
+          "tag": "critical",
+          "points": -25,
+          "next": "trauma_arrest",
+          "feedback": "Nguy hiểm! Truyền quá nhiều dịch tinh thể lạnh gây tam chứng tử vong (hạ thân nhiệt, toan chuyển hóa, pha loãng yếu tố đông máu) và tụt áp ngưng tim!"
+        },
+        {
+          "id": "C",
+          "label": "Đẩy ngay đi chụp X-quang và CT khung chậu trước khi hồi sức",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Tuyệt đối không đẩy người bệnh đang sốc HA 72/44 mmHg đi chụp CT trước khi ổn định huyết động!"
+        },
+        {
+          "id": "D",
+          "label": "Chỉ tiêm giảm đau Morphine IV và nâng cao chân",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Không kiểm soát chảy máu và không bù máu khiến người bệnh tử vong do sốc mất máu."
+        }
+      ]
+    },
+    "trauma_txa": {
+      "category": "Tầng 2 · Thuốc chống tiêu sợi huyết & Huyết áp mục tiêu",
+      "title": "Tai nạn xảy ra 45 phút trước — Hồi sức kiểm soát tổn thương",
+      "scene": "pacing",
+      "statusBadge": "HỒI SỨC MÁU",
+      "statusColor": "amber",
+      "vitals": {
+        "hr": 124,
+        "bp": "86/54",
+        "spo2": 95,
+        "ecg": "sinus_tachy",
+        "ecgLabel": "Nhịp nhanh xoang 124 bpm · Đang truyền máu",
+        "pacer": null
+      },
+      "clinicalText": "Đã cố định khung chậu và bắt đầu truyền máu, tai nạn xảy ra 45 phút trước, huyết áp lên 86/54 mmHg. Bước kế tiếp?",
+      "prompt": "Trong 3 giờ đầu sau chấn thương nặng, HA đang 86/54 mmHg (không CTSN). Kết hợp thuốc và mục tiêu HA thế nào?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa dùng TXA",
+        "tag": "suboptimal",
+        "points": -5,
+        "next": "trauma_definitive",
+        "feedback": "Cần dùng Tranexamic acid (TXA) sớm trong 3 giờ đầu và giữ ấm chống hạ thân nhiệt."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Tiêm Tranexamic acid (TXA) 1 g IV trong 10 phút + giữ ấm + giữ HA tâm thu 80–90 mmHg (Permissive Hypotension)",
+          "tag": "optimal",
+          "points": 25,
+          "next": "trauma_definitive",
+          "feedback": "Xuất sắc! TXA 1 g IV trong 3 giờ đầu giảm rõ tỷ lệ tử vong do xuất huyết (CRASH-2), kết hợp giữ ấm và hạ huyết áp cho phép tránh bung cục máu đông."
+        },
+        {
+          "id": "B",
+          "label": "Truyền vận mạch liều cao đẩy HA tâm thu lên trên 150 mmHg ngay",
+          "tag": "critical",
+          "points": -25,
+          "next": "trauma_arrest",
+          "feedback": "Đẩy HA quá cao khi chưa cầm máu triệt để làm bung cục máu đông và xuất huyết ồ ạt trở lại!"
+        },
+        {
+          "id": "C",
+          "label": "Tiêm Heparin dự phòng huyết khối tĩnh mạch sâu ngay lập tức",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Chống chỉ định tuyệt đối kháng đông khi đang xuất huyết hoạt động!"
+        },
+        {
+          "id": "D",
+          "label": "Chỉ truyền hồng cầu lắng, không cần huyết tương tươi hay tiểu cầu",
+          "tag": "suboptimal",
+          "points": -10,
+          "next": "trauma_definitive",
+          "feedback": "Truyền máu khối lượng lớn thiếu huyết tương/tiểu cầu gây rối loạn đông máu nặng."
+        }
+      ]
+    },
+    "trauma_arrest": {
+      "category": "Tầng 2b · Biến chứng Code Blue",
+      "title": "Biến chứng: Ngưng tim do mất máu khối lượng lớn!",
+      "scene": "arrest",
+      "statusBadge": "NGƯNG TIM CHẤN THƯƠNG",
+      "statusColor": "red",
+      "cprActive": true,
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 64,
+        "ecg": "asystole",
+        "ecgLabel": "Mất mạch do giảm thể tích nặng",
+        "pacer": null
+      },
+      "clinicalText": "Người bệnh đột ngột mất ý thức, ngưng thở, mất mạch cảnh do tụt thể tích nặng! Xử trí đảo ngược ngay!",
+      "prompt": "Ngưng tim chấn thương do mất máu nặng. Nguyên tắc cứu nguy ưu tiên?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa hồi sức",
+        "tag": "critical",
+        "points": -30,
+        "next": "outcome_failed",
+        "feedback": "Chậm bù thể tích máu và kiểm soát chảy máu làm hồi sức thất bại."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "CPR + đổ máu khẩn áp lực cao (1:1:1) + cố định chậu/cầm máu + loại trừ tràn khí màng phổi áp lực",
+          "tag": "optimal",
+          "points": 30,
+          "next": "trauma_definitive",
+          "feedback": "Cứu nguy thành công! Trong ngưng tim chấn thương, song song với CPR phải giải quyết ngay nguyên nhân đảo ngược (mất máu ồ ạt, tràn khí màng phổi áp lực, chèn ép tim)."
+        },
+        {
+          "id": "B",
+          "label": "Sốc điện không đồng bộ 200J liên tiếp",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "shock": true,
+          "feedback": "Vô tâm thu / PEA do mất máu không có chỉ định sốc điện!"
+        },
+        {
+          "id": "C",
+          "label": "Chỉ tiêm Atropine và chờ xét nghiệm đông máu",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Atropine không giải quyết được tình trạng tim rỗng do mất máu."
+        },
+        {
+          "id": "D",
+          "label": "Ngưng truyền máu vì sợ quá tải dịch",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Người bệnh đang ngưng tim vì thiếu máu nặng!"
+        }
+      ]
+    },
+    "trauma_definitive": {
+      "category": "Tầng 3 · Cầm máu triệt để",
+      "title": "Siêu âm eFAST âm tính ổ bụng — Chảy máu động mạch chậu",
+      "scene": "pacing",
+      "statusBadge": "CẦM MÁU TRIỆT ĐỂ",
+      "statusColor": "cyan",
+      "vitals": {
+        "hr": 108,
+        "bp": "92/58",
+        "spo2": 97,
+        "ecg": "sinus_tachy",
+        "ecgLabel": "Nhịp nhanh xoang 108 bpm · Đáp ứng một phần",
+        "pacer": null
+      },
+      "clinicalText": "eFAST ổ bụng âm tính nhưng khung chậu vẫn chảy máu rỉ rả cần truyền máu liên tục. Hướng xử trí triệt để?",
+      "prompt": "Người bệnh vỡ khung chậu chảy máu động mạch, eFAST ổ bụng âm tính. Bước cầm máu triệt để?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa can thiệp",
+        "tag": "suboptimal",
+        "points": -10,
+        "next": "outcome_saved",
+        "feedback": "Cần phối hợp can thiệp mạch nút động mạch chậu hoặc phẫu thuật nhét gạc ngoài phúc mạc."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Chuyển can thiệp mạch chụp & nút mạch chậu cầm máu (hoặc phẫu thuật kiểm soát tổn thương)",
+          "tag": "optimal",
+          "points": 25,
+          "next": "outcome_saved",
+          "feedback": "Hoàn hảo! Nút mạch động mạch chậu (Angioembolization) hoặc nhét gạc cầm máu giải quyết triệt để nguồn chảy máu vỡ khung chậu."
+        },
+        {
+          "id": "B",
+          "label": "Tháo bỏ đai khung chậu và chuyển về khoa chấn thương chờ mổ phiên ngày mai",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Tháo đai chậu làm chảy máu bùng phát trở lại và gây tử vong!"
+        },
+        {
+          "id": "C",
+          "label": "Ngưng truyền máu, chỉ theo dõi sinh hiệu mỗi 4 giờ",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Chảy máu động mạch chậu không tự cầm được nếu không can thiệp."
+        },
+        {
+          "id": "D",
+          "label": "Chỉ bó bột chân và cho giảm đau",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Không xử lý nguồn xuất huyết khung chậu đe dọa tính mạng."
+        }
+      ]
+    },
+    "outcome_saved": {
+      "end": true,
+      "success": true,
+      "title": "Kiểm soát sốc chấn thương thành công — Người bệnh ổn định!",
+      "scene": "stable",
+      "statusBadge": "HOÀN TẤT · HR 86",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 86,
+        "bp": "114/72",
+        "spo2": 98,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang đều 86 bpm ổn định",
+        "pacer": null
+      },
+      "summary": "Nhờ cố định khung chậu, truyền máu tỷ lệ 1:1:1, dùng TXA sớm và nút mạch cầm máu kịp thời, người bệnh đã vượt qua sốc mất máu an toàn!"
+    },
+    "outcome_failed": {
+      "end": true,
+      "success": false,
+      "title": "Hồi sức thất bại — Cần xem lại phác đồ Sốc chấn thương",
+      "scene": "arrest",
+      "statusBadge": "THẤT BẠI",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 0,
+        "ecg": "asystole",
+        "ecgLabel": "Đường đẳng điện kéo dài",
+        "pacer": null
+      },
+      "summary": "Trì hoãn kiểm soát chảy máu, đổ quá nhiều dịch tinh thể lạnh hoặc đẩy đi CT khi đang sốc đã dẫn đến tử vong."
+    }
+  }
+}

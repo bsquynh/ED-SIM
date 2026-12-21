@@ -1,0 +1,285 @@
+{
+  "id": "hyperkalemia_crisis",
+  "version": "1.0.0",
+  "title": "Tăng Kali Máu Nặng Đe Dọa Ngưng Tim",
+  "subtitle": "Calcium IV ổn định màng tim · Insulin + Glucose · Lọc máu cấp cứu",
+  "description": "Người bệnh nam 64 tuổi bệnh thận mạn giai đoạn cuối bỏ lọc máu 4 ngày, nhập cấp cứu vì yếu tứ chi, mạch chậm 44 l/p, sóng QRS dãn rộng và T cao nhọn, K+ 7.4 mmol/L. Thực hành 3 trụ cột cấp cứu tăng Kali máu nặng.",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 5,
+  "tags": ["Emergency", "Hyperkalemia", "Calcium", "Insulin", "Dialysis"],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "category": "Tầng 1 · Bảo vệ màng tế bào cơ tim",
+      "title": "Tăng Kali máu nặng (K+ 7.4 mmol/L) có biến đổi điện tim nặng",
+      "scene": "bradycardia",
+      "statusBadge": "BIẾN ĐỔI ECG NẶNG",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 44,
+        "bp": "94/58",
+        "spo2": 95,
+        "ecg": "hyperkalemia",
+        "ecgLabel": "QRS dãn rộng + Sóng T cao nhọn đối xứng",
+        "pacer": null
+      },
+      "clinicalText": "Nam 64 tuổi suy thận mạn bỏ lọc máu 4 ngày, yếu hai chân, xét nghiệm nhanh K+ 7.4 mmol/L. Mũi tiêm đầu tiên?",
+      "prompt": "Người bệnh suy thận mạn bỏ lọc máu, K+ 7.4 mmol/L, monitor có sóng T cao nhọn và QRS dãn rộng. Thuốc tiêm ĐẦU TIÊN ngay lập tức?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa bảo vệ màng tim",
+        "tag": "critical",
+        "points": -25,
+        "next": "hyperk_arrest",
+        "feedback": "Không bảo vệ màng tế bào cơ tim kịp thời làm QRS dãn rộng thành sóng hình sin và ngưng tim!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Tiêm tĩnh mạch chậm Calcium gluconate 10% 10 mL (1 g) trong 2–3 phút",
+          "tag": "optimal",
+          "points": 25,
+          "next": "hyperk_shift",
+          "feedback": "Chuẩn mực! Calcium IV tác dụng trong 1–3 phút giúp ổn định điện thế màng tế bào cơ tim, ngăn chặn tức thì nguy cơ ngưng tim do tăng Kali máu."
+        },
+        {
+          "id": "B",
+          "label": "Cho uống nhựa trao đổi ion (Kayexalate) và chờ 4 giờ sau thử lại",
+          "tag": "critical",
+          "points": -30,
+          "next": "hyperk_arrest",
+          "feedback": "Nhựa trao đổi ion khởi phát rất chậm nhiều giờ — bỏ qua Calcium IV khiến người bệnh đột ngột ngưng tim!"
+        },
+        {
+          "id": "C",
+          "label": "Truyền nhanh Kali Clorua pha loãng để ổn định nhịp",
+          "tag": "critical",
+          "points": -35,
+          "next": "outcome_failed",
+          "feedback": "Chống chỉ định tuyệt đối! Truyền thêm Kali trên nền K+ 7.4 mmol/L gây vô tâm thu tức thì!"
+        },
+        {
+          "id": "D",
+          "label": "Chỉ tiêm Insulin thường mà quên pha kèm Glucose và chưa cho Calcium",
+          "tag": "suboptimal",
+          "points": -15,
+          "next": "hyperk_arrest",
+          "feedback": "Insulin mất 15–30 phút mới hạ Kali và gây hạ đường huyết nặng nếu thiếu Glucose; chưa bảo vệ màng tim bằng Calcium khiến người bệnh tụt sang ngưng tim!"
+        }
+      ]
+    },
+    "hyperk_arrest": {
+      "category": "Tầng 1b · Biến chứng Code Blue",
+      "title": "Biến chứng: Ngưng tim vô tâm thu do Tăng Kali máu nặng!",
+      "scene": "arrest",
+      "statusBadge": "NGƯNG TIM · CPR",
+      "statusColor": "red",
+      "cprActive": true,
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 62,
+        "ecg": "asystole",
+        "ecgLabel": "Đường đẳng điện do tăng Kali máu",
+        "pacer": null
+      },
+      "clinicalText": "Người bệnh đột ngột mất ý thức, ngưng thở, mất mạch cảnh! Xem monitor và đảo ngược ngay!",
+      "prompt": "Người bệnh ngưng tim vô tâm thu trên nền K+ 7.4 mmol/L. Thao tác cứu nguy đặc hiệu?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa hồi sức",
+        "tag": "critical",
+        "points": -30,
+        "next": "outcome_failed",
+        "feedback": "Chậm CPR và Calcium IV khiến hồi sức thất bại."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "CPR chất lượng cao + Epinephrine 1 mg IV + Calcium gluconate/chloride IV + Natri bicarbonate IV",
+          "tag": "optimal",
+          "points": 30,
+          "next": "hyperk_shift",
+          "feedback": "Cứu nguy xuất sắc! Kết hợp CPR + Epinephrine với điều trị nguyên nhân H/T đặc hiệu (Calcium IV + Bicarbonate) đã giúp tái lập tuần hoàn (ROSC)!"
+        },
+        {
+          "id": "B",
+          "label": "Sốc điện không đồng bộ 200J liên tiếp",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "shock": true,
+          "feedback": "Vô tâm thu không có chỉ định sốc điện!"
+        },
+        {
+          "id": "C",
+          "label": "Chỉ bóp bóng oxy, chờ lọc máu mới ép tim",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Không ép tim ngay thì não và tim tổn thương không hồi phục."
+        },
+        {
+          "id": "D",
+          "label": "Tiêm Atropine 3 mg IV",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Atropine không có vai trò trong ngưng tim vô tâm thu do tăng Kali."
+        }
+      ]
+    },
+    "hyperk_shift": {
+      "category": "Tầng 2 · Đẩy Kali vào trong tế bào",
+      "title": "QRS đã thu hẹp lại sau Calcium — Bước hạ nhanh Kali máu!",
+      "scene": "pacing",
+      "statusBadge": "HẠ KALI NHANH",
+      "statusColor": "amber",
+      "vitals": {
+        "hr": 58,
+        "bp": "104/64",
+        "spo2": 96,
+        "ecg": "hyperkalemia",
+        "ecgLabel": "QRS đỡ rộng hơn nhưng K+ máu vẫn 7.4 mmol/L",
+        "pacer": null
+      },
+      "clinicalText": "Sau Calcium, mạch lên 58 l/p nhưng Kali máu vẫn còn rất cao. Chọn phác đồ hạ nhanh Kali trong 15–30 phút?",
+      "prompt": "Calcium chỉ bảo vệ màng tim 30–60 phút chứ không hạ nồng độ Kali máu. Chọn bước đẩy Kali vào tế bào:",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa hạ Kali",
+        "tag": "suboptimal",
+        "points": -10,
+        "next": "hyperk_remove",
+        "feedback": "Cần nhanh chóng dùng Insulin + Glucose và khí dung Salbutamol để đẩy Kali vào tế bào."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Insulin thường 10 UI IV + Glucose 50% 50 mL IV + khí dung Salbutamol 10–20 mg",
+          "tag": "optimal",
+          "points": 25,
+          "next": "hyperk_remove",
+          "feedback": "Chuẩn phác đồ! Insulin + Glucose (phòng hạ đường huyết) kết hợp khí dung Salbutamol giúp hạ Kali máu 0.5–1.2 mmol/L trong vòng 15–30 phút."
+        },
+        {
+          "id": "B",
+          "label": "Chỉ tiêm Insulin thường 10 UI IV, không cần Glucose vì đường huyết đang 5.5 mmol/L",
+          "tag": "critical",
+          "points": -20,
+          "next": "hyperk_remove",
+          "feedback": "Nguy cơ hạ đường huyết hôn mê rất cao ở người bệnh suy thận mạn vì Insulin thải trừ chậm!"
+        },
+        {
+          "id": "C",
+          "label": "Ngừng điều trị vì thấy nhịp tim đã lên 58 l/p",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Tác dụng của Calcium hết sau 30–60 phút — nếu không hạ Kali, người bệnh sẽ ngưng tim trở lại!"
+        },
+        {
+          "id": "D",
+          "label": "Truyền dung dịch Ringer Lactate 2 lít nhanh",
+          "tag": "suboptimal",
+          "points": -15,
+          "next": "hyperk_remove",
+          "feedback": "Người bệnh suy thận mạn vô niệu truyền nhanh 2 lít dịch có nguy cơ phù phổi cấp nặng!"
+        }
+      ]
+    },
+    "hyperk_remove": {
+      "category": "Tầng 3 · Đào thải Kali triệt để",
+      "title": "Người bệnh vô niệu hoàn toàn — Bước đào thải Kali ra khỏi cơ thể?",
+      "scene": "pacing",
+      "statusBadge": "ĐÀO THẢI KALI",
+      "statusColor": "cyan",
+      "vitals": {
+        "hr": 70,
+        "bp": "112/70",
+        "spo2": 97,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang 70 bpm · Kali hạ tạm xuống 6.3 mmol/L",
+        "pacer": null
+      },
+      "clinicalText": "Kali tạm hạ xuống 6.3 mmol/L nhưng người bệnh suy thận mạn vô niệu hoàn toàn. Bước xử trí triệt để?",
+      "prompt": "Kali mới chỉ dịch chuyển tạm vào tế bào, người bệnh vô niệu hoàn toàn. Bước loại bỏ Kali triệt để?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa chốt lọc máu",
+        "tag": "suboptimal",
+        "points": -5,
+        "next": "outcome_saved",
+        "feedback": "Lọc máu cấp cứu là biện pháp hiệu quả và triệt để nhất cho người bệnh suy thận mạn vô niệu."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Kích hoạt lọc máu (thận nhân tạo) cấp cứu + theo dõi monitor & đường huyết liên tục",
+          "tag": "optimal",
+          "points": 25,
+          "next": "outcome_saved",
+          "feedback": "Hoàn hảo! Lọc máu cấp cứu loại bỏ trực tiếp và triệt để lượng Kali dư thừa, đồng thời theo dõi đường huyết sau dùng Insulin."
+        },
+        {
+          "id": "B",
+          "label": "Chỉ tiêm Furosemide liều cao và cho về chờ lịch lọc máu tuần sau",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Người bệnh vô niệu hoàn toàn không đáp ứng lợi tiểu — cho về sẽ tái tăng Kali và đột tử!"
+        },
+        {
+          "id": "C",
+          "label": "Kê thêm thuốc ức chế men chuyển (ACEi) và Spironolactone",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "ACEi và Spironolactone đều làm giữ Kali máu nặng thêm!"
+        },
+        {
+          "id": "D",
+          "label": "Chờ 24 giờ sau mới kiểm tra lại Kali máu",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Kali sẽ thoát ngược ra ngoại bào sau 2–4 giờ và gây ngưng tim tái phát!"
+        }
+      ]
+    },
+    "outcome_saved": {
+      "end": true,
+      "success": true,
+      "title": "Xử trí chuẩn 3 trụ cột Tăng Kali máu — Người bệnh an toàn!",
+      "scene": "stable",
+      "statusBadge": "HOÀN TẤT · HR 74",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 74,
+        "bp": "120/76",
+        "spo2": 98,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang đều 74 bpm · K+ 4.4 mmol/L sau lọc máu",
+        "pacer": null
+      },
+      "summary": "Sau khi ổn định màng tim bằng Calcium IV, đẩy Kali vào tế bào bằng Insulin + Glucose/Salbutamol và lọc máu cấp cứu, K+ đã về 4.4 mmol/L và ECG hoàn toàn bình thường!"
+    },
+    "outcome_failed": {
+      "end": true,
+      "success": false,
+      "title": "Hồi sức thất bại — Cần xem lại phác đồ Tăng Kali máu",
+      "scene": "arrest",
+      "statusBadge": "THẤT BẠI",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 0,
+        "ecg": "asystole",
+        "ecgLabel": "Đường đẳng điện kéo dài",
+        "pacer": null
+      },
+      "summary": "Bỏ qua bảo vệ màng tim bằng Calcium IV hoặc không đào thải Kali triệt để đã dẫn đến ngưng tim."
+    }
+  }
+}

@@ -1,0 +1,609 @@
+{
+  "id": "vf_stemi_arrest",
+  "version": "1.0.0",
+  "title": "Ngưng Tim Rung Thất (VF) do Nhồi Máu Cơ Tim ST Chênh Lên",
+  "subtitle": "Đau ngực dữ dội ngã gục · Phá rung · Rung thất kháng sốc · ROSC & Primary PCI",
+  "description": "Bệnh nhân nam 58 tuổi đau ngực trái dữ dội, vừa qua cửa phòng cấp cứu thì đột ngột trợn mắt, ngã gục, ngưng thở. Thực hành chuỗi sống còn ACLS: kích hoạt Code Blue, CPR chất lượng cao, phá rung không đồng bộ, xử lý VF kháng sốc, hồi sức sau ROSC và chuyển Cath Lab làm Primary PCI.",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 6,
+  "tags": ["ACLS", "VF", "Code Blue", "ROSC", "STEMI", "PCI"],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "category": "Tầng 1 · Tiếp nhận",
+      "title": "Đột ngột ngưng tim ngay tại cửa cấp cứu",
+      "scene": "arrest",
+      "statusBadge": "CODE BLUE",
+      "statusColor": "red",
+      "cprActive": true,
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 68,
+        "ecg": "vf",
+        "ecgLabel": "Rung thất hỗn loạn (VF)",
+        "pacer": null
+      },
+      "clinicalText": "Nam 58 tuổi đau ngực trái dữ dội, ngã gục ngưng thở, mất mạch cảnh! Xử trí đầu tiên?",
+      "prompt": "Bệnh nhân mất ý thức, mất mạch ngay khi nhập viện. Bước kích hoạt đầu tiên?",
+      "timerSec": 12,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa kích hoạt CPR",
+        "tag": "critical",
+        "points": -30,
+        "next": "outcome_failed",
+        "feedback": "Mỗi phút chậm ép tim và phá rung làm giảm 7–10% cơ hội sống sót — người bệnh rơi vào vô tâm thu không hồi phục."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Kích hoạt Code Blue + CPR ngay (100–120 l/p, sâu 5–6 cm) trong lúc lấy/sạc máy phá rung",
+          "tag": "optimal",
+          "points": 25,
+          "next": "first_defib",
+          "feedback": "Chuẩn ACLS! Ép tim chất lượng cao ngay lập tức duy trì tưới máu não và mạch vành trong khi đồng đội lấy và sạc máy phá rung."
+        },
+        {
+          "id": "B",
+          "label": "Dành 2–3 phút hỏi kỹ bệnh sử từ người nhà và đo huyết áp tay trước khi ép tim",
+          "tag": "suboptimal",
+          "points": -15,
+          "next": "delayed_cpr_defib",
+          "feedback": "Chậm trễ nguy hiểm! Mất 2–3 phút vàng không ép tim làm SpO₂ tụt sâu và giảm mạnh cơ hội cứu sống."
+        },
+        {
+          "id": "C",
+          "label": "Chở đi làm ECG 12 chuyển đạo 10 dây hoặc chụp CT đầu trước",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Sai nghiêm trọng! Không được trì hoãn hồi sức để làm cận lâm sàng trên người bệnh đang ngưng tim — người bệnh nhanh chóng chuyển sang vô tâm thu."
+        },
+        {
+          "id": "D",
+          "label": "Chỉ gọi bác sĩ tim mạch đến và đứng quan sát",
+          "tag": "critical",
+          "points": -35,
+          "next": "outcome_failed",
+          "feedback": "Không ép tim tức thì đồng nghĩa não và tim thiếu máu hoàn toàn — hồi sức thất bại."
+        }
+      ]
+    },
+    "delayed_cpr_defib": {
+      "category": "Tầng 1b · Trì hoãn nguy kịch",
+      "title": "Trì hoãn CPR khiến người bệnh tím tái nặng, SpO₂ tụt sâu",
+      "scene": "arrest",
+      "statusBadge": "NGUY KỊCH",
+      "statusColor": "red",
+      "cprActive": true,
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 52,
+        "ecg": "vf",
+        "ecgLabel": "Rung thất biên độ giảm dần",
+        "pacer": null
+      },
+      "clinicalText": "Sau 2 phút trì hoãn, bệnh nhân tím tái nặng, vừa dán pad. Xử trí khẩn cấp?",
+      "prompt": "Người bệnh tím tái sâu sau trì hoãn, màn hình hiện sóng hỗn loạn. Xử trí khẩn cấp?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa phá rung",
+        "tag": "critical",
+        "points": -30,
+        "next": "outcome_failed",
+        "feedback": "Sóng rung thất đã kiệt năng lượng và chuyển hẳn sang đường đẳng điện."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Sốc điện không đồng bộ (Defib 120–200J) ngay + ép tim liên tục không dừng",
+          "tag": "optimal",
+          "points": 20,
+          "next": "refractory_vf",
+          "shock": true,
+          "feedback": "Kịp thời sửa sai! Phá rung không đồng bộ và lập tức ép tim lại giữ cơ hội đảo ngược tình thế."
+        },
+        {
+          "id": "B",
+          "label": "Đặt nội khí quản trước rồi mới ép tim và sốc điện",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Ưu tiên số 1 trong rung thất là phá rung và CPR — trì hoãn để đặt nội khí quản khiến người bệnh mất cơ hội sống."
+        },
+        {
+          "id": "C",
+          "label": "Bật chế độ sốc điện đồng bộ (Cardioversion 100J)",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "shock": true,
+          "feedback": "Chế độ đồng bộ không nhận diện được sóng R trong rung thất nên máy không phát xung!"
+        },
+        {
+          "id": "D",
+          "label": "Tiêm Atropine 1 mg IV và theo dõi thêm",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Atropine không có tác dụng trong rung thất."
+        }
+      ]
+    },
+    "first_defib": {
+      "category": "Tầng 2 · Phá rung lần đầu",
+      "title": "Phá rung lần đầu trên sóng VF",
+      "scene": "arrest",
+      "statusBadge": "PHÁ RUNG",
+      "statusColor": "red",
+      "cprActive": true,
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 64,
+        "ecg": "vf",
+        "ecgLabel": "Rung thất (Ventricular Fibrillation)",
+        "pacer": null
+      },
+      "clinicalText": "Đang ép tim 110 l/p, máy sốc điện đã sẵn sàng. Xem monitor và chọn thao tác?",
+      "prompt": "Màn hình máy sốc điện xác nhận Ventricular Fibrillation. Bạn chọn thao tác nào?",
+      "timerSec": 12,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa sốc điện",
+        "tag": "critical",
+        "points": -25,
+        "next": "outcome_failed",
+        "feedback": "Chậm phá rung làm rung thất suy kiệt thành vô tâm thu."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Sốc điện không đồng bộ (Defib 120–200J biphasic) ngay, sau đó ép tim lại ngay không dừng bắt mạch",
+          "tag": "optimal",
+          "points": 25,
+          "next": "refractory_vf",
+          "shock": true,
+          "feedback": "Chính xác! Phá rung sớm nhất có thể và tiếp tục ép tim ngay 2 phút vì ngay sau sốc tim thường chưa tạo đủ cung lượng."
+        },
+        {
+          "id": "B",
+          "label": "Tiêm Amiodarone 300 mg IV hoặc Epinephrine trước rồi mới tính đến sốc điện",
+          "tag": "suboptimal",
+          "points": -15,
+          "next": "refractory_vf",
+          "feedback": "Trì hoãn phá rung! Trong VF, sốc điện không đồng bộ luôn đi trước thuốc hồi sức."
+        },
+        {
+          "id": "C",
+          "label": "Bật chế độ sốc điện đồng bộ (Synchronized Cardioversion)",
+          "tag": "critical",
+          "points": -25,
+          "next": "sync_failed_rescue",
+          "shock": true,
+          "feedback": "Cảnh báo đỏ! Ở chế độ SYNC, máy không bắt được sóng R trên nền rung thất nên KHÔNG phát xung!"
+        },
+        {
+          "id": "D",
+          "label": "Tiêm Atropine 1 mg IV hoặc bật tạo nhịp qua da (TCP)",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Sai chí mạng! Atropine và tạo nhịp qua da không dập tắt được rung thất."
+        }
+      ]
+    },
+    "sync_failed_rescue": {
+      "category": "Tầng 2b · Đảo ngược lỗi máy sốc",
+      "title": "Máy ở chế độ SYNC không phóng xung!",
+      "scene": "arrest",
+      "statusBadge": "LỖI SYNC",
+      "statusColor": "red",
+      "cprActive": true,
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 58,
+        "ecg": "vf",
+        "ecgLabel": "Rung thất — Máy SYNC không bắt được sóng R",
+        "pacer": null
+      },
+      "clinicalText": "Bấm phóng điện nhưng máy không phát xung! Bệnh nhân vẫn mất mạch. Sửa lỗi ngay?",
+      "prompt": "Máy không phát xung do đang bật SYNC trên nền rung thất. Bạn sửa ngay thế nào?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa tắt SYNC",
+        "tag": "critical",
+        "points": -30,
+        "next": "outcome_failed",
+        "feedback": "Mất quá nhiều thời gian loay hoay với chế độ SYNC khiến hồi sức thất bại."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Tắt chế độ SYNC, chuyển Defib không đồng bộ 200J ngay + ép tim lại lập tức",
+          "tag": "optimal",
+          "points": 20,
+          "next": "refractory_vf",
+          "shock": true,
+          "feedback": "Sửa lỗi kịp thời! Tắt SYNC giúp máy phóng xung phá rung ngay lập tức."
+        },
+        {
+          "id": "B",
+          "label": "Giữ nguyên SYNC nhưng giảm năng lượng xuống 50J",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Vẫn bật SYNC thì máy vẫn không thể bắt sóng R trên rung thất!"
+        },
+        {
+          "id": "C",
+          "label": "Thay máy khác, dừng ép tim trong lúc đi mượn máy",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Máy không hỏng — chỉ do cài nhầm chế độ SYNC! Dừng ép tim làm người bệnh tử vong."
+        },
+        {
+          "id": "D",
+          "label": "Bỏ sốc điện, chỉ truyền Dopamine liều cao",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Dopamine không thể cắt cơn rung thất."
+        }
+      ]
+    },
+    "refractory_vf": {
+      "category": "Tầng 3 · Rung thất kháng sốc",
+      "title": "Rung thất kháng sốc (Chu kỳ 2–3)",
+      "scene": "arrest",
+      "statusBadge": "KHÁNG SỐC",
+      "statusColor": "red",
+      "cprActive": true,
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 68,
+        "ecg": "vf",
+        "ecgLabel": "Rung thất dai dẳng sau sốc lần 1 & 2 phút CPR",
+        "pacer": null
+      },
+      "clinicalText": "Sau sốc lần 1 và 2 phút ép tim, bệnh nhân vẫn mất mạch. Phối hợp tiếp theo?",
+      "prompt": "Kiểm tra nhịp sau 2 phút ép tim vẫn thấy VF kháng sốc. Phối hợp thuốc và sốc điện thế nào?",
+      "timerSec": 12,
+      "timeoutChoice": {
+        "label": "Hết giờ gián đoạn CPR",
+        "tag": "critical",
+        "points": -25,
+        "next": "outcome_failed",
+        "feedback": "Gián đoạn hồi sức ở giai đoạn VF kháng sốc làm cơ tim cạn kiệt ATP."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Sốc điện không đồng bộ tiếp + CPR liên tục + Epinephrine 1 mg IV (CK2) & Amiodarone 300 mg IV (CK3)",
+          "tag": "optimal",
+          "points": 25,
+          "next": "rosc_stemi",
+          "shock": true,
+          "feedback": "Xuất sắc! Phối hợp đúng chuẩn ACLS cho VF kháng sốc: sốc điện lặp lại + CPR + Epinephrine mỗi 3–5 phút + Amiodarone 300 mg IV (hoặc Lidocaine) đã giúp tái lập tuần hoàn (ROSC)!"
+        },
+        {
+          "id": "B",
+          "label": "Chỉ sốc điện và lặp lại Epinephrine 1 mg IV, bỏ quên thuốc chống loạn nhịp",
+          "tag": "suboptimal",
+          "points": -10,
+          "next": "rosc_recurrent_vf",
+          "shock": true,
+          "feedback": "Thiếu thuốc chống loạn nhịp (Amiodarone/Lidocaine) khiến cơ tim vẫn rất dễ kích thích và tái phát loạn nhịp ngay sau đó!"
+        },
+        {
+          "id": "C",
+          "label": "Chỉ tiêm thuốc hồi sức, ngừng sốc điện vì lần đầu không đáp ứng",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Sai nghiêm trọng! Sốc điện lặp lại sau mỗi 2 phút CPR vẫn là trụ cột bắt buộc cho VF kháng sốc."
+        },
+        {
+          "id": "D",
+          "label": "Dừng ép tim > 30 giây để hội chẩn / tiêm Adenosine 6 mg IV",
+          "tag": "critical",
+          "points": -35,
+          "next": "outcome_failed",
+          "feedback": "Gián đoạn ép tim > 10 giây làm tụt áp lực tưới máu vành về 0; Adenosine không dùng cho VF."
+        }
+      ]
+    },
+    "rosc_recurrent_vf": {
+      "category": "Tầng 3b · Tái rung thất",
+      "title": "Vừa có mạch lại được vài giây thì tái rung thất!",
+      "scene": "arrest",
+      "statusBadge": "TÁI RUNG THẤT",
+      "statusColor": "red",
+      "cprActive": true,
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 66,
+        "ecg": "vf",
+        "ecgLabel": "Tái phát rung thất do thiếu chống loạn nhịp",
+        "pacer": null
+      },
+      "clinicalText": "Vừa có mạch lại được vài giây thì đột ngột mất mạch trở lại! Đảo ngược ngay?",
+      "prompt": "Tái rung thất ngay sau ROSC vì chưa dùng thuốc chống loạn nhịp. Xử trí?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ xử trí tái rung thất",
+        "tag": "critical",
+        "points": -30,
+        "next": "outcome_failed",
+        "feedback": "Chậm xử trí tái rung thất khiến người bệnh rơi vào ngưng tim không hồi phục."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Phá rung không đồng bộ 200J ngay + CPR + tiêm Amiodarone 300 mg IV (hoặc Lidocaine)",
+          "tag": "optimal",
+          "points": 20,
+          "next": "rosc_stemi",
+          "shock": true,
+          "feedback": "Đảo ngược thành công! Phá rung kết hợp Amiodarone 300 mg IV ổn định màng tế bào cơ tim và đưa người bệnh về ROSC bền vững hơn."
+        },
+        {
+          "id": "B",
+          "label": "Không sốc điện nữa, chỉ tiêm thêm Epinephrine 3 mg IV",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Epinephrine liều cao không cắt được cơn VF và làm tăng nhu cầu oxy cơ tim."
+        },
+        {
+          "id": "C",
+          "label": "Đặt máy tạo nhịp qua da 80 l/p để đè nhịp",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Tạo nhịp qua da không có tác dụng trong rung thất."
+        },
+        {
+          "id": "D",
+          "label": "Bóp bóng đơn thuần chờ nhịp tự về lại",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Rung thất không tự hết nếu không phá rung và CPR."
+        }
+      ]
+    },
+    "rosc_stemi": {
+      "category": "Tầng 4 · ROSC & Tìm nguyên nhân",
+      "title": "Tái lập tuần hoàn (ROSC) — ECG 12 chuyển đạo ST chênh lên V1–V4",
+      "scene": "pacing",
+      "statusBadge": "ROSC",
+      "statusColor": "cyan",
+      "vitals": {
+        "hr": 106,
+        "bp": "92/60",
+        "spo2": 95,
+        "ecg": "stemi",
+        "ecgLabel": "Nhịp xoang nhanh · ST chênh lên kiểu vòm V1–V4",
+        "pacer": null
+      },
+      "clinicalText": "Có mạch cảnh trở lại! ECG 12 chuyển đạo ST chênh lên V1–V4. Ưu tiên lúc này?",
+      "prompt": "Bệnh nhân vừa có mạch trở lại (ROSC), ECG 12 chuyển đạo có ST chênh lên V1–V4. Động thái ưu tiên?",
+      "timerSec": 15,
+      "timeoutChoice": {
+        "label": "Hết giờ đánh giá sau ROSC",
+        "tag": "suboptimal",
+        "points": -10,
+        "next": "post_rosc_stabilize",
+        "feedback": "Cần nhanh chóng tối ưu hóa oxy (SpO₂ 94–98%), huyết động và kích hoạt quy trình tái thông mạch vành."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Xác định STEMI thành trước, giữ SpO₂ 94–98%, tránh tăng thông khí quá mức, nâng huyết động & báo Cath Lab",
+          "tag": "optimal",
+          "points": 25,
+          "next": "post_rosc_stabilize",
+          "feedback": "Chuẩn mực! Sau ROSC cần giữ SpO₂ 94–98% (tránh tăng oxy/giảm CO₂ gây co mạch não-vành) và kích hoạt ngay ekip can thiệp mạch vành."
+        },
+        {
+          "id": "B",
+          "label": "Duy trì bóp bóng nhanh 20–25 lần/phút với oxy 15 L/p dù SpO₂ đã 100%",
+          "tag": "suboptimal",
+          "points": -10,
+          "next": "post_rosc_stabilize",
+          "feedback": "Cảnh báo! Tăng thông khí quá mức làm giảm PaCO₂ gây co mạch não, giảm hồi lưu tĩnh mạch và làm nặng thêm thiếu máu cơ tim."
+        },
+        {
+          "id": "C",
+          "label": "Bỏ qua ECG 12 chuyển đạo, nghĩ đơn thuần do rối loạn nhịp vô căn",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Bỏ sót nhồi máu cơ tim cấp tắc mạch vành — người bệnh nhanh chóng tái rung thất và tử vong!"
+        },
+        {
+          "id": "D",
+          "label": "Rút đường truyền, tắt monitor vì thấy người bệnh đã có mạch lại",
+          "tag": "critical",
+          "points": -35,
+          "next": "outcome_failed",
+          "feedback": "Nguy cơ tái ngưng tim rất cao trong những phút đầu sau ROSC — bỏ theo dõi là sai lầm nghiêm trọng."
+        }
+      ]
+    },
+    "post_rosc_stabilize": {
+      "category": "Tầng 5 · Ổn định trước can thiệp",
+      "title": "Huyết động còn yếu sau ROSC — Xử trí thuốc & vận mạch",
+      "scene": "pacing",
+      "statusBadge": "ỔN ĐỊNH HA",
+      "statusColor": "amber",
+      "vitals": {
+        "hr": 104,
+        "bp": "86/54",
+        "spo2": 96,
+        "ecg": "stemi",
+        "ecgLabel": "ST chênh lên V1–V4 · Huyết áp tụt nhẹ",
+        "pacer": null
+      },
+      "clinicalText": "Bệnh nhân hôn mê sau ngưng tim, huyết áp còn tụt nhẹ. Xử trí trước can thiệp?",
+      "prompt": "Người bệnh hôn mê sau ROSC, HA 86/54 mmHg, ECG ST chênh lên. Xử trí tối ưu trước khi lên Cath Lab?",
+      "timerSec": 15,
+      "timeoutChoice": {
+        "label": "Hết giờ chỉnh huyết động",
+        "tag": "suboptimal",
+        "points": -5,
+        "next": "cath_lab_decision",
+        "feedback": "Cần giữ MAP ≥ 65 mmHg và nạp thuốc chống huyết khối chuẩn bị can thiệp mạch vành."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Dịch tinh thể + Norepinephrine giữ MAP ≥ 65 mmHg, bảo vệ đường thở & nạp Aspirin + Heparin (UFH)",
+          "tag": "optimal",
+          "points": 25,
+          "next": "cath_lab_decision",
+          "feedback": "Chính xác! Đảm bảo tưới máu não/vành (MAP ≥ 65 mmHg), bảo vệ đường thở và chuẩn bị chống kết tập tiểu cầu/kháng đông trước PCI."
+        },
+        {
+          "id": "B",
+          "label": "Chỉ truyền dịch chậm, chưa nâng HA và chờ lên phòng can thiệp mới tính thuốc",
+          "tag": "suboptimal",
+          "points": -5,
+          "next": "cath_lab_decision",
+          "feedback": "Huyết áp thấp kéo dài làm nặng tổn thương não sau ngưng tim và giảm tưới máu vành."
+        },
+        {
+          "id": "C",
+          "label": "Truyền Nitroglycerin liều cao để giãn mạch vành khi HA đang 86/54",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Chống chỉ định! Nitroglycerin khi đang tụt huyết áp làm sụp đổ tuần hoàn và tái ngưng tim."
+        },
+        {
+          "id": "D",
+          "label": "Tiêm chẹn beta tĩnh mạch (Metoprolol IV) ngay để hạ nhịp xuống 70",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Chẹn beta IV khi đang tụt huyết áp / sốc tim sau ngưng tim làm suy bơm nặng và vô tâm thu!"
+        }
+      ]
+    },
+    "cath_lab_decision": {
+      "category": "Tầng 6 · Điều trị triệt để",
+      "title": "Quyết định tái thông mạch vành sau ROSC",
+      "scene": "pacing",
+      "statusBadge": "TÁI THÔNG MẠCH",
+      "statusColor": "cyan",
+      "vitals": {
+        "hr": 98,
+        "bp": "104/68",
+        "spo2": 96,
+        "ecg": "stemi",
+        "ecgLabel": "ST vẫn chênh lên V1–V4 · Huyết khối LAD",
+        "pacer": null
+      },
+      "clinicalText": "Huyết động tạm nâng, phòng Cath Lab đang sẵn sàng. Bước sống còn cuối cùng?",
+      "prompt": "Bệnh nhân đã có mạch lại nhưng huyết khối vẫn tắc động mạch liên thất trước. Bước sống còn cuối cùng?",
+      "timerSec": 15,
+      "timeoutChoice": {
+        "label": "Hết giờ chốt hướng tái thông",
+        "tag": "suboptimal",
+        "points": -10,
+        "next": "outcome_saved_suboptimal",
+        "feedback": "Trì hoãn kích hoạt Cath Lab làm tăng diện tích hoại tử cơ tim."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Chuyển khẩn lên Cath Lab làm PCI thì đầu (Primary PCI) ngay + chăm sóc sau ngưng tim (tránh sốt, kiểm soát HA/điện giải)",
+          "tag": "optimal",
+          "points": 30,
+          "next": "outcome_saved",
+          "feedback": "Hoàn hảo! Can thiệp mạch vành thì đầu (Primary PCI) tái thông nhánh LAD tắc nghẽn kết hợp hồi sức sau ngưng tim giúp người bệnh hồi phục ngoạn mục!"
+        },
+        {
+          "id": "B",
+          "label": "Dùng tiêu sợi huyết tại chỗ dù phòng Cath Lab đang sẵn sàng mở cửa",
+          "tag": "suboptimal",
+          "points": -10,
+          "next": "outcome_saved_suboptimal",
+          "feedback": "Không tối ưu! Khi bệnh viện có Cath Lab sẵn sàng, Primary PCI vượt trội hơn tiêu sợi huyết về tỷ lệ tái thông và an toàn xuất huyết sau CPR."
+        },
+        {
+          "id": "C",
+          "label": "Đợi qua đêm đến sáng hôm sau ổn định hẳn mới chụp mạch vành",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Trì hoãn tái thông trong STEMI sau ngưng tim làm hoại tử cơ tim lan rộng → tái rung thất & tử vong!"
+        },
+        {
+          "id": "D",
+          "label": "Chuyển về khoa nội thường nằm theo dõi chung",
+          "tag": "critical",
+          "points": -35,
+          "next": "outcome_failed",
+          "feedback": "Người bệnh sau ngưng tim do STEMI bắt buộc tái thông mạch vành khẩn và theo dõi tại ICU/CCU."
+        }
+      ]
+    },
+    "outcome_saved": {
+      "end": true,
+      "success": true,
+      "title": "Tái thông mạch vành thành công — Bệnh nhân ổn định!",
+      "scene": "stable",
+      "statusBadge": "HOÀN TẤT · HR 78",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 78,
+        "bp": "118/76",
+        "spo2": 97,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang 78 bpm · ST hạ rõ sau đặt stent LAD",
+        "pacer": null
+      },
+      "summary": "Primary PCI đã đặt stent tái thông hoàn toàn nhánh LAD tắc nghẽn. Sau chăm sóc tích cực hậu ngưng tim, người bệnh tỉnh táo, HR 78 l/p, HA 118/76 mmHg, SpO₂ 97%, ST dần trở về đẳng điện!"
+    },
+    "outcome_saved_suboptimal": {
+      "end": true,
+      "success": true,
+      "title": "Bệnh nhân qua khỏi nhưng chưa tối ưu thời gian vàng",
+      "scene": "stable",
+      "statusBadge": "ỔN ĐỊNH · CẦN RÚT KINH NGHIỆM",
+      "statusColor": "amber",
+      "vitals": {
+        "hr": 86,
+        "bp": "110/70",
+        "spo2": 95,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang 86 bpm · Còn tổn thương cơ tim",
+        "pacer": null
+      },
+      "summary": "Người bệnh sống sót sau hồi sức, tuy nhiên việc chọn tiêu sợi huyết thay vì Primary PCI khi Cath Lab sẵn sàng làm kéo dài thời gian thiếu máu cơ tim và tăng nguy cơ xuất huyết sau CPR."
+    },
+    "outcome_failed": {
+      "end": true,
+      "success": false,
+      "title": "Hồi sức thất bại — Cần xem lại phác đồ ACLS & STEMI",
+      "scene": "arrest",
+      "statusBadge": "THẤT BẠI",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 0,
+        "ecg": "asystole",
+        "ecgLabel": "Đường đẳng điện kéo dài",
+        "pacer": null
+      },
+      "summary": "Quyết định sai hoặc trì hoãn ở tình huống rung thất / STEMI cấp đã khiến người bệnh không qua khỏi. Xem lại hành trình bên dưới và thử nhánh khác!"
+    }
+  }
+}

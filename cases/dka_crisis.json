@@ -1,0 +1,285 @@
+{
+  "id": "dka_crisis",
+  "version": "1.0.0",
+  "title": "Toan Ceton Đái Tháo Đường (DKA) có Hạ Kali Máu",
+  "subtitle": "Bù dịch NaCl 0.9% · Bẫy Kali < 3.3 mmol/L · Truyền Insulin & Glucose 5%",
+  "description": "Người bệnh nữ 24 tuổi đái tháo đường type 1 bỏ tiêm Insulin 2 ngày, nôn nhiều, thở nhanh sâu, đường huyết 28.5 mmol/L, pH 7.08, ceton máu 5.2 mmol/L, K+ 3.1 mmol/L. Thực hành thứ tự vàng trong cấp cứu DKA.",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 5,
+  "tags": ["Emergency", "DKA", "Endocrine", "Potassium", "Insulin"],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "category": "Tầng 1 · Hồi sức dịch ban đầu",
+      "title": "Toan ceton đái tháo đường nặng — Mất nước & thở Kussmaul",
+      "scene": "bradycardia",
+      "statusBadge": "TOAN CETON NẶNG",
+      "statusColor": "amber",
+      "vitals": {
+        "hr": 128,
+        "bp": "88/54",
+        "spo2": 97,
+        "ecg": "sinus_tachy",
+        "ecgLabel": "Nhịp nhanh xoang 128 bpm · Mất nước nặng",
+        "pacer": null
+      },
+      "clinicalText": "Nữ 24 tuổi bỏ tiêm Insulin 2 ngày, nôn nhiều, thở nhanh sâu, đường huyết 28.5 mmol/L, pH 7.08. Bước đầu tiên?",
+      "prompt": "Người bệnh DKA nặng (đường huyết 28.5 mmol/L, pH 7.08, HA 88/54 mmHg). Chưa có kết quả Kali máu. Bước đầu tiên?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa bù dịch",
+        "tag": "suboptimal",
+        "points": -10,
+        "next": "dka_potassium_trap",
+        "feedback": "Cần khởi động truyền dịch NaCl 0.9% ngay trong giờ đầu để phục hồi thể tích tuần hoàn."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Truyền nhanh NaCl 0.9% (1 lít trong giờ đầu) + lấy khí máu, điện giải đồ (đặc biệt K+) ngay",
+          "tag": "optimal",
+          "points": 25,
+          "next": "dka_potassium_trap",
+          "feedback": "Chuẩn ADA! Trong DKA, hồi sức dịch tinh thể luôn là bước SỐ 1 để phục hồi tưới máu thận và hạ đường huyết ban đầu, đồng thời bắt buộc biết K+ trước khi dùng Insulin."
+        },
+        {
+          "id": "B",
+          "label": "Tiêm ngay bolus Insulin 20 UI IV trước khi biết kết quả Kali máu",
+          "tag": "critical",
+          "points": -25,
+          "next": "dka_hypok_arrest",
+          "feedback": "Cực kỳ nguy hiểm! Tiêm Insulin khi chưa kiểm tra Kali làm Kali tụt đột ngột xuống mức gây loạn nhịp thất chết người!"
+        },
+        {
+          "id": "C",
+          "label": "Truyền ngay 200 mL Natri bicarbonate 8.4% để nâng pH lên 7.4",
+          "tag": "suboptimal",
+          "points": -15,
+          "next": "dka_potassium_trap",
+          "feedback": "Không khuyến cáo dùng Bicarbonate khi pH ≥ 6.9–7.0 vì làm nặng hạ Kali máu và tăng nguy cơ phù não!"
+        },
+        {
+          "id": "D",
+          "label": "Cho người bệnh uống nước đường và theo dõi ngoại trú",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "DKA nặng pH 7.08 là cấp cứu nội khoa bắt buộc hồi sức tích cực nội trú!"
+        }
+      ]
+    },
+    "dka_potassium_trap": {
+      "category": "Tầng 2 · Bẫy Kali máu (< 3.3 mmol/L)",
+      "title": "Kết quả điện giải về: K+ 3.1 mmol/L! Có bắt đầu Insulin ngay không?",
+      "scene": "pacing",
+      "statusBadge": "K+ 3.1 mmol/L",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 118,
+        "bp": "98/62",
+        "spo2": 98,
+        "ecg": "sinus_tachy",
+        "ecgLabel": "Nhịp nhanh xoang 118 bpm · K+ 3.1 mmol/L",
+        "pacer": null
+      },
+      "clinicalText": "Sau 1 lít NaCl 0.9%, huyết áp lên 98/62 mmHg. Kết quả xét nghiệm K+ 3.1 mmol/L. Quyết định ngay lúc này?",
+      "prompt": "K+ máu chỉ 3.1 mmol/L (< 3.3 mmol/L) trên người bệnh DKA. Bạn xử trí Insulin và Kali thế nào?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa chỉnh Kali",
+        "tag": "suboptimal",
+        "points": -10,
+        "next": "dka_insulin_glucose",
+        "feedback": "Phải bù Kali tĩnh mạch trước và trì hoãn Insulin đến khi K+ ≥ 3.3 mmol/L."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "HOÃN truyền Insulin, bù Kali tĩnh mạch (20–40 mEq/giờ) cho đến khi K+ ≥ 3.3 mmol/L rồi mới truyền Insulin",
+          "tag": "optimal",
+          "points": 30,
+          "next": "dka_insulin_glucose",
+          "feedback": "Chính xác tuyệt đối! Khi K+ < 3.3 mmol/L, dùng Insulin ngay sẽ đẩy Kali vào tế bào gây hạ Kali chí mạng và loạn nhịp thất!"
+        },
+        {
+          "id": "B",
+          "label": "Bắt đầu truyền ngay Insulin 0.1 UI/kg/giờ vì đường huyết đang cao 26 mmol/L",
+          "tag": "critical",
+          "points": -30,
+          "next": "dka_hypok_arrest",
+          "feedback": "Bẫy kinh điển! Dùng Insulin khi K+ 3.1 mmol/L làm K+ tụt sâu xuống 2.2 mmol/L và kích phát rung thất!"
+        },
+        {
+          "id": "C",
+          "label": "Tiêm bolus nhanh trực tiếp 1 ống Kali Clorua 10% vào tĩnh mạch",
+          "tag": "critical",
+          "points": -35,
+          "next": "outcome_failed",
+          "feedback": "Tuyệt đối cấm tiêm bolus trực tiếp Kali tĩnh mạch vì gây ngưng tim tức thì!"
+        },
+        {
+          "id": "D",
+          "label": "Ngưng truyền dịch và chờ ngày mai xét nghiệm lại",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Ngưng điều trị làm toan ceton diễn tiến hôn mê và tử vong."
+        }
+      ]
+    },
+    "dka_hypok_arrest": {
+      "category": "Tầng 2b · Biến chứng Code Blue",
+      "title": "Biến chứng: Hạ Kali kịch phát gây Rung thất mất mạch!",
+      "scene": "arrest",
+      "statusBadge": "RUNG THẤT · CPR",
+      "statusColor": "red",
+      "cprActive": true,
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 64,
+        "ecg": "vf",
+        "ecgLabel": "Rung thất do hạ Kali máu nặng",
+        "pacer": null
+      },
+      "clinicalText": "Sau dùng Insulin sớm, người bệnh đột ngột mất ý thức, ngưng thở, mất mạch cảnh! Đảo ngược ngay!",
+      "prompt": "Rung thất do hạ Kali máu kịch phát sau tiêm Insulin sớm. Thao tác cứu nguy?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa phá rung",
+        "tag": "critical",
+        "points": -30,
+        "next": "outcome_failed",
+        "feedback": "Chậm phá rung làm người bệnh không qua khỏi."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Phá rung không đồng bộ 200J + CPR ngay + ngưng Insulin + bù nhanh Kali & MgSO4 pha loãng",
+          "tag": "optimal",
+          "points": 25,
+          "next": "dka_insulin_glucose",
+          "shock": true,
+          "feedback": "Cứu nguy thành công! Phá rung + CPR kết hợp giải quyết hạ Kali/Mg2+ đã đưa người bệnh tái lập tuần hoàn!"
+        },
+        {
+          "id": "B",
+          "label": "Tăng liều Insulin gấp đôi để cắt toan nhanh",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Tăng Insulin làm hạ Kali nặng thêm!"
+        },
+        {
+          "id": "C",
+          "label": "Chỉ tiêm Natri bicarbonate không cần sốc điện",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Bicarbonate làm hạ thêm Kali máu và không cắt được rung thất!"
+        },
+        {
+          "id": "D",
+          "label": "Tiêm Atropine 1 mg IV",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Atropine không có vai trò trong rung thất."
+        }
+      ]
+    },
+    "dka_insulin_glucose": {
+      "category": "Tầng 3 · Chuyển tiếp Glucose & Đóng khoảng trống anion",
+      "title": "Đường huyết hạ xuống 11.0 mmol/L nhưng pH vẫn 7.22, ceton vẫn cao!",
+      "scene": "pacing",
+      "statusBadge": "ĐIỀU CHỈNH INSULIN",
+      "statusColor": "cyan",
+      "vitals": {
+        "hr": 94,
+        "bp": "110/68",
+        "spo2": 98,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang 94 bpm · Đường huyết 11.0 mmol/L",
+        "pacer": null
+      },
+      "clinicalText": "Sau 4 giờ truyền Insulin, đường huyết hạ còn 11.0 mmol/L nhưng pH vẫn 7.22 và còn toan ceton. Điều chỉnh thế nào?",
+      "prompt": "Đường huyết đã hạ về 11.0 mmol/L nhưng toan ceton chưa hết (pH 7.22, Anion Gap còn cao). Bước tiếp theo?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa chỉnh dịch",
+        "tag": "suboptimal",
+        "points": -5,
+        "next": "outcome_saved",
+        "feedback": "Phải thêm dịch Glucose 5% và tiếp tục duy trì Insulin đến khi hết toan ceton."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Thêm dịch truyền Glucose 5% (để tránh hạ đường huyết) và TIẾP TỤC truyền Insulin đến khi hết toan & đóng Anion Gap",
+          "tag": "optimal",
+          "points": 25,
+          "next": "outcome_saved",
+          "feedback": "Hoàn hảo! Đường huyết hạ nhanh hơn ceton nên phải bổ sung Glucose 5% để tiếp tục duy trì Insulin xóa sạch toan chuyển hóa!"
+        },
+        {
+          "id": "B",
+          "label": "Ngưng ngay truyền Insulin vì đường huyết đã về gần bình thường",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Ngưng Insulin sớm khi chưa hết ceton khiến toan ceton bùng phát trở lại!"
+        },
+        {
+          "id": "C",
+          "label": "Tiếp tục truyền Insulin liều cao không cần thêm Glucose",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Gây hạ đường huyết nặng hôn mê và co giật!"
+        },
+        {
+          "id": "D",
+          "label": "Chuyển ngay sang uống Metformin và ngưng dịch truyền",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Người bệnh ĐTĐ type 1 đang toan ceton cần Insulin duy trì đến khi hết toan hoàn toàn."
+        }
+      ]
+    },
+    "outcome_saved": {
+      "end": true,
+      "success": true,
+      "title": "Xử trí thành công DKA — Hết toan ceton & an toàn!",
+      "scene": "stable",
+      "statusBadge": "HOÀN TẤT · HR 78",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 78,
+        "bp": "116/74",
+        "spo2": 99,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang đều 78 bpm · pH 7.38, hết toan",
+        "pacer": null
+      },
+      "summary": "Bạn đã vượt qua hoàn hảo cả 3 điểm mấu chốt của DKA: bù dịch đầu tiên, hoãn Insulin khi K+ < 3.3 mmol/L, và thêm Glucose 5% duy trì Insulin đến khi đóng Anion Gap!"
+    },
+    "outcome_failed": {
+      "end": true,
+      "success": false,
+      "title": "Biến chứng nặng — Cần xem lại phác đồ DKA",
+      "scene": "arrest",
+      "statusBadge": "THẤT BẠI",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 0,
+        "ecg": "asystole",
+        "ecgLabel": "Đường đẳng điện kéo dài",
+        "pacer": null
+      },
+      "summary": "Sai thứ tự bù Kali/Insulin hoặc ngưng Insulin quá sớm đã gây biến chứng nguy hiểm."
+    }
+  }
+}

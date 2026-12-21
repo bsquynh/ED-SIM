@@ -1,0 +1,165 @@
+{
+  "id": "methanol_poisoning",
+  "version": "1.0.0",
+  "title": "Ngộ Độc Rượu Công Nghiệp (Methanol)",
+  "subtitle": "Toan chuyển hóa tăng Anion Gap & Osmolar Gap · Giải độc Fomepizole/Ethanol · Lọc máu",
+  "description": "Người bệnh nam 45 tuổi uống rượu không rõ nguồn gốc 18 giờ trước, nhập cấp cứu vì nhìn mờ như sương mù, thở nhanh sâu, pH 7.05, HCO3- 6 mmol/L, Anion Gap 32. Thực hành cấp cứu ngộ độc Methanol.",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 5,
+  "tags": ["Toxicology", "Methanol", "Acidosis", "Dialysis"],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "category": "Tầng 1 · Nhận diện & Chặn chuyển hóa độc chất",
+      "title": "Toan chuyển hóa nặng + nhìn mờ sau uống rượu không rõ nguồn gốc",
+      "scene": "bradycardia",
+      "statusBadge": "NGỘ ĐỘC RƯỢU",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 124,
+        "bp": "92/58",
+        "spo2": 96,
+        "ecg": "sinus_tachy",
+        "ecgLabel": "Nhịp nhanh xoang 124 bpm · Toan chuyển hóa nặng",
+        "pacer": null
+      },
+      "clinicalText": "Nam 45 tuổi uống rượu lạ 18 giờ trước, nhìn mờ như sương mù, thở nhanh sâu, pH 7.05, HCO3- 6 mmol/L. Thuốc giải độc đầu tay?",
+      "prompt": "Người bệnh nhìn mờ, toan chuyển hóa nặng tăng Anion Gap (pH 7.05, HCO3- 6 mmol/L) sau uống rượu không rõ nguồn gốc. Thuốc giải độc đặc hiệu đầu tay?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa chặn chuyển hóa",
+        "tag": "critical",
+        "points": -25,
+        "next": "methanol_dialysis",
+        "feedback": "Mỗi giờ chậm dùng chất ức chế ADH làm Methanol tiếp tục chuyển thành acid formic gây mù vĩnh viễn và tử vong!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Dùng ngay Fomepizole IV (hoặc Ethanol 10% IV) để ức chế ADH + Natri bicarbonate IV + Acid folinic",
+          "tag": "optimal",
+          "points": 25,
+          "next": "methanol_dialysis",
+          "feedback": "Chuẩn độc chất học! Fomepizole (hoặc Ethanol) ức chế enzyme Alcohol Dehydrogenase (ADH), chặn đứng việc tạo acid formic gây mù mắt và toan nặng!"
+        },
+        {
+          "id": "B",
+          "label": "Rửa dạ dày + uống than hoạt tính ngay dù đã uống rượu cách đây 18 giờ",
+          "tag": "suboptimal",
+          "points": -15,
+          "next": "methanol_dialysis",
+          "feedback": "Methanol hấp thu rất nhanh và KHÔNG gắn với than hoạt tính — rửa dạ dày sau 18 giờ không hiệu quả và làm chậm thuốc giải độc!"
+        },
+        {
+          "id": "C",
+          "label": "Chỉ truyền Glucose 5% và cho nằm ngủ chờ tự giải rượu",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Không ức chế chuyển hóa Methanol làm acid formic tích tụ gây mù lòa, hôn mê và ngưng tim!"
+        },
+        {
+          "id": "D",
+          "label": "Tiêm Naloxone 0.4 mg IV và Flumazenil IV",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Naloxone (giải độc Opioid) và Flumazenil (giải độc Benzodiazepine) hoàn toàn không có tác dụng với Methanol!"
+        }
+      ]
+    },
+    "methanol_dialysis": {
+      "category": "Tầng 2 · Loại bỏ độc chất triệt để",
+      "title": "Người bệnh có tổn thương thị giác + pH 7.05 nặng — Bước sống còn tiếp theo?",
+      "scene": "pacing",
+      "statusBadge": "CHỈ ĐỊNH LỌC MÁU",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 116,
+        "bp": "96/60",
+        "spo2": 97,
+        "ecg": "sinus_tachy",
+        "ecgLabel": "Nhịp nhanh xoang 116 bpm · Đang truyền giải độc",
+        "pacer": null
+      },
+      "clinicalText": "Đã truyền thuốc ức chế chuyển hóa và Bicarbonate, nhưng người bệnh vẫn nhìn mờ nặng và pH 7.08. Bước quyết định?",
+      "prompt": "Ngộ độc Methanol có tổn thương thị giác và toan chuyển hóa nặng (pH < 7.25). Bước điều trị sống còn tiếp theo?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa lọc máu",
+        "tag": "critical",
+        "points": -20,
+        "next": "outcome_failed",
+        "feedback": "Bỏ lỡ chỉ định lọc máu cấp cứu gây tổn thương thần kinh thị giác vĩnh viễn và tử vong."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Kích hoạt lọc máu cấp cứu (Hemodialysis) ngay để thải trực tiếp Methanol và acid formic + duy trì Fomepizole/Ethanol trong lọc máu",
+          "tag": "optimal",
+          "points": 30,
+          "next": "outcome_saved",
+          "feedback": "Hoàn hảo! Lọc máu cấp cứu thải sạch cả Methanol lẫn acid formic đồng thời chỉnh nhanh toan chuyển hóa, cứu được thị lực và tính mạng người bệnh!"
+        },
+        {
+          "id": "B",
+          "label": "Chỉ dùng Fomepizole đơn độc và chờ thận tự thải trong 5 ngày",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Khi đã có toan nặng pH 7.05 và nhìn mờ, chỉ dùng Fomepizole không thải kịp acid formic đã hình thành!"
+        },
+        {
+          "id": "C",
+          "label": "Tiêm lợi tiểu Furosemide liều cao để tiểu ra Methanol",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Lợi tiểu không giúp thải trừ hiệu quả Methanol hay acid formic và gây tụt áp nặng thêm!"
+        },
+        {
+          "id": "D",
+          "label": "Ngưng Bicarbonate và cho về theo dõi khám mắt ngoại trú",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Toan chuyển hóa nặng pH 7.08 có nguy cơ ngưng tim và mù vĩnh viễn!"
+        }
+      ]
+    },
+    "outcome_saved": {
+      "end": true,
+      "success": true,
+      "title": "Giải độc & Lọc máu thành công — Cứu sống người bệnh & thị lực!",
+      "scene": "stable",
+      "statusBadge": "HOÀN TẤT · HR 82",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 82,
+        "bp": "118/74",
+        "spo2": 99,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang đều 82 bpm · pH 7.38",
+        "pacer": null
+      },
+      "summary": "Nhờ dùng sớm Fomepizole/Ethanol ức chế ADH, bổ sung Acid folinic, Bicarbonate và lọc máu cấp cứu kịp thời, pH đã về 7.38 và thị lực phục hồi tốt!"
+    },
+    "outcome_failed": {
+      "end": true,
+      "success": false,
+      "title": "Biến chứng nặng — Cần xem lại phác đồ Ngộ độc Methanol",
+      "scene": "arrest",
+      "statusBadge": "THẤT BẠI",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 0,
+        "ecg": "asystole",
+        "ecgLabel": "Đường đẳng điện kéo dài",
+        "pacer": null
+      },
+      "summary": "Chậm dùng chất ức chế ADH (Fomepizole/Ethanol) hoặc bỏ qua lọc máu cấp cứu đã dẫn đến toan nặng không hồi phục."
+    }
+  }
+}

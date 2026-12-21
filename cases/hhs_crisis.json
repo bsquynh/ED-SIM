@@ -1,0 +1,283 @@
+{
+  "id": "hhs_crisis",
+  "version": "1.0.0",
+  "title": "Hôn Mê Tăng Áp Lực Thẩm Thấu (HHS)",
+  "subtitle": "Bù dịch tích cực · Insulin liều thấp 0.05 UI/kg/giờ · Phòng phù não & Huyết khối",
+  "description": "Người bệnh nam 72 tuổi đái tháo đường type 2, sốt tiểu buốt 5 ngày, lơ mơ dần, mất nước rất nặng, đường huyết 48 mmol/L, áp lực thẩm thấu 352 mOsm/kg, pH 7.36, ceton âm tính. Thực hành hồi sức HHS chuẩn mực.",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 5,
+  "tags": ["Emergency", "HHS", "Endocrine", "Fluid", "Insulin"],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "category": "Tầng 1 · Hồi sức dịch số 1",
+      "title": "Tăng áp lực thẩm thấu máu nặng (48 mmol/L, 352 mOsm/kg) không toan ceton",
+      "scene": "bradycardia",
+      "statusBadge": "MẤT NƯỚC RẤT NẶNG",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 122,
+        "bp": "84/50",
+        "spo2": 95,
+        "ecg": "sinus_tachy",
+        "ecgLabel": "Nhịp nhanh xoang 122 bpm · Mất nước nặng",
+        "pacer": null
+      },
+      "clinicalText": "Nam 72 tuổi sốt tiểu buốt 5 ngày, lơ mơ, môi khô nứt, đường huyết 48 mmol/L, áp lực thẩm thấu 352 mOsm/kg, pH 7.36. Ưu tiên số 1?",
+      "prompt": "Người bệnh HHS nặng (đường huyết 48 mmol/L, áp lực thẩm thấu 352 mOsm/kg, HA 84/50 mmHg, ceton âm tính). Ưu tiên số 1?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa bù dịch",
+        "tag": "critical",
+        "points": -20,
+        "next": "hhs_insulin",
+        "feedback": "Bù dịch tinh thể là trụ cột quan trọng nhất trong HHS (thường thiếu 8–10 lít dịch)."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Bù dịch tích cực NaCl 0.9% (1–1.5 lít giờ đầu) để phục hồi tưới máu và hạ đường huyết từ từ",
+          "tag": "optimal",
+          "points": 25,
+          "next": "hhs_insulin",
+          "feedback": "Chuẩn mực! Trong HHS, bù dịch NaCl 0.9% trước giúp tự hạ đường huyết 4–5 mmol/L/giờ, phục hồi tưới máu thận và tránh tụt áp lực thẩm thấu đột ngột."
+        },
+        {
+          "id": "B",
+          "label": "Tiêm ngay bolus Insulin liều cao 0.2 UI/kg IV trước khi truyền dịch",
+          "tag": "critical",
+          "points": -30,
+          "next": "hhs_cerebral_edema",
+          "feedback": "Nguy hiểm! Dùng Insulin liều cao sớm khi chưa bù dịch làm kéo nước vào nội bào gây sụp đổ tuần hoàn và tụt áp lực thẩm thấu đột ngột gây phù não!"
+        },
+        {
+          "id": "C",
+          "label": "Truyền ngay dung dịch nhược trương NaCl 0.45% tốc độ tối đa khi HA đang 84/50",
+          "tag": "critical",
+          "points": -25,
+          "next": "hhs_cerebral_edema",
+          "feedback": "Khi đang tụt huyết áp bắt buộc dùng dịch đẳng trương NaCl 0.9% trước — dịch nhược trương sớm gây tụt áp nặng và phù não!"
+        },
+        {
+          "id": "D",
+          "label": "Chỉ cho uống nước lọc qua sonde dạ dày và uống thuốc hạ đường huyết",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "HHS nặng hôn mê/tụt áp bắt buộc hồi sức dịch tĩnh mạch tích cực!"
+        }
+      ]
+    },
+    "hhs_insulin": {
+      "category": "Tầng 2 · Kiểm soát Insulin liều thấp & Đích hạ thẩm thấu",
+      "title": "Sau 2 lít NaCl 0.9%, HA 106/66 mmHg, K+ 4.1 mmol/L, đường huyết còn 40 mmol/L",
+      "scene": "pacing",
+      "statusBadge": "CHỈNH INSULIN",
+      "statusColor": "amber",
+      "vitals": {
+        "hr": 102,
+        "bp": "106/66",
+        "spo2": 96,
+        "ecg": "sinus_tachy",
+        "ecgLabel": "Nhịp nhanh xoang 102 bpm · Huyết áp cải thiện",
+        "pacer": null
+      },
+      "clinicalText": "Sau 2 lít NaCl 0.9%, huyết áp lên 106/66 mmHg, K+ 4.1 mmol/L, đường huyết còn 40 mmol/L. Dùng Insulin thế nào?",
+      "prompt": "Đã bù dịch tốt và K+ 4.1 mmol/L, đường huyết giảm chậm lại ở 40 mmol/L. Khởi động Insulin thế nào cho an toàn?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa chỉnh Insulin",
+        "tag": "suboptimal",
+        "points": -5,
+        "next": "hhs_underlying",
+        "feedback": "Trong HHS dùng Insulin truyền liều thấp hơn DKA (0.05 UI/kg/giờ) để tránh hạ thẩm thấu quá nhanh."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Truyền Insulin tĩnh mạch liều thấp 0.05 UI/kg/giờ, hạ đường huyết từ từ (3–4 mmol/L/giờ) + bù Kali theo dõi sát",
+          "tag": "optimal",
+          "points": 25,
+          "next": "hhs_underlying",
+          "feedback": "Chính xác! Liều Insulin thấp (0.05 UI/kg/giờ) giúp hạ áp lực thẩm thấu an toàn (< 3–8 mOsm/kg/giờ), tránh biến chứng phù não và hủy myelin cầu não!"
+        },
+        {
+          "id": "B",
+          "label": "Truyền Insulin liều cao 0.25 UI/kg/giờ để đưa đường huyết về 6 mmol/L trong 2 giờ",
+          "tag": "critical",
+          "points": -25,
+          "next": "hhs_cerebral_edema",
+          "feedback": "Hạ đường huyết quá nhanh gây dịch chuyển nước đột ngột vào tế bào não dẫn đến phù não cấp!"
+        },
+        {
+          "id": "C",
+          "label": "Tiêm Natri bicarbonate 8.4% để hạ áp lực thẩm thấu",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "pH đang 7.36 không toan — truyền Bicarbonate ưu trương còn làm tăng áp lực thẩm thấu nặng hơn!"
+        },
+        {
+          "id": "D",
+          "label": "Cắt toàn bộ dịch truyền ngay khi HA lên 106/66 mmHg",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Người bệnh HHS thiếu 8–10 lít dịch cần tiếp tục bù dịch có kiểm soát trong 24–48 giờ!"
+        }
+      ]
+    },
+    "hhs_cerebral_edema": {
+      "category": "Tầng 2b · Biến chứng phù não",
+      "title": "Cảnh báo: Người bệnh đột ngột đau đầu, kích thích, hôn mê sâu hơn (nghi phù não)!",
+      "scene": "arrest",
+      "statusBadge": "NGHI PHÙ NÃO",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 56,
+        "bp": "152/92",
+        "spo2": 91,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Mạch chậm + tăng áp lực nội sọ",
+        "pacer": null
+      },
+      "clinicalText": "Sau hạ đường huyết quá nhanh, người bệnh lơ mơ sâu dần, đồng tử giãn nhẹ, mạch chậm 56 l/p. Xử trí đảo ngược ngay?",
+      "prompt": "Nghi phù não cấp do tụt áp lực thẩm thấu quá nhanh. Xử trí cấp cứu ngay?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa chống phù não",
+        "tag": "critical",
+        "points": -30,
+        "next": "outcome_failed",
+        "feedback": "Chậm xử trí phù não cấp gây tụt kẹt não tử vong."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Giảm tốc độ dịch/Insulin + nâng đầu 30° + truyền Mannitol (hoặc NaCl 3% ưu trương) chống phù não",
+          "tag": "optimal",
+          "points": 25,
+          "next": "hhs_underlying",
+          "feedback": "Kịp thời cứu não! Chống phù não bằng Mannitol/NaCl 3% và làm chậm tốc độ hạ thẩm thấu đã cải thiện tri giác!"
+        },
+        {
+          "id": "B",
+          "label": "Truyền thêm dịch nhược trương NaCl 0.45% thật nhanh",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Dịch nhược trương làm phù não bùng phát và tụt kẹt não!"
+        },
+        {
+          "id": "C",
+          "label": "Tăng liều Insulin gấp đôi để hạ đường thêm",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Càng làm giảm áp lực thẩm thấu ngoại bào và nặng phù não!"
+        },
+        {
+          "id": "D",
+          "label": "Nằm đầu thấp và chờ chụp MRI não",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Nằm đầu thấp làm tăng áp lực nội sọ và trì hoãn điều trị cấp cứu."
+        }
+      ]
+    },
+    "hhs_underlying": {
+      "category": "Tầng 3 · Xử trí yếu tố khởi phát & Dự phòng huyết khối",
+      "title": "Áp lực thẩm thấu đang hạ an toàn — Bước hoàn thiện điều trị HHS?",
+      "scene": "pacing",
+      "statusBadge": "HOÀN THIỆN PHÁC ĐỒ",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 86,
+        "bp": "118/72",
+        "spo2": 97,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang đều 86 bpm · Tri giác cải thiện",
+        "pacer": null
+      },
+      "clinicalText": "Người bệnh tỉnh hơn, huyết động ổn định, bạch cầu niệu dương tính. Bước quan trọng song song để ngừa tử vong?",
+      "prompt": "Người bệnh HHS trên nền nhiễm trùng tiết niệu, tình trạng cô đặc máu nặng. Bước quan trọng song song?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa chốt hỗ trợ",
+        "tag": "suboptimal",
+        "points": -5,
+        "next": "outcome_saved",
+        "feedback": "Cần kháng sinh điều trị nhiễm trùng khởi phát và dự phòng huyết khối (LMWH) vì HHS tăng đông rất mạnh."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Dùng kháng sinh điều trị nhiễm trùng tiết niệu + dự phòng huyết khối tĩnh mạch sâu (LMWH) + thêm Glucose 5% khi đường huyết < 14–16 mmol/L",
+          "tag": "optimal",
+          "points": 25,
+          "next": "outcome_saved",
+          "feedback": "Hoàn hảo! HHS có nguy cơ huyết khối tĩnh mạch/động mạch rất cao do cô đặc máu, nên dự phòng LMWH cùng điều trị nhiễm trùng khởi phát là bắt buộc!"
+        },
+        {
+          "id": "B",
+          "label": "Không cần kháng sinh và không cần dự phòng huyết khối",
+          "tag": "suboptimal",
+          "points": -15,
+          "next": "outcome_saved",
+          "feedback": "Bỏ sót ổ nhiễm trùng và nguy cơ thuyên tắc phổi (PE) ở người bệnh HHS."
+        },
+        {
+          "id": "C",
+          "label": "Hạ đường huyết xuống 3.5 mmol/L cho sạch đường",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Gây hạ đường huyết nặng tổn thương não!"
+        },
+        {
+          "id": "D",
+          "label": "Cho xuất viện ngay trong ngày",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "HHS cần điều trị nội trú đến khi áp lực thẩm thấu < 315 mOsm/kg và ăn uống bình thường."
+        }
+      ]
+    },
+    "outcome_saved": {
+      "end": true,
+      "success": true,
+      "title": "Xử trí thành công HHS — Người bệnh tỉnh táo & an toàn!",
+      "scene": "stable",
+      "statusBadge": "HOÀN TẤT · HR 80",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 80,
+        "bp": "120/74",
+        "spo2": 98,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang đều 80 bpm · Áp lực thẩm thấu bình thường",
+        "pacer": null
+      },
+      "summary": "Nhờ bù dịch NaCl 0.9% đầu tiên, truyền Insulin liều thấp hạ thẩm thấu từ từ, điều trị nhiễm trùng và dự phòng huyết khối, người bệnh đã hồi phục hoàn toàn!"
+    },
+    "outcome_failed": {
+      "end": true,
+      "success": false,
+      "title": "Biến chứng nặng — Cần xem lại phác đồ HHS",
+      "scene": "arrest",
+      "statusBadge": "THẤT BẠI",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 0,
+        "ecg": "asystole",
+        "ecgLabel": "Đường đẳng điện kéo dài",
+        "pacer": null
+      },
+      "summary": "Hạ đường huyết quá nhanh gây phù não hoặc hồi sức dịch chưa đúng đã dẫn đến biến chứng nặng."
+    }
+  }
+}

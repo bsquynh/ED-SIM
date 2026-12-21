@@ -1,0 +1,347 @@
+{
+  "id": "torsades_tdp",
+  "version": "1.0.0",
+  "title": "Xoắn Đỉnh (Torsades de Pointes) trên nền QT kéo dài",
+  "subtitle": "Ngất tái diễn · MgSO4 2g IV · Đảo ngược ngưng tim · Chỉnh điện giải & ngừng thuốc kéo dài QT",
+  "description": "Người bệnh nữ 54 tuổi tiền sử tiêu chảy kéo dài và đang dùng kháng sinh nhóm macrolide, nhập cấp cứu vì hồi hộp, choáng váng, ngất thoáng qua. Thực hành nhận diện sóng xoắn đỉnh, dùng Magnesium sulfate, tránh thuốc kéo dài QT và đảo ngược khi mất mạch.",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 5,
+  "tags": ["ACLS", "Torsades", "Long QT", "MgSO4"],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "category": "Tầng 1 · Tiếp nhận",
+      "title": "Cơn xoắn đỉnh có mạch — Huyết động còn tạm ổn",
+      "scene": "bradycardia",
+      "statusBadge": "XOẮN ĐỈNH",
+      "statusColor": "amber",
+      "vitals": {
+        "hr": 218,
+        "bp": "98/62",
+        "spo2": 94,
+        "ecg": "tdp",
+        "ecgLabel": "Nhịp nhanh thất đa dạng xoắn quanh đường đẳng điện (TdP)",
+        "pacer": null
+      },
+      "clinicalText": "Nữ 54 tuổi tiêu chảy nhiều ngày, đang uống macrolide, vào viện vì choáng váng, còn tỉnh và bắt được mạch. Xử trí đầu tiên?",
+      "prompt": "Người bệnh nữ 54 tuổi choáng váng, còn tỉnh và bắt được mạch, monitor hiện cơn nhịp nhanh phức bộ rộng biên độ xoắn quanh trục. Xử trí đầu tiên?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa xử trí",
+        "tag": "critical",
+        "points": -20,
+        "next": "tdp_pulseless",
+        "feedback": "Chậm xử trí khiến cơn xoắn đỉnh kéo dài và người bệnh mất mạch!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Truyền tĩnh mạch Magnesium sulfate 2 g trong 10–15 phút",
+          "tag": "optimal",
+          "points": 25,
+          "next": "post_mg_recurrent",
+          "feedback": "Chuẩn ACLS! Magnesium sulfate 2 g IV là thuốc đầu tay cho Xoắn đỉnh (TdP), ngay cả khi nồng độ Mg máu bình thường."
+        },
+        {
+          "id": "B",
+          "label": "Truyền nhanh Amiodarone 150 mg IV",
+          "tag": "critical",
+          "points": -25,
+          "next": "amio_worsened_tdp",
+          "feedback": "Nguy hiểm! Amiodarone kéo dài thêm khoảng QT và làm cơn xoắn đỉnh bùng phát nặng hơn!"
+        },
+        {
+          "id": "C",
+          "label": "Tiêm nhanh Adenosine 6 mg IV",
+          "tag": "suboptimal",
+          "points": -15,
+          "next": "tdp_pulseless",
+          "feedback": "Adenosine không có tác dụng với nhịp nhanh thất đa dạng và làm trì hoãn điều trị dẫn đến mất mạch!"
+        },
+        {
+          "id": "D",
+          "label": "Theo dõi thêm chờ xét nghiệm điện giải về",
+          "tag": "critical",
+          "points": -25,
+          "next": "tdp_pulseless",
+          "feedback": "Không thể chờ đợi khi người bệnh đang có cơn xoắn đỉnh — cơn nhanh chóng thoái hóa gây mất mạch!"
+        }
+      ]
+    },
+    "amio_worsened_tdp": {
+      "category": "Tầng 1b · Biến chứng do thuốc",
+      "title": "Amiodarone làm QT dài thêm — Cơn xoắn đỉnh nặng lên, tụt áp!",
+      "scene": "arrest",
+      "statusBadge": "TỤT ÁP NẶNG",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 230,
+        "bp": "66/40",
+        "spo2": 88,
+        "ecg": "tdp",
+        "ecgLabel": "Xoắn đỉnh kéo dài · Huyết động không ổn định",
+        "pacer": null
+      },
+      "clinicalText": "Sau truyền thuốc, người bệnh lơ mơ, huyết áp tụt sâu còn 66/40 mmHg, vẫn còn mạch yếu. Xử trí sửa sai ngay?",
+      "prompt": "Người bệnh lơ mơ, tụt áp 66/40 mmHg trên nền cơn xoắn đỉnh kéo dài. Xử trí ngay?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa sốc điện",
+        "tag": "critical",
+        "points": -25,
+        "next": "tdp_pulseless",
+        "feedback": "Chậm phá rung trên nền xoắn đỉnh tụt áp khiến người bệnh mất mạch!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Sốc điện không đồng bộ (Defib 200J) ngay + Magnesium sulfate 2 g IV",
+          "tag": "optimal",
+          "points": 25,
+          "next": "electrolyte_fix",
+          "shock": true,
+          "feedback": "Sửa sai xuất sắc! Với nhịp nhanh đa dạng/xoắn đỉnh không ổn định, máy SYNC khó bắt sóng R nên dùng sốc không đồng bộ (Defib) kèm MgSO4 2 g IV."
+        },
+        {
+          "id": "B",
+          "label": "Lặp lại thêm liều Amiodarone 300 mg IV",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Tiếp tục dùng Amiodarone làm kéo dài QT nặng thêm và gây ngưng tim kháng trị!"
+        },
+        {
+          "id": "C",
+          "label": "Truyền thêm Procainamide hoặc Sotalol IV",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Procainamide và Sotalol đều kéo dài QT — chống chỉ định tuyệt đối trong xoắn đỉnh!"
+        },
+        {
+          "id": "D",
+          "label": "Chỉ cho thở oxy và chờ thuốc thải trừ",
+          "tag": "critical",
+          "points": -30,
+          "next": "tdp_pulseless",
+          "feedback": "Người bệnh đang sốc nặng và nhanh chóng rơi vào ngưng tim!"
+        }
+      ]
+    },
+    "post_mg_recurrent": {
+      "category": "Tầng 2 · Diễn tiến sau MgSO4",
+      "title": "Cơn tái phát mạnh hơn kèm tụt huyết áp nặng!",
+      "scene": "pacing",
+      "statusBadge": "TÁI PHÁT NẶNG",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 226,
+        "bp": "68/42",
+        "spo2": 89,
+        "ecg": "tdp",
+        "ecgLabel": "Xoắn đỉnh tái phát · Huyết động không ổn định",
+        "pacer": null
+      },
+      "clinicalText": "Đang truyền Magnesium thì người bệnh đột ngột lơ mơ, huyết áp tụt 68/42 mmHg, mạch cảnh còn nhưng rất yếu. Xử trí ngay?",
+      "prompt": "Cơn xoắn đỉnh tái phát gây lơ mơ, tụt áp 68/42 mmHg. Xử trí tức thì?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa sốc điện",
+        "tag": "critical",
+        "points": -20,
+        "next": "tdp_pulseless",
+        "feedback": "Không cắt cơn kịp thời làm xoắn đỉnh thoái hóa thành rung thất mất mạch!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Sốc điện không đồng bộ (Defib 120–200J) ngay để cắt cơn",
+          "tag": "optimal",
+          "points": 25,
+          "next": "electrolyte_fix",
+          "shock": true,
+          "feedback": "Chính xác! Khi xoắn đỉnh gây rối loạn huyết động nặng, ưu tiên phá rung không đồng bộ ngay vì hình dạng QRS biến đổi liên tục khiến chế độ SYNC khó đồng bộ."
+        },
+        {
+          "id": "B",
+          "label": "Đổi sang truyền Amiodarone 300 mg IV",
+          "tag": "critical",
+          "points": -25,
+          "next": "tdp_pulseless",
+          "feedback": "Amiodarone làm nặng thêm QT kéo dài và thúc đẩy rung thất mất mạch!"
+        },
+        {
+          "id": "C",
+          "label": "Bật chế độ sốc điện đồng bộ (SYNC 50J)",
+          "tag": "suboptimal",
+          "points": -15,
+          "next": "tdp_pulseless",
+          "shock": true,
+          "feedback": "Hình thái QRS thay đổi liên tục nên SYNC dễ trì hoãn phóng xung, người bệnh tụt sang mất mạch!"
+        },
+        {
+          "id": "D",
+          "label": "Tiêm chẹn beta tĩnh mạch để làm chậm nhịp tim",
+          "tag": "critical",
+          "points": -25,
+          "next": "tdp_pulseless",
+          "feedback": "Làm chậm nhịp tim trong QT kéo dài mắc phải càng kéo dài QT và làm xoắn đỉnh nặng hơn!"
+        }
+      ]
+    },
+    "tdp_pulseless": {
+      "category": "Tầng 2b · Code Blue",
+      "title": "Biến chứng: Xoắn đỉnh thoái hóa thành ngưng tim mất mạch!",
+      "scene": "arrest",
+      "statusBadge": "NGƯNG TIM · CPR",
+      "statusColor": "red",
+      "cprActive": true,
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 64,
+        "ecg": "vf",
+        "ecgLabel": "Rung thất / Xoắn đỉnh vô mạch",
+        "pacer": null
+      },
+      "clinicalText": "Người bệnh đột ngột mất ý thức, ngưng thở, không bắt được mạch cảnh! Xem monitor và đảo ngược ngay!",
+      "prompt": "Xoắn đỉnh đã thoái hóa thành ngưng tim mất mạch! Xử trí đảo ngược ngay:",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa phá rung",
+        "tag": "critical",
+        "points": -30,
+        "next": "outcome_failed",
+        "feedback": "Chậm phá rung và ép tim trong ngưng tim khiến hồi sức thất bại."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Phá rung không đồng bộ (Defib 200J) + CPR ngay + Magnesium sulfate 2 g IV",
+          "tag": "optimal",
+          "points": 30,
+          "next": "electrolyte_fix",
+          "shock": true,
+          "feedback": "Cứu nguy thành công! Phá rung kết hợp CPR và Magnesium sulfate 2 g IV đã đưa người bệnh tái lập tuần hoàn (ROSC)!"
+        },
+        {
+          "id": "B",
+          "label": "Chỉ tiêm Magnesium sulfate chậm, không sốc điện",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Khi đã mất mạch, bắt buộc phải phá rung không đồng bộ và ép tim ngay lập tức!"
+        },
+        {
+          "id": "C",
+          "label": "Tiêm Atropine 1 mg IV và bóp bóng",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Atropine không có vai trò trong rung thất / xoắn đỉnh vô mạch."
+        },
+        {
+          "id": "D",
+          "label": "Tiêm Amiodarone 300 mg IV trước rồi chờ 2 phút",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Trì hoãn sốc điện và dùng thuốc kéo dài QT trên nền xoắn đỉnh khiến hồi sức thất bại."
+        }
+      ]
+    },
+    "electrolyte_fix": {
+      "category": "Tầng 3 · Dự phòng tái phát",
+      "title": "Đã cắt cơn — Kết quả K+ 2.6 mmol/L, Mg2+ 1.1 mg/dL, QTc 560 ms",
+      "scene": "pacing",
+      "statusBadge": "ỔN ĐỊNH TẠM",
+      "statusColor": "cyan",
+      "vitals": {
+        "hr": 62,
+        "bp": "106/68",
+        "spo2": 96,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang tạm ổn · QTc kéo dài 560 ms",
+        "pacer": null
+      },
+      "clinicalText": "Đã cắt cơn, người bệnh tỉnh lại. Xét nghiệm K+ 2.6 mmol/L, Mg2+ 1.1 mg/dL, QTc 560 ms. Xử trí phòng tái phát?",
+      "prompt": "Đã về nhịp xoang, nhưng K+ 2.6 mmol/L, Mg2+ 1.1 mg/dL và QTc 560 ms. Chiến lược phòng tái phát?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa chỉnh nguyên nhân",
+        "tag": "suboptimal",
+        "points": -5,
+        "next": "outcome_saved",
+        "feedback": "Cần bồi phụ Kali, Magie, ngừng toàn bộ thuốc kéo dài QT và dự phòng tăng nhịp (overdrive pacing/isoproterenol) nếu nhịp chậm tái phát."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Ngừng macrolide & thuốc kéo dài QT, bù Kali (> 4.0) + MgSO4, giữ nhịp ≥ 90 nếu tái cơn",
+          "tag": "optimal",
+          "points": 25,
+          "next": "outcome_saved",
+          "feedback": "Hoàn hảo! Loại bỏ thuốc gây QT dài, nâng K+ > 4.0 mmol/L và Mg2+ > 2.0 mg/dL giúp rút ngắn QTc và ngăn chặn triệt để xoắn đỉnh tái phát."
+        },
+        {
+          "id": "B",
+          "label": "Tiếp tục uống macrolide cho đủ liệu trình, chỉ truyền nước muối",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Không ngừng thuốc kéo dài QT và không bù K+/Mg2+ khiến xoắn đỉnh tái phát và ngưng tim!"
+        },
+        {
+          "id": "C",
+          "label": "Kê Amiodarone uống dự phòng loạn nhịp lâu dài",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Amiodarone kéo dài thêm QT — chống chỉ định trong xoắn đỉnh do QT dài mắc phải!"
+        },
+        {
+          "id": "D",
+          "label": "Cho xuất viện về nhà uống nước điện giải",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Hạ Kali nặng và QTc 560 ms có nguy cơ đột tử rất cao, bắt buộc nhập viện theo dõi monitor liên tục."
+        }
+      ]
+    },
+    "outcome_saved": {
+      "end": true,
+      "success": true,
+      "title": "Kiểm soát hoàn toàn Xoắn đỉnh — Người bệnh an toàn!",
+      "scene": "stable",
+      "statusBadge": "HOÀN TẤT · HR 78",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 78,
+        "bp": "116/72",
+        "spo2": 98,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang đều 78 bpm · QTc cải thiện",
+        "pacer": null
+      },
+      "summary": "Người bệnh tỉnh táo, nhịp xoang đều 78 l/p, HA 116/72 mmHg sau khi được dùng MgSO4, bồi phụ K+/Mg2+ và ngừng thuốc kéo dài QT."
+    },
+    "outcome_failed": {
+      "end": true,
+      "success": false,
+      "title": "Hồi sức thất bại — Cần xem lại phác đồ Xoắn đỉnh",
+      "scene": "arrest",
+      "statusBadge": "THẤT BẠI",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 0,
+        "ecg": "asystole",
+        "ecgLabel": "Đường đẳng điện kéo dài",
+        "pacer": null
+      },
+      "summary": "Quyết định sai (trì hoãn phá rung hoặc dùng thuốc kéo dài QT như Amiodarone) đã khiến cơn xoắn đỉnh diễn tiến tử vong."
+    }
+  }
+}

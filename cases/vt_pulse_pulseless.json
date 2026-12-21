@@ -1,0 +1,288 @@
+{
+  "id": "vt_pulse_pulseless",
+  "version": "1.0.0",
+  "title": "Nhịp Nhanh Thất Có Mạch chuyển sang Vô Mạch",
+  "subtitle": "Monomorphic VT · Sốc điện đồng bộ · Mất mạch chuyển Defib & CPR · ROSC",
+  "description": "Người bệnh nam 66 tuổi tiền sử nhồi máu cơ tim cũ, nhập cấp cứu vì hồi hộp trống ngực, mạch nhanh đều phức bộ rộng 185 l/p. Thực hành phân tầng ổn định/không ổn định, sốc điện đồng bộ và chuyển ngay sang phác đồ phá rung + CPR khi mất mạch.",
+  "difficulty": "Intermediate",
+  "estimatedMinutes": 5,
+  "tags": ["ACLS", "VT", "Cardioversion", "Defib", "ROSC"],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "category": "Tầng 1 · Nhịp nhanh phức bộ rộng có mạch",
+      "title": "Nhịp nhanh thất đơn dạng có mạch — Huyết động còn ổn định",
+      "scene": "bradycardia",
+      "statusBadge": "NHANH THẤT CÓ MẠCH",
+      "statusColor": "amber",
+      "vitals": {
+        "hr": 185,
+        "bp": "112/74",
+        "spo2": 96,
+        "ecg": "vt",
+        "ecgLabel": "Nhịp nhanh thất đơn dạng đều 185 bpm",
+        "pacer": null
+      },
+      "clinicalText": "Nam 66 tuổi tiền sử nhồi máu cơ tim cũ, hồi hộp, tỉnh táo, không đau ngực, mạch quay bắt rõ. Xử trí đầu tiên?",
+      "prompt": "Người bệnh tỉnh táo, HA 112/74 mmHg, bắt được mạch, monitor hiện nhịp nhanh phức bộ rộng đều 185 l/p. Xử trí đầu tiên?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa xử trí",
+        "tag": "suboptimal",
+        "points": -10,
+        "next": "vt_unstable",
+        "feedback": "Trì hoãn xử trí khiến nhịp nhanh thất kéo dài và chuyển sang rối loạn huyết động!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Truyền tĩnh mạch Amiodarone 150 mg trong 10 phút + chuẩn bị máy sốc điện",
+          "tag": "optimal",
+          "points": 25,
+          "next": "vt_unstable",
+          "feedback": "Đúng phác đồ ACLS! Với nhịp nhanh thất đơn dạng có mạch ổn định, thuốc chống loạn nhịp (Amiodarone 150 mg IV hoặc Procainamide) là lựa chọn phù hợp. Tuy nhiên vài phút sau huyết động bắt đầu xấu đi!"
+        },
+        {
+          "id": "B",
+          "label": "Tiêm tĩnh mạch Verapamil hoặc Diltiazem để hạ tần số tim",
+          "tag": "critical",
+          "points": -25,
+          "next": "vt_pulseless",
+          "feedback": "Chống chỉ định! Chẹn kênh canxi trên nhịp nhanh phức bộ rộng/VT gây tụt huyết áp nặng và mất mạch đột ngột!"
+        },
+        {
+          "id": "C",
+          "label": "Sốc điện không đồng bộ 200J ngay dù người bệnh đang tỉnh táo",
+          "tag": "critical",
+          "points": -25,
+          "next": "vt_pulseless",
+          "shock": true,
+          "feedback": "Sai nghiêm trọng! Sốc không đồng bộ trên người bệnh còn mạch có thể đánh trúng pha T gây rung thất/mất mạch!"
+        },
+        {
+          "id": "D",
+          "label": "Cho người bệnh về nhà uống chẹn beta theo dõi",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Nhịp nhanh thất có nguy cơ tụt sang ngưng tim bất cứ lúc nào — không được cho về!"
+        }
+      ]
+    },
+    "vt_unstable": {
+      "category": "Tầng 2 · Diễn tiến không ổn định",
+      "title": "Huyết động xấu đi — Đau ngực, vã mồ hôi, HA tụt 76/48!",
+      "scene": "pacing",
+      "statusBadge": "KHÔNG ỔN ĐỊNH",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 188,
+        "bp": "76/48",
+        "spo2": 90,
+        "ecg": "vt",
+        "ecgLabel": "Nhịp nhanh thất đơn dạng · Huyết động không ổn định",
+        "pacer": null
+      },
+      "clinicalText": "Đang truyền thuốc thì người bệnh đau ngực dữ dội, vã mồ hôi, lơ mơ, vẫn còn mạch cảnh yếu. Hành động ngay?",
+      "prompt": "Người bệnh đau ngực, lơ mơ, HA tụt 76/48 mmHg nhưng vẫn còn mạch cảnh. Chọn thao tác chính xác:",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa sốc điện đồng bộ",
+        "tag": "critical",
+        "points": -20,
+        "next": "vt_pulseless",
+        "feedback": "Chậm sốc điện đồng bộ khiến người bệnh mất mạch hoàn toàn!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Sốc điện đồng bộ (Synchronized Cardioversion 100J) ngay (an thần nhanh nếu kịp)",
+          "tag": "optimal",
+          "points": 25,
+          "next": "vt_pulseless",
+          "shock": true,
+          "feedback": "Đúng chỉ định ACLS cho VT có mạch không ổn định! Tuy nhiên đúng lúc chuẩn bị/sau cú sốc, người bệnh đột ngột mất mạch cảnh!"
+        },
+        {
+          "id": "B",
+          "label": "Tiếp tục chờ hết chai Amiodarone 10 phút rồi đánh giá lại",
+          "tag": "suboptimal",
+          "points": -15,
+          "next": "vt_pulseless",
+          "feedback": "Khi đã có dấu hiệu sốc/tụt huyết áp, không được chờ thuốc — người bệnh đã rơi vào mất mạch!"
+        },
+        {
+          "id": "C",
+          "label": "Tiêm Adenosine 12 mg IV nhanh",
+          "tag": "critical",
+          "points": -25,
+          "next": "vt_pulseless",
+          "feedback": "Adenosine không dùng cho VT không ổn định và làm mất thời gian vàng!"
+        },
+        {
+          "id": "D",
+          "label": "Truyền Nitroglycerin giảm đau ngực",
+          "tag": "critical",
+          "points": -25,
+          "next": "vt_pulseless",
+          "feedback": "Giãn mạch khi HA 76/48 mmHg làm sụp đổ tuần hoàn ngay lập tức!"
+        }
+      ]
+    },
+    "vt_pulseless": {
+      "category": "Tầng 3 · Chuyển sang Vô mạch (Code Blue)",
+      "title": "NGƯNG TIM: Nhịp nhanh thất vô mạch (Pulseless VT)!",
+      "scene": "arrest",
+      "statusBadge": "VÔ MẠCH · CODE BLUE",
+      "statusColor": "red",
+      "cprActive": true,
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 64,
+        "ecg": "vt",
+        "ecgLabel": "Nhịp nhanh thất vô mạch (Pulseless VT)",
+        "pacer": null
+      },
+      "clinicalText": "Người bệnh đột ngột mất ý thức, ngưng thở, bắt mạch cảnh KHÔNG THẤY! Xem monitor và xử trí ngay!",
+      "prompt": "Monitor vẫn hiện nhịp nhanh phức bộ rộng nhưng người bệnh đã MẤT MẠCH (Pulseless VT). Xử trí ngay?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa phá rung",
+        "tag": "critical",
+        "points": -30,
+        "next": "outcome_failed",
+        "feedback": "Chậm phá rung và CPR trong Pulseless VT làm mất cơ hội cứu sống."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Tắt SYNC → Sốc điện không đồng bộ (Defib 120–200J) + CPR ngay lập tức",
+          "tag": "optimal",
+          "points": 30,
+          "next": "rosc_post_vt",
+          "shock": true,
+          "feedback": "Xuất sắc! Nhịp nhanh thất vô mạch xử trí giống hệt rung thất: phá rung không đồng bộ (Defib) + CPR chất lượng cao ngay lập tức — đã tái lập tuần hoàn (ROSC)!"
+        },
+        {
+          "id": "B",
+          "label": "Giữ chế độ đồng bộ (SYNC 100J) và không cần ép tim",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "shock": true,
+          "feedback": "Khi đã mất mạch bắt buộc chuyển Defib không đồng bộ năng lượng cao và ép tim ngay!"
+        },
+        {
+          "id": "C",
+          "label": "Chỉ tiêm Epinephrine 1 mg IV, bỏ qua sốc điện",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Pulseless VT là nhịp sốc được — không phá rung sẽ không cứu được người bệnh!"
+        },
+        {
+          "id": "D",
+          "label": "Đặt máy tạo nhịp qua da (TCP) 70 l/p",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Tạo nhịp qua da không có chỉ định trong nhịp nhanh thất vô mạch."
+        }
+      ]
+    },
+    "rosc_post_vt": {
+      "category": "Tầng 4 · Sau ROSC & Phòng tái phát",
+      "title": "Đã tái lập tuần hoàn (ROSC) — Dự phòng tái phát VT",
+      "scene": "pacing",
+      "statusBadge": "ROSC · THEO DÕI",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 82,
+        "bp": "114/72",
+        "spo2": 97,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang 82 bpm sau phá rung thành công",
+        "pacer": null
+      },
+      "clinicalText": "Bắt được mạch cảnh rõ trở lại, huyết áp 114/72 mmHg, người bệnh dần tỉnh. Hướng xử trí tiếp theo?",
+      "prompt": "Đã về nhịp xoang ổn định sau Pulseless VT trên nền sẹo nhồi máu cơ tim cũ. Bước tiếp theo?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa lên kế hoạch",
+        "tag": "suboptimal",
+        "points": -5,
+        "next": "outcome_saved",
+        "feedback": "Cần duy trì truyền chống loạn nhịp, tầm soát thiếu máu cơ tim/điện giải và hội chẩn đặt ICD."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Duy trì Amiodarone truyền, làm ECG 12 chuyển đạo + điện giải, hội chẩn tim mạch/ICD",
+          "tag": "optimal",
+          "points": 25,
+          "next": "outcome_saved",
+          "feedback": "Hoàn hảo! Ổn định sau ROSC, loại trừ thiếu máu cơ tim cấp/rối loạn điện giải và đánh giá chỉ định máy phá rung cấy dưới da (ICD) giúp bảo vệ người bệnh lâu dài."
+        },
+        {
+          "id": "B",
+          "label": "Rút monitor, cho xuất viện ngay vì mạch đã đều",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Nguy cơ tái phát VT và đột tử cực kỳ cao nếu không theo dõi ICU và tìm nguyên nhân!"
+        },
+        {
+          "id": "C",
+          "label": "Truyền Dopamine liều cao để giữ nhịp trên 120 l/p",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Kích thích giao cảm quá mức trên nền sẹo nhồi máu cũ kích phát tái phát VT/VF!"
+        },
+        {
+          "id": "D",
+          "label": "Không cần đo ECG 12 chuyển đạo hay xét nghiệm Kali",
+          "tag": "suboptimal",
+          "points": -10,
+          "next": "outcome_saved",
+          "feedback": "Bỏ sót nguyên nhân đảo ngược (nhồi máu cấp, hạ K+/Mg2+) làm tăng nguy cơ tái cơn."
+        }
+      ]
+    },
+    "outcome_saved": {
+      "end": true,
+      "success": true,
+      "title": "Xử trí thành công Nhịp nhanh thất — Người bệnh an toàn!",
+      "scene": "stable",
+      "statusBadge": "HOÀN TẤT · HR 78",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 78,
+        "bp": "118/74",
+        "spo2": 98,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang đều 78 bpm ổn định",
+        "pacer": null
+      },
+      "summary": "Bạn đã phân biệt chính xác VT có mạch ổn định, VT không ổn định (Cardioversion) và Pulseless VT (Defib + CPR), giúp người bệnh hồi phục hoàn toàn!"
+    },
+    "outcome_failed": {
+      "end": true,
+      "success": false,
+      "title": "Hồi sức thất bại — Cần xem lại phác đồ Nhịp nhanh thất",
+      "scene": "arrest",
+      "statusBadge": "THẤT BẠI",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 0,
+        "ecg": "asystole",
+        "ecgLabel": "Đường đẳng điện kéo dài",
+        "pacer": null
+      },
+      "summary": "Quyết định chưa phù hợp với tình trạng huyết động hoặc mất mạch đã khiến hồi sức thất bại. Hãy xem lại sơ đồ nhánh và thử lại!"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "cases": [
+    {
+      "id": "bradycardia_chb",
+      "file": "bradycardia_chb.json",
+      "title": "Block Nhĩ Thất Độ 3 & Ngưng Tim",
+      "subtitle": "ACLS Nhịp chậm không ổn định · TCP · Code Blue",
+      "difficulty": "Intermediate",
+      "tags": ["ACLS", "Bradycardia", "CHB", "Code Blue"]
+    },
+    {
+      "id": "vf_stemi_arrest",
+      "file": "vf_stemi_arrest.json",
+      "title": "Ngưng Tim Rung Thất & STEMI Thành Trước",
+      "subtitle": "Code Blue · Phá rung · ROSC · Primary PCI",
+      "difficulty": "Advanced",
+      "tags": ["ACLS", "VF", "ROSC", "STEMI", "PCI"]
+    },
+    {
+      "id": "torsades_tdp",
+      "file": "torsades_tdp.json",
+      "title": "Xoắn Đỉnh (Torsades de Pointes)",
+      "subtitle": "QT kéo dài · MgSO4 · Phá rung · Chỉnh điện giải",
+      "difficulty": "Advanced",
+      "tags": ["ACLS", "Torsades", "Long QT", "MgSO4"]
+    },
+    {
+      "id": "vt_pulse_pulseless",
+      "file": "vt_pulse_pulseless.json",
+      "title": "Nhịp Nhanh Thất Có Mạch / Vô Mạch",
+      "subtitle": "Cardioversion · Mất mạch chuyển Defib & CPR",
+      "difficulty": "Intermediate",
+      "tags": ["ACLS", "VT", "Cardioversion", "Defib"]
+    },
+    {
+      "id": "afib_rvr",
+      "file": "afib_rvr.json",
+      "title": "Rung Nhĩ Đáp Ứng Thất Nhanh (AFib RVR)",
+      "subtitle": "Kiểm soát tần số · Huyết động không ổn định · Chống đông",
+      "difficulty": "Intermediate",
+      "tags": ["ACLS", "AFib", "RVR", "Cardioversion"]
+    },
+    {
+      "id": "anaphylaxis_shock",
+      "file": "anaphylaxis_shock.json",
+      "title": "Sốc Phản Vệ Độ III",
+      "subtitle": "Adrenaline IM · Phù thanh quản · Hồi sức dịch & Pha 2",
+      "difficulty": "Intermediate",
+      "tags": ["Emergency", "Anaphylaxis", "Adrenaline", "Airway"]
+    },
+    {
+      "id": "svt_management",
+      "file": "svt_management.json",
+      "title": "Nhịp Nhanh Kịch Phát Trên Thất (SVT)",
+      "subtitle": "Modified Valsalva · Adenosine 6–12 mg · Cardioversion",
+      "difficulty": "Intermediate",
+      "tags": ["ACLS", "SVT", "Adenosine", "Valsalva"]
+    },
+    {
+      "id": "hyperkalemia_crisis",
+      "file": "hyperkalemia_crisis.json",
+      "title": "Tăng Kali Máu Nặng Đe Dọa Ngưng Tim",
+      "subtitle": "Calcium IV ổn định màng · Insulin-Glucose · Lọc máu",
+      "difficulty": "Advanced",
+      "tags": ["Emergency", "Hyperkalemia", "ECG", "Dialysis"]
+    },
+    {
+      "id": "traumatic_shock",
+      "file": "traumatic_shock.json",
+      "title": "Sốc Chấn Thương Vỡ Khung Chậu",
+      "subtitle": "ATLS · Đai chậu · TXA · Truyền máu 1:1:1",
+      "difficulty": "Advanced",
+      "tags": ["Trauma", "Shock", "ATLS", "TXA"]
+    },
+    {
+      "id": "internal_hemorrhage",
+      "file": "internal_hemorrhage.json",
+      "title": "Xuất Huyết Nội — Thai Ngoài Tử Cung Vỡ",
+      "subtitle": "eFAST tại giường · Truyền máu khẩn · Mổ cấp cứu",
+      "difficulty": "Intermediate",
+      "tags": ["Emergency", "Hemorrhage", "eFAST", "Surgery"]
+    },
+    {
+      "id": "dka_crisis",
+      "file": "dka_crisis.json",
+      "title": "Toan Ceton Đái Tháo Đường (DKA)",
+      "subtitle": "NaCl 0.9% · Bẫy K+ < 3.3 · Insulin & Glucose 5%",
+      "difficulty": "Advanced",
+      "tags": ["Emergency", "DKA", "Endocrine", "Potassium"]
+    },
+    {
+      "id": "hhs_crisis",
+      "file": "hhs_crisis.json",
+      "title": "Hôn Mê Tăng Áp Lực Thẩm Thấu (HHS)",
+      "subtitle": "Bù dịch tích cực · Insulin liều thấp · Phòng phù não",
+      "difficulty": "Advanced",
+      "tags": ["Emergency", "HHS", "Endocrine", "Fluid"]
+    },
+    {
+      "id": "methanol_poisoning",
+      "file": "methanol_poisoning.json",
+      "title": "Ngộ Độc Rượu Công Nghiệp (Methanol)",
+      "subtitle": "Toan tăng Anion Gap · Fomepizole/Ethanol · Lọc máu",
+      "difficulty": "Advanced",
+      "tags": ["Toxicology", "Methanol", "Acidosis", "Dialysis"]
+    },
+    {
+      "id": "metformin_mala",
+      "file": "metformin_mala.json",
+      "title": "Ngộ Độc Metformin (Toan Lactic MALA)",
+      "subtitle": "Suy thận cấp · Lactate 16.5 · Lọc máu cấp cứu",
+      "difficulty": "Advanced",
+      "tags": ["Toxicology", "Metformin", "Lactic Acidosis", "Dialysis"]
+    }
+  ]
+}

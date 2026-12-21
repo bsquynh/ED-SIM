@@ -1,0 +1,762 @@
+{
+  "id": "bradycardia_chb",
+  "version": "1.0.0",
+  "title": "ACLS Nhịp Chậm & Ngưng Tim — Block Nhĩ Thất Độ 3",
+  "subtitle": "Block nhĩ thất độ 3 · Đảo ngược biến chứng & Ngưng tim",
+  "description": "Bệnh nhân nam 62 tuổi nhập cấp cứu vì chóng mặt, lơ mơ, mạch 28 l/p, HA 68/40 mmHg. Thực hành xử trí nhịp chậm không ổn định, tạo nhịp qua da (TCP), xử lý mất bắt nhịp và đảo ngược ngưng tim (Vô tâm thu / Rung thất).",
+  "difficulty": "Intermediate",
+  "estimatedMinutes": 5,
+  "tags": ["ACLS", "Bradycardia", "CHB", "TCP", "Code Blue"],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "category": "Bước 1 · Tiếp nhận",
+      "title": "Block nhĩ thất độ 3 — Huyết động không ổn định",
+      "scene": "bradycardia",
+      "statusBadge": "NHỊP CHẬM NẶNG",
+      "statusColor": "amber",
+      "vitals": {
+        "hr": 28,
+        "bp": "68/40",
+        "spo2": 91,
+        "ecg": "chb",
+        "ecgLabel": "Block nhĩ thất độ 3 (P & QRS độc lập)",
+        "pacer": null
+      },
+      "clinicalText": "Nam 62 tuổi, chóng mặt, lơ mơ, da lạnh ẩm. Xem monitor và xử trí đầu tiên?",
+      "prompt": "Người bệnh nam 62 tuổi chóng mặt, lơ mơ. Mạch 28 l/p, HA 68/40 mmHg. Monitor thấy sóng P và QRS tách rời hoàn toàn. Xử trí đầu tiên?",
+      "timerSec": 15,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa xử trí",
+        "tag": "critical",
+        "points": -20,
+        "next": "arrest_asystole",
+        "feedback": "Chậm trễ xử trí nhịp chậm có tụt huyết áp khiến tưới máu vành giảm nặng, người bệnh đột ngột ngưng tim vô tâm thu!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Atropine 1 mg IV",
+          "tag": "optimal",
+          "points": 20,
+          "next": "atropine_failed",
+          "feedback": "Đúng phác đồ ACLS: Atropine 1 mg IV là thuốc đầu tay. Tuy nhiên với Block nhĩ thất độ 3 mức thấp, thuốc thường ít đáp ứng."
+        },
+        {
+          "id": "B",
+          "label": "Theo dõi thêm & đặt Holter",
+          "tag": "critical",
+          "points": -25,
+          "next": "arrest_asystole",
+          "feedback": "Nguy hiểm! Người bệnh đang sốc do nhịp chậm. Trì hoãn điều trị làm người bệnh tụt mạch về 0 và rơi vào vô tâm thu."
+        },
+        {
+          "id": "C",
+          "label": "Pha truyền Dopamine 5 mcg/kg/p",
+          "tag": "suboptimal",
+          "points": 5,
+          "next": "dopamine_slow",
+          "feedback": "Dopamine có thể dùng thay thế nhưng mất thời gian pha truyền. Trong lúc chờ, huyết áp tiếp tục tụt."
+        },
+        {
+          "id": "D",
+          "label": "Sốc điện đồng bộ 100J",
+          "tag": "critical",
+          "points": -30,
+          "next": "arrest_vf",
+          "shock": true,
+          "feedback": "Chống chỉ định! Sốc điện đồng bộ không dùng cho nhịp chậm và đã kích phát rung thất (VF) do trúng pha dễ tổn thương."
+        }
+      ]
+    },
+    "atropine_failed": {
+      "category": "Bước 2 · Sau Atropine",
+      "title": "Atropine không đáp ứng!",
+      "scene": "bradycardia",
+      "statusBadge": "KHÁNG ATROPINE",
+      "statusColor": "amber",
+      "vitals": {
+        "hr": 28,
+        "bp": "66/38",
+        "spo2": 90,
+        "ecg": "chb",
+        "ecgLabel": "Block nhĩ thất độ 3 không cải thiện",
+        "pacer": null
+      },
+      "clinicalText": "Sau Atropine 1 mg IV, bệnh nhân vẫn lơ mơ, vã mồ hôi lạnh. Bước tiếp theo?",
+      "prompt": "Sau liều Atropine 1 mg IV đầu tiên, mạch vẫn 28 l/p và HA tụt còn 66/38 mmHg. Hành động tiếp theo ngay lập tức?",
+      "timerSec": 15,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa can thiệp",
+        "tag": "critical",
+        "points": -20,
+        "next": "arrest_asystole",
+        "feedback": "Trì hoãn tạo nhịp hoặc truyền vận mạch khiến người bệnh mất mạch!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Tạo nhịp qua da (TCP) ngay",
+          "tag": "optimal",
+          "points": 25,
+          "next": "pacing_no_capture",
+          "feedback": "Chính xác! Khi Atropine thất bại ở Block nhĩ thất độ 3 có rối loạn huyết động, cần dán pad và khởi động tạo nhịp qua da ngay."
+        },
+        {
+          "id": "B",
+          "label": "Lặp lại Atropine đủ 3 liều rồi mới tính",
+          "tag": "suboptimal",
+          "points": -15,
+          "next": "arrest_asystole",
+          "feedback": "Chờ lặp đủ 3 liều làm mất thời gian vàng ở ca block thấp kháng Atropine — người bệnh rơi vào vô tâm thu!"
+        },
+        {
+          "id": "C",
+          "label": "Truyền Epinephrine 2–10 mcg/phút",
+          "tag": "optimal",
+          "points": 15,
+          "next": "epi_bridge",
+          "feedback": "Hợp lý! Epinephrine truyền tĩnh mạch nâng nhịp tạm thời trong lúc sẵn sàng máy tạo nhịp."
+        },
+        {
+          "id": "D",
+          "label": "Phá rung không đồng bộ 200J",
+          "tag": "critical",
+          "points": -30,
+          "next": "arrest_vf",
+          "shock": true,
+          "feedback": "Sai nghiêm trọng! Phá rung chỉ dùng cho rung thất / nhanh thất vô mạch — cú sốc vừa gây rung thất thật sự!"
+        }
+      ]
+    },
+    "dopamine_slow": {
+      "category": "Nhánh phụ · Tụt áp",
+      "title": "Dopamine khởi phát chậm, HA tiếp tục giảm",
+      "scene": "bradycardia",
+      "statusBadge": "SỐC NẶNG HƠN",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 32,
+        "bp": "62/36",
+        "spo2": 88,
+        "ecg": "chb",
+        "ecgLabel": "Block độ 3 · Tụt tưới máu",
+        "pacer": null
+      },
+      "clinicalText": "Đang chờ bơm tiêm điện, bệnh nhân mệt lả, gọi đáp ứng chậm. Xử trí ngay?",
+      "prompt": "Trong lúc chờ bơm tiêm điện phát huy tác dụng, người bệnh mệt lả, HA tụt còn 62/36 mmHg. Bạn sửa sai thế nào?",
+      "timerSec": 12,
+      "timeoutChoice": {
+        "label": "Hết giờ chờ thuốc",
+        "tag": "critical",
+        "points": -20,
+        "next": "arrest_asystole",
+        "feedback": "Chờ đợi thêm khi huyết áp tụt sâu đã dẫn đến ngưng tim vô tâm thu."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Dán pad & tạo nhịp qua da (TCP) ngay",
+          "tag": "optimal",
+          "points": 20,
+          "next": "pacing_no_capture",
+          "feedback": "Chuyển hướng kịp thời! Tạo nhịp qua da là giải pháp chủ động nhất lúc này."
+        },
+        {
+          "id": "B",
+          "label": "Bolus thêm Atropine 1 mg IV",
+          "tag": "suboptimal",
+          "points": 5,
+          "next": "atropine_failed",
+          "feedback": "Có thể thử nhanh Atropine, nhưng block độ 3 thấp thường không cải thiện rõ."
+        },
+        {
+          "id": "C",
+          "label": "Tăng tốc độ truyền Dopamine tối đa",
+          "tag": "critical",
+          "points": -25,
+          "next": "arrest_vf",
+          "feedback": "Kích thích giao cảm quá mức trên cơ tim thiếu máu gây loạn nhịp rung thất!"
+        },
+        {
+          "id": "D",
+          "label": "Đợi đủ 10 phút xem đáp ứng",
+          "tag": "critical",
+          "points": -25,
+          "next": "arrest_asystole",
+          "feedback": "Không thể chờ đợi ở HA 62/36 mmHg — người bệnh đã ngưng tim vô tâm thu!"
+        }
+      ]
+    },
+    "epi_bridge": {
+      "category": "Nhánh phụ · Cầu nối",
+      "title": "Epinephrine nâng nhịp tạm thời lên 52 l/p",
+      "scene": "pacing",
+      "statusBadge": "TẠM ĐÁP ỨNG",
+      "statusColor": "amber",
+      "vitals": {
+        "hr": 52,
+        "bp": "84/54",
+        "spo2": 93,
+        "ecg": "chb_faster",
+        "ecgLabel": "Block độ 3 · Tác dụng Epinephrine",
+        "pacer": null
+      },
+      "clinicalText": "Bệnh nhân tỉnh hơn nhẹ nhưng huyết động chưa thực sự ổn định. Bước kế tiếp?",
+      "prompt": "Nhịp đã tăng tạm lên 52 l/p, HA 84/54 mmHg nhưng vẫn Block nhĩ thất độ 3. Bước kế tiếp để giữ an toàn?",
+      "timerSec": 15,
+      "timeoutChoice": {
+        "label": "Hết giờ không củng cố",
+        "tag": "suboptimal",
+        "points": -10,
+        "next": "pacing_no_capture",
+        "feedback": "Epinephrine chỉ là cầu nối — cần nhanh chóng thiết lập tạo nhịp."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Dán pad & chuẩn bị tạo nhịp qua da (70 l/p)",
+          "tag": "optimal",
+          "points": 20,
+          "next": "pacing_no_capture",
+          "feedback": "Chủ động dự phòng tốt! Chuyển sang kích thích tạo nhịp qua da."
+        },
+        {
+          "id": "B",
+          "label": "Cắt Epinephrine ngay vì HR > 50",
+          "tag": "critical",
+          "points": -25,
+          "next": "arrest_asystole",
+          "feedback": "Ngừng thuốc đột ngột trên nền block độ 3 làm nhịp rơi thẳng về 0!"
+        },
+        {
+          "id": "C",
+          "label": "Duy trì thuốc & chuyển tạo nhịp nội mạc",
+          "tag": "optimal",
+          "points": 25,
+          "next": "check_causes",
+          "feedback": "Tuyệt vời! Bạn đã ổn định cầu nối và tiến tới kiểm soát nguyên nhân đảo ngược."
+        },
+        {
+          "id": "D",
+          "label": "Cho chẹn beta để hạ bớt kích thích",
+          "tag": "critical",
+          "points": -30,
+          "next": "arrest_asystole",
+          "feedback": "Chẹn beta làm block dẫn truyền hoàn toàn nặng thêm và gây vô tâm thu!"
+        }
+      ]
+    },
+    "pacing_no_capture": {
+      "category": "Bước 3 · Tạo nhịp qua da",
+      "title": "Gai pacer bắn 70 l/p nhưng QRS vẫn 28!",
+      "scene": "pacing",
+      "statusBadge": "CHƯA BẮT NHỊP",
+      "statusColor": "amber",
+      "vitals": {
+        "hr": 28,
+        "bp": "64/38",
+        "spo2": 89,
+        "ecg": "pacer_no_capture",
+        "ecgLabel": "Gai pacer vàng KHÔNG kéo theo QRS",
+        "pacer": 70
+      },
+      "clinicalText": "Đã dán pad và bật máy tạo nhịp, bệnh nhân vẫn lơ mơ. Xem monitor và xử trí?",
+      "prompt": "Đã cài tần số pacer 70 l/p và dán pad kín, trên màn hình thấy các gai pacer vàng nhưng nhịp tim vẫn chỉ 28 l/p. Bạn làm gì?",
+      "timerSec": 15,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa chỉnh máy",
+        "tag": "critical",
+        "points": -20,
+        "next": "arrest_asystole",
+        "feedback": "Gai pacer không bắt nhịp không tạo ra cung lượng tim — người bệnh ngưng tim!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Tăng cường độ dòng điện (mA) đến khi bắt nhịp",
+          "tag": "optimal",
+          "points": 25,
+          "next": "pacing_captured",
+          "feedback": "Chính xác! Tần số giữ nguyên 70 l/p, tăng dần dòng điện (mA) cho đến khi mỗi gai pacer kéo theo 1 phức bộ QRS rộng."
+        },
+        {
+          "id": "B",
+          "label": "Tăng tần số pacer lên 120 l/p",
+          "tag": "suboptimal",
+          "points": -15,
+          "next": "arrest_asystole",
+          "feedback": "Tăng tần số không giải quyết việc dòng điện quá yếu chưa vượt ngưỡng khử cực — người bệnh tụt mạch về vô tâm thu!"
+        },
+        {
+          "id": "C",
+          "label": "Gỡ pad, chỉ truyền lại Atropine",
+          "tag": "critical",
+          "points": -25,
+          "next": "arrest_asystole",
+          "feedback": "Từ bỏ tạo nhịp ở ca kháng Atropine khiến người bệnh rơi vào ngưng tim!"
+        },
+        {
+          "id": "D",
+          "label": "Truyền Nitroglycerin giãn mạch",
+          "tag": "critical",
+          "points": -25,
+          "next": "arrest_asystole",
+          "feedback": "Giãn mạch khi HA đang 64/38 mmHg làm tụt huyết áp nặng và ngưng tim!"
+        }
+      ]
+    },
+    "pacing_captured": {
+      "category": "Bước 4 · Đánh giá",
+      "title": "Monitor hiện 70 l/p — Xác nhận cơ học?",
+      "scene": "pacing",
+      "statusBadge": "KIỂM TRA MẠCH",
+      "statusColor": "cyan",
+      "vitals": {
+        "hr": 70,
+        "bp": "92/58",
+        "spo2": 94,
+        "ecg": "paced_capture",
+        "ecgLabel": "Tạo nhịp bắt sóng điện 70 bpm",
+        "pacer": 70
+      },
+      "clinicalText": "Bệnh nhân đỡ chóng mặt sau chỉnh máy. Dấu hiệu nào xác nhận tim bơm máu thật?",
+      "prompt": "Trên màn hình đã thấy mỗi gai pacer kéo theo 1 QRS ở mức 70 l/p. Dấu hiệu nào xác nhận mỗi nhịp đó thực sự bơm máu?",
+      "timerSec": 12,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa bắt mạch",
+        "tag": "suboptimal",
+        "points": -10,
+        "next": "pacing_loss_capture",
+        "feedback": "Chưa xác nhận mạch cơ học kịp thời; ngay sau đó máy đột ngột mất bắt nhịp!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Bắt mạch (cảnh/bẹn) đối chiếu từng nhịp",
+          "tag": "optimal",
+          "points": 20,
+          "next": "pacing_loss_capture",
+          "feedback": "Chuẩn! Cần bắt mạch cơ học (đặc biệt mạch đùi/bẹn tránh nhầm co cơ ngực). Mạch hiện 70 nhưng vài phút sau xuất hiện biến động!"
+        },
+        {
+          "id": "B",
+          "label": "Chỉ nhìn con số trên máy ECG",
+          "tag": "suboptimal",
+          "points": -5,
+          "next": "pacing_loss_capture",
+          "feedback": "Con số trên màn hình có thể chỉ là điện học (giả bắt nhịp). Luôn phải đối chiếu mạch thực tế!"
+        },
+        {
+          "id": "C",
+          "label": "Tắt máy tạo nhịp thử xem tim tự đập chưa",
+          "tag": "critical",
+          "points": -25,
+          "next": "arrest_asystole",
+          "feedback": "Tắt tạo nhịp đột ngột khi chưa có giải pháp dự phòng khiến người bệnh ngưng tim!"
+        },
+        {
+          "id": "D",
+          "label": "Chuyển khoa nội thường không cần theo dõi",
+          "tag": "critical",
+          "points": -25,
+          "next": "arrest_asystole",
+          "feedback": "Rời mắt khỏi người bệnh đang phụ thuộc TCP dẫn đến mất bắt nhịp không phát hiện kịp!"
+        }
+      ]
+    },
+    "pacing_loss_capture": {
+      "category": "Bước 5 · Diễn tiến xấu",
+      "title": "Mất bắt nhịp đột ngột! (MISS CAPTURE)",
+      "scene": "pacing",
+      "statusBadge": "MẤT BẮT NHỊP",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 28,
+        "bp": "58/34",
+        "spo2": 88,
+        "ecg": "pacer_intermittent",
+        "ecgLabel": "Gai pacer vẫn bắn nhưng MISS QRS!",
+        "pacer": 70
+      },
+      "clinicalText": "Vài phút sau, bệnh nhân đột ngột choáng nặng, vã mồ hôi lạnh. Xử trí ngay?",
+      "prompt": "Cảnh báo! Gai pacer vàng vẫn chạy ở 70 nhưng xuất hiện nhiều nhịp MISS! Mạch tụt lại 28 l/p, HA rơi xuống 58/34. Đảo ngược ngay?",
+      "timerSec": 12,
+      "timeoutChoice": {
+        "label": "Hết giờ mất bắt nhịp",
+        "tag": "critical",
+        "points": -20,
+        "next": "arrest_asystole",
+        "feedback": "Mất bắt nhịp kéo dài làm cung lượng tim sụp đổ → Vô tâm thu!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Kiểm tra pad/tăng dòng + Epinephrine 2–10 mcg/phút",
+          "tag": "optimal",
+          "points": 25,
+          "next": "check_causes",
+          "feedback": "Xử trí xuất sắc! Vừa kiểm tra vị trí pad/cường độ dòng điện, vừa truyền Epinephrine 2–10 mcg/phút và chuẩn bị tạo nhịp nội mạc."
+        },
+        {
+          "id": "B",
+          "label": "Hạ cường độ dòng về 10 mA cho đỡ đau",
+          "tag": "critical",
+          "points": -25,
+          "next": "arrest_asystole",
+          "feedback": "Hạ dòng điện làm mất bắt nhịp hoàn toàn — người bệnh ngưng tim vô tâm thu!"
+        },
+        {
+          "id": "C",
+          "label": "Đợi 15 phút xem máy tự bắt lại",
+          "tag": "critical",
+          "points": -25,
+          "next": "arrest_asystole",
+          "feedback": "Không thể chờ đợi khi mạch tụt 28 và HA 58/34 — người bệnh đã ngưng tim!"
+        },
+        {
+          "id": "D",
+          "label": "Tiêm nhanh Adenosine 6 mg IV",
+          "tag": "critical",
+          "points": -30,
+          "next": "arrest_asystole",
+          "feedback": "Adenosine gây ngưng nút nhĩ thất hoàn toàn — cực kỳ nguy hiểm trên ca nhịp chậm!"
+        }
+      ]
+    },
+    "arrest_asystole": {
+      "category": "NHÁNH ĐẢO NGƯỢC · CODE BLUE",
+      "title": "BIẾN CHỨNG: NGƯNG TIM (VÔ TÂM THU)",
+      "scene": "arrest",
+      "statusBadge": "VÔ TÂM THU · CPR",
+      "statusColor": "red",
+      "cprActive": true,
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 62,
+        "ecg": "asystole",
+        "ecgLabel": "Đường đẳng điện — Mất mạch!",
+        "pacer": null
+      },
+      "clinicalText": "Bệnh nhân đột ngột ngưng thở, mất mạch cảnh! Xem monitor và xử trí ngay!",
+      "prompt": "Người bệnh ngưng thở, mất mạch cảnh, màn hình là đường đẳng điện (Asystole)! Phải làm gì ngay để cứu lại người bệnh?",
+      "timerSec": 12,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa ép tim",
+        "tag": "critical",
+        "points": -30,
+        "next": "outcome_failed",
+        "feedback": "Chậm khởi động CPR trong ngưng tim khiến não và tim tổn thương không hồi phục."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "CPR chất lượng cao + Epinephrine 1 mg IV",
+          "tag": "optimal",
+          "points": 30,
+          "next": "rosc_recovery",
+          "feedback": "Cứu nguy thành công! Vô tâm thu là nhịp không sốc được — ép tim ngay + Epinephrine 1 mg IV mỗi 3–5 phút đã giúp tái lập tuần hoàn (ROSC)!"
+        },
+        {
+          "id": "B",
+          "label": "Sốc điện không đồng bộ 200J",
+          "tag": "critical",
+          "points": -35,
+          "next": "outcome_failed",
+          "shock": true,
+          "feedback": "Sai nguyên tắc ACLS: Vô tâm thu KHÔNG có chỉ định sốc điện và làm gián đoạn ép tim quý giá."
+        },
+        {
+          "id": "C",
+          "label": "Chỉ bóp bóng oxy, chờ ekip tim mạch",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Không ép tim thì không có máu nuôi não/tim — hồi sức thất bại."
+        },
+        {
+          "id": "D",
+          "label": "Tiêm Amiodarone 300 mg IV trước",
+          "tag": "suboptimal",
+          "points": -20,
+          "next": "outcome_failed",
+          "feedback": "Amiodarone dùng cho rung thất/nhanh thất vô mạch kháng sốc, không dùng cho vô tâm thu!"
+        }
+      ]
+    },
+    "arrest_vf": {
+      "category": "NHÁNH ĐẢO NGƯỢC · CODE BLUE",
+      "title": "BIẾN CHỨNG: RUNG THẤT (VF)",
+      "scene": "arrest",
+      "statusBadge": "RUNG THẤT · SỐC ĐIỆN",
+      "statusColor": "red",
+      "cprActive": true,
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 64,
+        "ecg": "vf",
+        "ecgLabel": "Sóng rung thất hỗn loạn — Mất mạch!",
+        "pacer": null
+      },
+      "clinicalText": "Bệnh nhân gồng nhẹ, ngưng thở, không bắt được mạch cảnh! Xử trí ngay!",
+      "prompt": "Màn hình hiện sóng rung thất hỗn loạn (VF), người bệnh mất mạch đột ngột! Chọn thao tác đảo ngược chính xác:",
+      "timerSec": 12,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa phá rung",
+        "tag": "critical",
+        "points": -30,
+        "next": "outcome_failed",
+        "feedback": "Mỗi phút chậm sốc điện trong rung thất làm giảm mạnh tỷ lệ sống sót."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Sốc điện không đồng bộ (Defib) + CPR ngay",
+          "tag": "optimal",
+          "points": 30,
+          "next": "rosc_recovery",
+          "shock": true,
+          "feedback": "Đảo ngược thành công! Rung thất là nhịp sốc được — phá rung ngay rồi tiếp tục CPR đã tái lập tuần hoàn (ROSC)!"
+        },
+        {
+          "id": "B",
+          "label": "Sốc điện đồng bộ (Cardioversion)",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "shock": true,
+          "feedback": "Chế độ đồng bộ không tìm được sóng R trong rung thất nên máy không phát xung — mất cơ hội cứu người bệnh!"
+        },
+        {
+          "id": "C",
+          "label": "Tiêm Atropine 1 mg IV",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Atropine không có vai trò trong rung thất."
+        },
+        {
+          "id": "D",
+          "label": "Chỉ bật lại máy tạo nhịp qua da",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Tạo nhịp qua da không dập tắt được rung thất!"
+        }
+      ]
+    },
+    "rosc_recovery": {
+      "category": "Phục hồi sau ngưng tim",
+      "title": "Đã có mạch lại (ROSC) — Củng cố ngay!",
+      "scene": "pacing",
+      "statusBadge": "ROSC · CHƯA ỔN ĐỊNH",
+      "statusColor": "cyan",
+      "vitals": {
+        "hr": 54,
+        "bp": "86/52",
+        "spo2": 92,
+        "ecg": "chb_faster",
+        "ecgLabel": "Tái lập tuần hoàn · Vẫn còn Block độ 3",
+        "pacer": null
+      },
+      "clinicalText": "Bắt được mạch cảnh trở lại, huyết động còn yếu. Bước tiếp theo?",
+      "prompt": "Chúc mừng, bạn đã cứu được người bệnh khỏi ngưng tim! Nhưng ECG vẫn là Block độ 3, HA 86/52 mmHg. Bước tiếp theo?",
+      "timerSec": 15,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa duy trì thuốc",
+        "tag": "suboptimal",
+        "points": -10,
+        "next": "check_causes",
+        "feedback": "Cần chủ động duy trì vận mạch và tầm soát nguyên nhân ngay sau ROSC."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Duy trì Epinephrine + chuẩn bị tạo nhịp nội mạc",
+          "tag": "optimal",
+          "points": 20,
+          "next": "check_causes",
+          "feedback": "Tuyệt vời! Bạn vừa giữ vững huyết động sau ROSC, vừa chuyển sang bước tìm nguyên nhân có thể đảo ngược."
+        },
+        {
+          "id": "B",
+          "label": "Rút đường truyền, tắt monitor cho người bệnh nghỉ",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Nguy hiểm! Rất dễ tái ngưng tim sau ROSC nếu bỏ theo dõi."
+        },
+        {
+          "id": "C",
+          "label": "Tiêm Adenosine 12 mg để chỉnh nhịp",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Adenosine gây ngưng tim trở lại trên nền block nhĩ thất."
+        },
+        {
+          "id": "D",
+          "label": "Chờ 1 tiếng mới xem lại nguyên nhân",
+          "tag": "suboptimal",
+          "points": 0,
+          "next": "check_causes",
+          "feedback": "Nên rà soát nguyên nhân đảo ngược ngay lập tức sau ROSC để tránh tái phát."
+        }
+      ]
+    },
+    "check_causes": {
+      "category": "Bước 6 · Tìm nguyên nhân",
+      "title": "Rà soát nguyên nhân nhịp chậm đảo ngược được",
+      "scene": "pacing",
+      "statusBadge": "TẠM ỔN ĐỊNH",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 70,
+        "bp": "106/68",
+        "spo2": 96,
+        "ecg": "paced_capture",
+        "ecgLabel": "Tạo nhịp tạm thời ổn định 70 bpm",
+        "pacer": 70
+      },
+      "clinicalText": "Bệnh nhân tạm ổn định. Cần loại trừ nhóm nguyên nhân nào trước khi chốt điều trị?",
+      "prompt": "Người bệnh tạm ổn với tạo nhịp tạm thời. Nhóm nguyên nhân nào PHẢI loại trừ trước khi đặt máy tạo nhịp vĩnh viễn?",
+      "timerSec": 15,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa rà soát",
+        "tag": "suboptimal",
+        "points": 0,
+        "next": "long_term",
+        "feedback": "Cần nhớ 6 nhóm chính: Thiếu máu cơ tim, thiếu oxy, tăng K+, chẹn beta, chẹn kênh canxi, ngộ độc Digoxin."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Thiếu máu, hạ oxy, tăng K+, thuốc (BB/CCB/Digoxin)",
+          "tag": "optimal",
+          "points": 20,
+          "next": "long_term",
+          "feedback": "Chuẩn xác! Nếu tìm thấy (ví dụ tăng K+ máu nặng hoặc ngộ độc thuốc), điều trị đặc hiệu sẽ đảo ngược được nhịp chậm."
+        },
+        {
+          "id": "B",
+          "label": "Chỉ cần hỏi tuổi người bệnh là đủ",
+          "tag": "suboptimal",
+          "points": -5,
+          "next": "long_term",
+          "feedback": "Thiếu sót nhiều nguyên nhân cấp tính có thể đảo ngược được."
+        },
+        {
+          "id": "C",
+          "label": "Do người bệnh lo lắng tâm lý khi vào viện",
+          "tag": "critical",
+          "points": -15,
+          "next": "long_term",
+          "feedback": "Block nhĩ thất độ 3 là tổn thương thực thể/rối loạn chuyển hóa hoặc thuốc, không phải do tâm lý."
+        },
+        {
+          "id": "D",
+          "label": "Không cần tìm, cho người bệnh xuất viện luôn",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Cho người bệnh xuất viện khi còn phụ thuộc tạo nhịp tạm thời cực kỳ nguy hiểm."
+        }
+      ]
+    },
+    "long_term": {
+      "category": "Bước 7 · Điều trị dài hạn",
+      "title": "Đã loại trừ nguyên nhân đảo ngược",
+      "scene": "stable",
+      "statusBadge": "CHỐT PHÁC ĐỒ",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 70,
+        "bp": "108/70",
+        "spo2": 97,
+        "ecg": "paced_capture",
+        "ecgLabel": "Block độ 3 kéo dài · Có chỉ định",
+        "pacer": 70
+      },
+      "clinicalText": "Xét nghiệm bình thường, không dùng thuốc gây chậm nhịp. Hướng xử trí lâu dài?",
+      "prompt": "Các xét nghiệm troponin, điện giải bình thường, không dùng thuốc gây nhịp chậm. Người bệnh vẫn Block độ 3 kéo dài. Hướng xử trí?",
+      "timerSec": 15,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa chốt hướng",
+        "tag": "suboptimal",
+        "points": -5,
+        "next": "outcome_saved",
+        "feedback": "Với Block nhĩ thất độ 3 kéo dài không do nguyên nhân đảo ngược, chỉ định cuối cùng là máy tạo nhịp vĩnh viễn."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Đặt máy tạo nhịp vĩnh viễn (Permanent Pacemaker)",
+          "tag": "optimal",
+          "points": 25,
+          "next": "outcome_saved",
+          "feedback": "Hoàn hảo! Máy tạo nhịp vĩnh viễn bảo vệ người bệnh an toàn dài hạn."
+        },
+        {
+          "id": "B",
+          "label": "Cho về nhà đeo Holter 24h",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Đã chẩn đoán rõ Block độ 3 có triệu chứng — cho về chỉ để theo dõi dễ dẫn đến đột tử!"
+        },
+        {
+          "id": "C",
+          "label": "Kê Atropine đường uống duy trì",
+          "tag": "critical",
+          "points": -20,
+          "next": "outcome_failed",
+          "feedback": "Atropine không dùng để điều trị duy trì Block nhĩ thất độ 3 mạn tính."
+        },
+        {
+          "id": "D",
+          "label": "Tắt máy tạm thời, chờ ngất lại mới xử trí",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Không chấp nhận được về an toàn người bệnh."
+        }
+      ]
+    },
+    "outcome_saved": {
+      "end": true,
+      "success": true,
+      "title": "Bệnh nhân ổn định & an toàn!",
+      "scene": "stable",
+      "statusBadge": "HOÀN TẤT · HR 72",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 72,
+        "bp": "118/74",
+        "spo2": 98,
+        "ecg": "sinus_paced",
+        "ecgLabel": "Sau đặt máy tạo nhịp vĩnh viễn — 72 bpm",
+        "pacer": 72
+      },
+      "summary": "Người bệnh tỉnh táo, mạch 72 l/p, HA 118/74 mmHg sau khi được đặt máy tạo nhịp vĩnh viễn. Bạn đã hoàn tất ca lâm sàng!"
+    },
+    "outcome_failed": {
+      "end": true,
+      "success": false,
+      "title": "Hồi sức thất bại — Cần xem lại phác đồ",
+      "scene": "arrest",
+      "statusBadge": "BIẾN CHỨNG NẶNG",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 0,
+        "ecg": "asystole",
+        "ecgLabel": "Đường đẳng điện kéo dài",
+        "pacer": null
+      },
+      "summary": "Quyết định sai ở tình huống nguy kịch đã khiến người bệnh không qua khỏi. Xem lại hành trình bên dưới và thử nhánh khác để kiểm tra cách đảo ngược!"
+    }
+  }
+}

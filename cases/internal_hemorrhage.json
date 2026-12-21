@@ -1,0 +1,226 @@
+{
+  "id": "internal_hemorrhage",
+  "version": "1.0.0",
+  "title": "Xuất Huyết Nội Ổ Bụng — Thai Ngoài Tử Cung Vỡ",
+  "subtitle": "Siêu âm eFAST tại giường · Truyền máu khẩn · Mổ cấp cứu cầm máu",
+  "description": "Người bệnh nữ 28 tuổi trễ kinh 6 tuần, đột ngột đau bụng dưới dữ dội lan lên vai, chóng mặt ngất, bụng chướng đề kháng, HA 70/40 mmHg. Thực hành chẩn đoán nhanh tại giường (eFAST) và xử trí mổ cấp cứu cầm máu.",
+  "difficulty": "Intermediate",
+  "estimatedMinutes": 4,
+  "tags": ["Emergency", "Hemorrhage", "eFAST", "Surgery"],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "category": "Tầng 1 · Chẩn đoán nhanh tại giường",
+      "title": "Sốc mất máu cấp ở nữ trẻ đau bụng dưới — Nghi xuất huyết nội",
+      "scene": "bradycardia",
+      "statusBadge": "XUẤT HUYẾT NỘI",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 136,
+        "bp": "70/40",
+        "spo2": 93,
+        "ecg": "sinus_tachy",
+        "ecgLabel": "Nhịp nhanh xoang 136 bpm · Tụt huyết áp nặng",
+        "pacer": null
+      },
+      "clinicalText": "Nữ 28 tuổi trễ kinh 6 tuần, đau bụng dưới dữ dội, ngất thoáng qua, da niêm nhợt, bụng chướng. Bước đầu tiên?",
+      "prompt": "Nữ 28 tuổi trễ kinh 6 tuần, đau bụng dưới dữ dội, mạch 136 l/p, HA 70/40 mmHg. Bước xử trí và chẩn đoán đầu tiên?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa hồi sức",
+        "tag": "critical",
+        "points": -25,
+        "next": "hemorrhage_arrest",
+        "feedback": "Xuất huyết nội ồ ạt không được hồi sức kịp khiến người bệnh tụt sang ngưng tim!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "2 đường truyền lớn + xét nghiệm/dự trù máu khẩn + siêu âm eFAST tại giường + test thai nhanh",
+          "tag": "optimal",
+          "points": 25,
+          "next": "efast_positive",
+          "feedback": "Chuẩn mực! Siêu âm eFAST tại giường mất chưa đến 2 phút để xác nhận dịch tự do ổ bụng mà không phải di chuyển người bệnh đang sốc."
+        },
+        {
+          "id": "B",
+          "label": "Đẩy đi chụp CT bụng có cản quang trước để chẩn đoán chắc chắn",
+          "tag": "critical",
+          "points": -30,
+          "next": "hemorrhage_arrest",
+          "feedback": "Nguy hiểm (Donut of Death)! Di chuyển người bệnh đang tụt áp 70/40 mmHg vào phòng CT khiến ngưng tim trên bàn chụp!"
+        },
+        {
+          "id": "C",
+          "label": "Tiêm thuốc giảm co thắt bụng và chờ kết quả beta-hCG định lượng 2 giờ sau",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Chờ đợi 2 giờ trên người bệnh xuất huyết nội ổ bụng sẽ dẫn đến tử vong!"
+        },
+        {
+          "id": "D",
+          "label": "Cho người bệnh nội soi dạ dày cấp cứu",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Bỏ sót nguyên nhân xuất huyết nội sản khoa ở nữ trong độ tuổi sinh đẻ!"
+        }
+      ]
+    },
+    "efast_positive": {
+      "category": "Tầng 2 · Xác nhận dịch ổ bụng lượng nhiều",
+      "title": "eFAST dương tính dịch ổ bụng lượng nhiều, test thai (+), Hb 6.8 g/dL!",
+      "scene": "pacing",
+      "statusBadge": "MỔ CẤP CỨU",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 132,
+        "bp": "78/46",
+        "spo2": 95,
+        "ecg": "sinus_tachy",
+        "ecgLabel": "Nhịp nhanh xoang 132 bpm · Đang mất máu tiến triển",
+        "pacer": null
+      },
+      "clinicalText": "eFAST có dịch ổ bụng lượng nhiều, test thai dương tính, Hb 6.8 g/dL, huyết áp vẫn 78/46 mmHg. Quyết định ngay?",
+      "prompt": "Đã xác định xuất huyết nội ổ bụng lượng nhiều do thai ngoài tử cung vỡ, Hb 6.8 g/dL. Xử trí sống còn?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa đẩy mổ",
+        "tag": "critical",
+        "points": -25,
+        "next": "hemorrhage_arrest",
+        "feedback": "Chậm trễ phẫu thuật cầm máu khiến xuất huyết nội gây ngưng tim!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Truyền khẩn hồng cầu lắng (O âm nếu chưa kịp định nhóm) + báo động đỏ đẩy thẳng phòng mổ cầm máu ngay",
+          "tag": "optimal",
+          "points": 30,
+          "next": "outcome_saved",
+          "feedback": "Tuyệt vời! Phẫu thuật cầm máu ngay lập tức kết hợp truyền máu khẩn (báo động đỏ) là biện pháp duy nhất cứu sống người bệnh xuất huyết nội vỡ tạng!"
+        },
+        {
+          "id": "B",
+          "label": "Tiêm Methotrexate điều trị nội khoa bảo tồn vòi trứng",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Chống chỉ định tuyệt đối Methotrexate khi thai ngoài tử cung đã vỡ gây sốc mất máu!"
+        },
+        {
+          "id": "C",
+          "label": "Chờ truyền đủ 4 đơn vị máu cho HA lên 120/80 mmHg rồi mới tính mổ",
+          "tag": "critical",
+          "points": -25,
+          "next": "hemorrhage_arrest",
+          "feedback": "Máu chảy trong ổ bụng không tự ngừng — phải vừa hồi sức vừa đẩy mổ ngay!"
+        },
+        {
+          "id": "D",
+          "label": "Chọc dò ổ bụng hút hết máu ra ngoài để đỡ chướng bụng",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Chọc hút không cầm được mạch máu đang vỡ và làm mất thêm áp lực ép tự nhiên!"
+        }
+      ]
+    },
+    "hemorrhage_arrest": {
+      "category": "Tầng 2b · Biến chứng Code Blue",
+      "title": "Biến chứng: Ngưng tim do xuất huyết nội ồ ạt!",
+      "scene": "arrest",
+      "statusBadge": "NGƯNG TIM · CPR",
+      "statusColor": "red",
+      "cprActive": true,
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 62,
+        "ecg": "asystole",
+        "ecgLabel": "Mất mạch do giảm thể tích nặng",
+        "pacer": null
+      },
+      "clinicalText": "Người bệnh đột ngột mất ý thức, ngưng thở, mất mạch cảnh! Xử trí cứu nguy ngay!",
+      "prompt": "Ngưng tim do xuất huyết nội ồ ạt. Phối hợp hồi sức và cầm máu thế nào?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa hồi sức",
+        "tag": "critical",
+        "points": -30,
+        "next": "outcome_failed",
+        "feedback": "Không bù máu áp lực cao và phẫu thuật cầm máu khiến hồi sức thất bại."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "CPR + truyền máu O âm áp lực cao + báo động đỏ phẫu thuật cầm máu ngay lập tức",
+          "tag": "optimal",
+          "points": 25,
+          "next": "outcome_saved",
+          "feedback": "Cứu nguy thành công! Hồi sức thể tích máu tối đa song song phẫu thuật kẹp mạch máu vỡ đã đưa người bệnh vượt qua cửa tử!"
+        },
+        {
+          "id": "B",
+          "label": "Sốc điện 200J liên tiếp và không cần truyền máu",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "shock": true,
+          "feedback": "Vô tâm thu do mất máu không sốc điện được!"
+        },
+        {
+          "id": "C",
+          "label": "Chỉ tiêm Epinephrine mà không truyền máu hay báo phẫu thuật",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Tim không có máu để bơm thì vận mạch không cứu được người bệnh."
+        },
+        {
+          "id": "D",
+          "label": "Chờ có kết quả định nhóm máu chính thức sau 45 phút",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Trong sốc mất máu đe dọa tính mạng, dùng ngay máu O âm (O Rh-) không cần chờ định nhóm!"
+        }
+      ]
+    },
+    "outcome_saved": {
+      "end": true,
+      "success": true,
+      "title": "Phẫu thuật cầm máu thành công — Người bệnh qua cơn nguy kịch!",
+      "scene": "stable",
+      "statusBadge": "HOÀN TẤT · HR 84",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 84,
+        "bp": "116/72",
+        "spo2": 99,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang đều 84 bpm ổn định",
+        "pacer": null
+      },
+      "summary": "Nhờ eFAST nhanh tại giường, truyền máu khẩn và kích hoạt báo động đỏ phẫu thuật cầm máu ngay, người bệnh đã hồi phục hoàn toàn!"
+    },
+    "outcome_failed": {
+      "end": true,
+      "success": false,
+      "title": "Hồi sức thất bại — Cần xem lại phác đồ Xuất huyết nội",
+      "scene": "arrest",
+      "statusBadge": "THẤT BẠI",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 0,
+        "ecg": "asystole",
+        "ecgLabel": "Đường đẳng điện kéo dài",
+        "pacer": null
+      },
+      "summary": "Chậm trễ phẫu thuật cầm máu hoặc đẩy người bệnh đang sốc đi chụp CT đã dẫn đến tử vong."
+    }
+  }
+}

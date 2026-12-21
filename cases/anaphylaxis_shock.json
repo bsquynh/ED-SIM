@@ -1,0 +1,285 @@
+{
+  "id": "anaphylaxis_shock",
+  "version": "1.0.0",
+  "title": "Sốc Phản Vệ Độ III sau Tiêm Kháng Sinh",
+  "subtitle": "Adrenaline tiêm bắp (IM) · Phù thanh quản · Hồi sức dịch & Theo dõi pha 2",
+  "description": "Người bệnh nam 32 tuổi sau tiêm kháng sinh tĩnh mạch 5 phút đột ngột nổi mề đay toàn thân, khò khè rít thanh quản, khó thở, huyết áp tụt 70/42 mmHg. Thực hành cấp cứu sốc phản vệ theo chuẩn Bộ Y tế & AHA.",
+  "difficulty": "Intermediate",
+  "estimatedMinutes": 5,
+  "tags": ["Emergency", "Anaphylaxis", "Adrenaline", "Airway"],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "category": "Tầng 1 · Phát hiện & Xử trí tức thì",
+      "title": "Sốc phản vệ độ III — Co thắt phế quản & tụt huyết áp nặng",
+      "scene": "bradycardia",
+      "statusBadge": "PHẢN VỆ ĐỘ III",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 134,
+        "bp": "70/42",
+        "spo2": 86,
+        "ecg": "sinus_tachy",
+        "ecgLabel": "Nhịp nhanh xoang phản ứng 134 bpm",
+        "pacer": null
+      },
+      "clinicalText": "Nam 32 tuổi sau tiêm kháng sinh 5 phút nổi mề đay toàn thân, khò khè rít cổ, choáng váng. Bước đầu tiên?",
+      "prompt": "Người bệnh nổi mề đay toàn thân, thở rít, HA tụt 70/42 mmHg, SpO₂ 86% ngay sau tiêm kháng sinh. Xử trí đầu tiên?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa tiêm Adrenaline",
+        "tag": "critical",
+        "points": -25,
+        "next": "anaph_refractory",
+        "feedback": "Chậm tiêm Adrenaline làm phù thanh quản và sốc giãn mạch diễn tiến nặng nhanh chóng!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Ngừng ngay kháng sinh + tiêm bắp Adrenaline 0.5 mg mặt ngoài đùi + nằm đầu thấp, thở oxy",
+          "tag": "optimal",
+          "points": 25,
+          "next": "anaph_refractory",
+          "feedback": "Chuẩn mực! Adrenaline tiêm bắp (IM) 0.5 mg (1/2 ống 1 mg) mặt ngoài đùi là thuốc sống còn số 1 trong phản vệ độ II–III."
+        },
+        {
+          "id": "B",
+          "label": "Tiêm tĩnh mạch Methylprednisolone 40 mg + Diphenhydramine trước rồi theo dõi",
+          "tag": "critical",
+          "points": -25,
+          "next": "anaph_refractory",
+          "feedback": "Sai lầm chết người! Corticoid và kháng histamin chỉ là thuốc hỗ trợ khởi phát chậm — KHÔNG bao giờ thay thế hay trì hoãn Adrenaline!"
+        },
+        {
+          "id": "C",
+          "label": "Tiêm tĩnh mạch trực tiếp (bolus nhanh) 1 mg Adrenaline chưa pha loãng",
+          "tag": "critical",
+          "points": -30,
+          "next": "anaph_vf_arrest",
+          "feedback": "Nguy hiểm! Bolus nhanh 1 mg Adrenaline IV chưa pha loãng ở người bệnh còn mạch gây cơn tăng huyết áp kịch phát và rung thất!"
+        },
+        {
+          "id": "D",
+          "label": "Cho người bệnh ngồi dậy uống nước ấm chờ bớt khó thở",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Tư thế ngồi/đứng trong sốc phản vệ làm giảm đột ngột máu về tim (empty ventricle syndrome) dẫn đến ngưng tim!"
+        }
+      ]
+    },
+    "anaph_refractory": {
+      "category": "Tầng 2 · Đánh giá sau 5 phút",
+      "title": "Sau 5 phút huyết áp vẫn 76/48 mmHg, còn tiếng rít thanh quản!",
+      "scene": "pacing",
+      "statusBadge": "SỐC KÉO DÀI",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 138,
+        "bp": "76/48",
+        "spo2": 89,
+        "ecg": "sinus_tachy",
+        "ecgLabel": "Nhịp nhanh xoang 138 bpm · Sốc chưa ổn định",
+        "pacer": null
+      },
+      "clinicalText": "Sau 5 phút, người bệnh vẫn khàn tiếng, thở rít nhẹ, huyết áp còn 76/48 mmHg. Hành động tiếp theo?",
+      "prompt": "Sau mũi Adrenaline IM đầu tiên 5 phút, HA vẫn 76/48 mmHg và còn rít thanh quản. Bước tiếp theo?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa hồi sức tiếp",
+        "tag": "critical",
+        "points": -20,
+        "next": "outcome_failed",
+        "feedback": "Không lặp lại Adrenaline và bù dịch khiến sốc phản vệ sụp đổ."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Lặp lại Adrenaline 0.5 mg IM (hoặc truyền IV pha loãng) + đổ nhanh NaCl 0.9% 1–2 lít + chuẩn bị đặt nội khí quản",
+          "tag": "optimal",
+          "points": 25,
+          "next": "anaph_post_care",
+          "feedback": "Xuất sắc! Lặp Adrenaline mỗi 3–5 phút hoặc chuyển truyền tĩnh mạch liên tục, đổ dịch tinh thể nhanh chống thoát mạch và chủ động bảo vệ đường thở."
+        },
+        {
+          "id": "B",
+          "label": "Ngưng Adrenaline vì sợ tim đập nhanh, chỉ truyền dịch nhỏ giọt chậm",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Nhịp nhanh trong sốc phản vệ là bù trừ — ngưng Adrenaline làm sốc tụt sâu và tắc nghẽn đường thở!"
+        },
+        {
+          "id": "C",
+          "label": "Tiêm chẹn beta (Metoprolol IV) để hạ nhịp từ 138 xuống 80",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Chẹn beta làm đối kháng Adrenaline và khiến sốc phản vệ trở nên kháng trị, co thắt phế quản nặng!"
+        },
+        {
+          "id": "D",
+          "label": "Cho người bệnh khí dung nước muối đơn thuần",
+          "tag": "suboptimal",
+          "points": -15,
+          "next": "outcome_failed",
+          "feedback": "Không giải quyết được sốc giãn mạch và phù nề thanh quản nặng."
+        }
+      ]
+    },
+    "anaph_vf_arrest": {
+      "category": "Tầng 2b · Biến chứng Code Blue",
+      "title": "Biến chứng: Bolus Adrenaline IV quá liều gây Rung thất!",
+      "scene": "arrest",
+      "statusBadge": "RUNG THẤT · CPR",
+      "statusColor": "red",
+      "cprActive": true,
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 64,
+        "ecg": "vf",
+        "ecgLabel": "Rung thất do quá liều Adrenaline IV",
+        "pacer": null
+      },
+      "clinicalText": "Ngay sau tiêm tĩnh mạch nhanh, người bệnh trợn mắt, ngưng thở, mất mạch cảnh! Đảo ngược ngay!",
+      "prompt": "Người bệnh rơi vào rung thất mất mạch do bolus nhanh Adrenaline IV. Thao tác cứu nguy?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa phá rung",
+        "tag": "critical",
+        "points": -30,
+        "next": "outcome_failed",
+        "feedback": "Chậm phá rung làm người bệnh không qua khỏi."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Phá rung không đồng bộ (Defib 200J) + CPR chất lượng cao ngay lập tức",
+          "tag": "optimal",
+          "points": 30,
+          "next": "anaph_post_care",
+          "shock": true,
+          "feedback": "Cứu nguy thành công! Phá rung kịp thời kết hợp CPR đã tái lập tuần hoàn!"
+        },
+        {
+          "id": "B",
+          "label": "Tiêm thêm 2 mg Adrenaline IV ngay",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Cần phá rung và ép tim trước tiên, không bolus thêm Adrenaline liều cao!"
+        },
+        {
+          "id": "C",
+          "label": "Bật chế độ SYNC sốc đồng bộ",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "SYNC không bắt được sóng R trên rung thất!"
+        },
+        {
+          "id": "D",
+          "label": "Chỉ tiêm Diphenhydramine IV",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Diphenhydramine không có tác dụng trong ngưng tim."
+        }
+      ]
+    },
+    "anaph_post_care": {
+      "category": "Tầng 3 · Theo dõi pha 2",
+      "title": "Huyết động đã ổn định — Chiến lược theo dõi sau phản vệ",
+      "scene": "pacing",
+      "statusBadge": "ỔN ĐỊNH",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 88,
+        "bp": "116/74",
+        "spo2": 98,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang đều 88 bpm",
+        "pacer": null
+      },
+      "clinicalText": "Người bệnh tỉnh táo, hết thở rít, huyết áp 116/74 mmHg. Xử trí tiếp theo để phòng tái phát?",
+      "prompt": "Người bệnh đã ổn định sau sốc phản vệ độ III. Hướng xử trí tiếp theo đúng phác đồ?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa chốt theo dõi",
+        "tag": "suboptimal",
+        "points": -5,
+        "next": "outcome_saved",
+        "feedback": "Cần theo dõi ít nhất 24 giờ đề phòng phản vệ pha 2 và cấp thẻ dị ứng thuốc."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Lưu viện theo dõi ít nhất 24 giờ phòng phản vệ pha 2 + dùng hỗ trợ (kháng histamin/corticoid) + cấp thẻ dị ứng",
+          "tag": "optimal",
+          "points": 25,
+          "next": "outcome_saved",
+          "feedback": "Hoàn hảo! Phản vệ pha 2 có thể bùng phát lại sau 4–24 giờ dù đã ổn định — lưu viện theo dõi và ghi nhận dị ứng giúp bảo vệ người bệnh lâu dài."
+        },
+        {
+          "id": "B",
+          "label": "Cho về nhà ngay sau 30 phút vì huyết áp đã bình thường",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Cho xuất viện sớm có nguy cơ tử vong ngoài viện nếu xảy ra phản vệ pha 2!"
+        },
+        {
+          "id": "C",
+          "label": "Thử tiêm lại liều nhỏ kháng sinh cũ để kiểm tra chắc chắn",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Tuyệt đối chống chỉ định test lại thuốc đã gây sốc phản vệ độ III!"
+        },
+        {
+          "id": "D",
+          "label": "Không cần ghi hồ sơ dị ứng thuốc",
+          "tag": "suboptimal",
+          "points": -10,
+          "next": "outcome_saved",
+          "feedback": "Thiếu cảnh báo dị ứng dễ khiến người bệnh gặp lại sốc phản vệ trong tương lai."
+        }
+      ]
+    },
+    "outcome_saved": {
+      "end": true,
+      "success": true,
+      "title": "Xử trí thành công Sốc phản vệ độ III!",
+      "scene": "stable",
+      "statusBadge": "HOÀN TẤT · HR 82",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 82,
+        "bp": "118/76",
+        "spo2": 99,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang đều 82 bpm ổn định",
+        "pacer": null
+      },
+      "summary": "Người bệnh tỉnh táo, hết khó thở, HA 118/76 mmHg và được theo dõi pha 2 an toàn nhờ tiêm bắp Adrenaline kịp thời và hồi sức dịch chuẩn phác đồ!"
+    },
+    "outcome_failed": {
+      "end": true,
+      "success": false,
+      "title": "Hồi sức thất bại — Cần xem lại phác đồ Sốc phản vệ",
+      "scene": "arrest",
+      "statusBadge": "THẤT BẠI",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 0,
+        "ecg": "asystole",
+        "ecgLabel": "Đường đẳng điện kéo dài",
+        "pacer": null
+      },
+      "summary": "Trì hoãn Adrenaline IM, tiêm bolus IV sai liều hoặc bỏ qua theo dõi pha 2 đã gây biến chứng nặng."
+    }
+  }
+}

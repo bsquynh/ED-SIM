@@ -1,0 +1,287 @@
+{
+  "id": "svt_management",
+  "version": "1.0.0",
+  "title": "Nhịp Nhanh Kịch Phát Trên Thất (SVT)",
+  "subtitle": "Modified Valsalva · Adenosine 6–12 mg IV nhanh · Sốc điện đồng bộ khi tụt áp",
+  "description": "Người bệnh nữ 29 tuổi khỏe mạnh đột ngột hồi hộp, tim đập rất nhanh đều 196 l/p, phức bộ hẹp đều. Thực hành nghiệm pháp cường phế vị cải tiến, tiêm Adenosine đúng kỹ thuật và xử trí khi chuyển trạng thái không ổn định.",
+  "difficulty": "Intermediate",
+  "estimatedMinutes": 4,
+  "tags": ["ACLS", "SVT", "Adenosine", "Valsalva", "Cardioversion"],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "category": "Tầng 1 · Tiếp nhận",
+      "title": "Nhịp nhanh phức bộ hẹp đều 196 l/p — Huyết động ổn định",
+      "scene": "bradycardia",
+      "statusBadge": "NHỊP NHANH ĐỀU",
+      "statusColor": "amber",
+      "vitals": {
+        "hr": 196,
+        "bp": "110/70",
+        "spo2": 98,
+        "ecg": "svt",
+        "ecgLabel": "Nhịp nhanh kịch phát trên thất (SVT) 196 bpm",
+        "pacer": null
+      },
+      "clinicalText": "Nữ 29 tuổi khỏe mạnh đột ngột hồi hộp trống ngực, tỉnh táo, không đau ngực, huyết áp 110/70 mmHg. Xử trí đầu tiên?",
+      "prompt": "Người bệnh nữ 29 tuổi tỉnh táo, HA 110/70 mmHg, monitor hiện nhịp nhanh phức bộ hẹp đều 196 l/p. Bước đầu tiên?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa xử trí",
+        "tag": "suboptimal",
+        "points": -5,
+        "next": "svt_adenosine",
+        "feedback": "Cần thử nhanh nghiệm pháp cường phế vị hoặc chuẩn bị Adenosine."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Thực hiện nghiệm pháp Valsalva cải tiến (Modified Valsalva) trong khi gắn monitor & lập đường truyền",
+          "tag": "optimal",
+          "points": 25,
+          "next": "svt_adenosine",
+          "feedback": "Chuẩn ACLS! Modified Valsalva (thổi mạnh 15 giây rồi nằm ngửa nâng chân 45°) an toàn, không xâm lấn và hiệu quả cắt cơn ~43%. Ca này vẫn chưa cắt cơn, chuyển bước dùng thuốc!"
+        },
+        {
+          "id": "B",
+          "label": "Sốc điện đồng bộ 150J ngay dù người bệnh đang tỉnh táo và huyết áp tốt",
+          "tag": "suboptimal",
+          "points": -10,
+          "next": "svt_adenosine",
+          "feedback": "Huyết động còn ổn định — nên thử cường phế vị và Adenosine trước thay vì sốc điện ngay."
+        },
+        {
+          "id": "C",
+          "label": "Sốc điện không đồng bộ (Defib 200J)",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "shock": true,
+          "feedback": "Chống chỉ định! Sốc không đồng bộ trên nhịp có mạch đều gây hiện tượng R-on-T dẫn đến rung thất!"
+        },
+        {
+          "id": "D",
+          "label": "Tiêm Atropine 1 mg IV",
+          "tag": "critical",
+          "points": -25,
+          "next": "svt_unstable",
+          "feedback": "Atropine làm tăng nhịp tim và khiến cơn nhịp nhanh nặng thêm, dẫn đến tụt huyết áp!"
+        }
+      ]
+    },
+    "svt_adenosine": {
+      "category": "Tầng 2 · Thuốc đầu tay",
+      "title": "Modified Valsalva chưa cắt cơn — Dùng thuốc đầu tay",
+      "scene": "pacing",
+      "statusBadge": "DÙNG THUỐC",
+      "statusColor": "amber",
+      "vitals": {
+        "hr": 196,
+        "bp": "106/68",
+        "spo2": 97,
+        "ecg": "svt",
+        "ecgLabel": "SVT dai dẳng 196 bpm",
+        "pacer": null
+      },
+      "clinicalText": "Nghiệm pháp cường phế vị chưa cắt được cơn, người bệnh vẫn tỉnh, huyết áp 106/68 mmHg. Chọn thuốc và cách tiêm?",
+      "prompt": "Cơn SVT vẫn tiếp diễn ở 196 l/p, huyết động ổn định. Chọn thuốc và kỹ thuật tiêm đúng:",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa tiêm thuốc",
+        "tag": "suboptimal",
+        "points": -10,
+        "next": "svt_unstable",
+        "feedback": "Nhịp quá nhanh kéo dài làm người bệnh bắt đầu mệt và tụt huyết áp!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Adenosine 6 mg IV bolus thật nhanh (1–2 giây) qua tĩnh mạch lớn + đẩy ngay 20 mL NaCl 0.9%",
+          "tag": "optimal",
+          "points": 25,
+          "next": "svt_second_dose",
+          "feedback": "Chính xác! Adenosine có thời gian bán hủy < 10 giây nên bắt buộc tiêm bolus cực nhanh kèm đẩy nước muối. Sau liều 6 mg nhịp chỉ chậm thoáng qua rồi nhanh lại!"
+        },
+        {
+          "id": "B",
+          "label": "Pha Adenosine 6 mg vào chai 100 mL truyền chậm trong 15 phút",
+          "tag": "suboptimal",
+          "points": -15,
+          "next": "svt_unstable",
+          "feedback": "Sai kỹ thuật! Adenosine bị phân hủy trong vài giây nên truyền chậm hoàn toàn mất tác dụng, cơn kéo dài gây tụt áp!"
+        },
+        {
+          "id": "C",
+          "label": "Tiêm Epinephrine 1 mg IV",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Epinephrine kích thích giao cảm cực mạnh làm cơn nhịp nhanh thoái hóa thành rung thất!"
+        },
+        {
+          "id": "D",
+          "label": "Xoa xoang cảnh hai bên cùng lúc thật mạnh",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Tuyệt đối KHÔNG xoa xoang cảnh hai bên cùng lúc vì gây thiếu máu não cấp và ngưng tim!"
+        }
+      ]
+    },
+    "svt_second_dose": {
+      "category": "Tầng 3 · Liều lặp lại",
+      "title": "Liều Adenosine 6 mg chưa cắt hẳn cơn — Bước kế tiếp?",
+      "scene": "pacing",
+      "statusBadge": "CHƯA CẮT CƠN",
+      "statusColor": "cyan",
+      "vitals": {
+        "hr": 194,
+        "bp": "104/66",
+        "spo2": 97,
+        "ecg": "svt",
+        "ecgLabel": "SVT vẫn 194 bpm sau liều 6 mg",
+        "pacer": null
+      },
+      "clinicalText": "Sau mũi 6 mg đầu tiên 2 phút, cơn vẫn tái phát 194 l/p, người bệnh vẫn tỉnh táo. Bước tiếp theo?",
+      "prompt": "Sau 2 phút tiêm Adenosine 6 mg cơn SVT vẫn còn, huyết động ổn định. Bước tiếp theo?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa xử trí tiếp",
+        "tag": "suboptimal",
+        "points": -5,
+        "next": "svt_unstable",
+        "feedback": "Cần nâng liều Adenosine lên 12 mg IV nhanh."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Lặp lại Adenosine 12 mg IV bolus nhanh + đẩy ngay 20 mL NaCl 0.9%",
+          "tag": "optimal",
+          "points": 25,
+          "next": "outcome_saved",
+          "feedback": "Hoàn hảo! Liều thứ hai Adenosine 12 mg IV bolus nhanh đã cắt cơn hoàn toàn, tim trở về nhịp xoang đều 76 l/p!"
+        },
+        {
+          "id": "B",
+          "label": "Giảm liều xuống Adenosine 3 mg IV",
+          "tag": "suboptimal",
+          "points": -10,
+          "next": "svt_unstable",
+          "feedback": "Giảm liều không đủ cắt vòng vào lại nút nhĩ thất — người bệnh bắt đầu mệt và tụt áp!"
+        },
+        {
+          "id": "C",
+          "label": "Phá rung không đồng bộ 200J",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "shock": true,
+          "feedback": "Sốc không đồng bộ trên nhịp có mạch gây rung thất!"
+        },
+        {
+          "id": "D",
+          "label": "Cho xuất viện về nhà tự nghỉ ngơi",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Không được cho về khi nhịp tim vẫn gần 200 l/p!"
+        }
+      ]
+    },
+    "svt_unstable": {
+      "category": "Tầng 3b · Chuyển trạng thái không ổn định",
+      "title": "Huyết động xấu đi — Đau ngực, choáng váng, HA tụt 76/48!",
+      "scene": "pacing",
+      "statusBadge": "TỤT HUYẾT ÁP",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 198,
+        "bp": "76/48",
+        "spo2": 91,
+        "ecg": "svt",
+        "ecgLabel": "SVT không ổn định · HA 76/48 mmHg",
+        "pacer": null
+      },
+      "clinicalText": "Người bệnh đột ngột đau thắt ngực, vã mồ hôi, lơ mơ, huyết áp tụt 76/48 mmHg. Xử trí tức thì?",
+      "prompt": "SVT chuyển sang không ổn định (đau ngực, lơ mơ, HA 76/48 mmHg). Thao tác ưu tiên ngay?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa sốc điện đồng bộ",
+        "tag": "critical",
+        "points": -25,
+        "next": "outcome_failed",
+        "feedback": "Chậm chuyển nhịp trên nền tụt huyết áp dẫn đến sốc tim."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Sốc điện đồng bộ (Synchronized Cardioversion 50–100J) ngay lập tức",
+          "tag": "optimal",
+          "points": 25,
+          "next": "outcome_saved",
+          "shock": true,
+          "feedback": "Đảo ngược hoàn hảo! Sốc điện đồng bộ 50–100J cắt cơn SVT tức thì và đưa huyết áp về bình thường!"
+        },
+        {
+          "id": "B",
+          "label": "Tiêm Verapamil IV để hạ nhịp chậm lại",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Chẹn kênh canxi IV khi HA đang 76/48 mmHg làm tụt huyết áp nặng và ngưng tim!"
+        },
+        {
+          "id": "C",
+          "label": "Thử lại nghiệm pháp Valsalva thêm 10 phút",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Khi đã tụt huyết áp và lơ mơ, bắt buộc sốc điện đồng bộ ngay!"
+        },
+        {
+          "id": "D",
+          "label": "Sốc điện không đồng bộ (Defib 200J)",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "shock": true,
+          "feedback": "Quên bật chế độ SYNC làm kích phát rung thất!"
+        }
+      ]
+    },
+    "outcome_saved": {
+      "end": true,
+      "success": true,
+      "title": "Cắt cơn SVT thành công — Về nhịp xoang ổn định!",
+      "scene": "stable",
+      "statusBadge": "HOÀN TẤT · HR 76",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 76,
+        "bp": "116/74",
+        "spo2": 99,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang đều 76 bpm",
+        "pacer": null
+      },
+      "summary": "Người bệnh hết hồi hộp, mạch 76 l/p, HA 116/74 mmHg sau khi xử trí đúng bậc thang ACLS cho SVT. Hẹn khám chuyên khoa rối loạn nhịp để tư vấn cắt đốt điện sinh lý nếu tái phát."
+    },
+    "outcome_failed": {
+      "end": true,
+      "success": false,
+      "title": "Biến chứng nặng — Cần xem lại phác đồ SVT",
+      "scene": "arrest",
+      "statusBadge": "THẤT BẠI",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 0,
+        "ecg": "asystole",
+        "ecgLabel": "Đường đẳng điện kéo dài",
+        "pacer": null
+      },
+      "summary": "Sai chế độ sốc điện hoặc dùng thuốc không phù hợp với tình trạng huyết động đã gây biến chứng nặng."
+    }
+  }
+}
