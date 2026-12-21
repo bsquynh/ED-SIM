@@ -10,13 +10,16 @@ function tagLabel(tag: ChoiceTag): string {
 
 interface SceneMediaProps {
   scene: string;
+  wideFit?: boolean;
 }
 
 /**
  * Automatically prefers `/assets/scenes/<scene>.mp4` (looping clip) when available,
  * and seamlessly falls back to `.jpg` -> `.png` static image.
+ * In vertical mobile mode (`wideFit`), renders a wide-angle framing over a soft ambient
+ * backdrop so the full clinical scene is visible without cropping off the sides.
  */
-const SceneMediaLayer: React.FC<SceneMediaProps> = ({ scene }) => {
+const SceneMediaLayer: React.FC<SceneMediaProps> = ({ scene, wideFit = false }) => {
   const [mediaMode, setMediaMode] = useState<'mp4' | 'jpg' | 'png'>('mp4');
 
   useEffect(() => {
@@ -35,21 +38,35 @@ const SceneMediaLayer: React.FC<SceneMediaProps> = ({ scene }) => {
         muted
         playsInline
         onError={() => setMediaMode('jpg')}
-        className="w-full h-full object-cover scene-ken-burns"
+        className={`w-full h-full scene-ken-burns ${
+          wideFit ? 'object-contain object-top' : 'object-cover object-center'
+        }`}
       />
     );
   }
 
   return (
-    <img
-      key={`${scene}-${mediaMode}`}
-      src={`${basePath}.${mediaMode}`}
-      alt={`Clinical scene: ${scene}`}
-      onError={() => {
-        if (mediaMode === 'jpg') setMediaMode('png');
-      }}
-      className="w-full h-full object-cover scene-ken-burns"
-    />
+    <div className="relative w-full h-full">
+      {wideFit && (
+        <img
+          src={`${basePath}.${mediaMode}`}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45"
+        />
+      )}
+      <img
+        key={`${scene}-${mediaMode}`}
+        src={`${basePath}.${mediaMode}`}
+        alt={`Clinical scene: ${scene}`}
+        onError={() => {
+          if (mediaMode === 'jpg') setMediaMode('png');
+        }}
+        className={`relative w-full h-full scene-ken-burns ${
+          wideFit ? 'object-contain object-center' : 'object-cover object-center'
+        }`}
+      />
+    </div>
   );
 };
 
@@ -121,15 +138,15 @@ export const SceneViewport: React.FC<SceneViewportProps> = ({
   const isVertical = layout === 'vertical';
 
   const frameSizeClass = isVertical
-    ? 'w-full max-w-[430px] mx-auto min-h-[760px] h-[calc(100vh-5.5rem)] max-h-[880px]'
-    : 'w-full aspect-[16/9] min-h-[540px] max-h-[calc(100vh-5.5rem)]';
+    ? 'w-full max-w-[430px] mx-auto h-full min-h-0 flex-1'
+    : 'w-full aspect-[16/9] max-h-[calc(100dvh-6.2rem)]';
 
   const renderChoicesGrid = () => (
-    <div className={isVertical ? 'grid grid-cols-1 gap-2' : 'grid grid-cols-2 gap-2'}>
+    <div className={isVertical ? 'grid grid-cols-1 gap-1.5' : 'grid grid-cols-2 gap-2'}>
       {choices.map((choice) => {
         const isSelected = pendingChoice?.id === choice.id;
-        let btnClass =
-          'choice-btn w-full text-left px-3 py-2.5 rounded-xl bg-slate-950/80 hover:bg-slate-900/95 backdrop-blur-md border border-white/20 flex items-center gap-2.5 shadow-lg';
+        const padCls = isVertical ? 'px-2.5 py-1.5 gap-2' : 'px-3 py-2.5 gap-2.5';
+        let btnClass = `choice-btn w-full text-left ${padCls} rounded-xl bg-slate-950/82 hover:bg-slate-900/95 backdrop-blur-md border border-white/20 flex items-center shadow-lg`;
         if (awaitingNext) {
           if (isSelected) {
             const borderCls =
@@ -138,10 +155,9 @@ export const SceneViewport: React.FC<SceneViewportProps> = ({
                 : choice.tag === 'suboptimal'
                   ? 'border-amber-400 bg-amber-950/90'
                   : 'border-red-400 bg-red-950/90';
-            btnClass = `w-full text-left px-3 py-2.5 rounded-xl backdrop-blur-md border-2 ${borderCls} flex items-center gap-2.5 shadow-lg`;
+            btnClass = `w-full text-left ${padCls} rounded-xl backdrop-blur-md border-2 ${borderCls} flex items-center shadow-lg`;
           } else {
-            btnClass =
-              'w-full text-left px-3 py-2.5 rounded-xl bg-slate-950/45 border border-white/10 flex items-center gap-2.5 opacity-40';
+            btnClass = `w-full text-left ${padCls} rounded-xl bg-slate-950/45 border border-white/10 flex items-center opacity-40`;
           }
         }
 
@@ -153,10 +169,18 @@ export const SceneViewport: React.FC<SceneViewportProps> = ({
             onClick={() => onSelectChoice(choice)}
             className={btnClass}
           >
-            <span className="w-7 h-7 rounded-lg bg-cyan-500/25 border border-cyan-300/50 text-cyan-100 font-bold text-xs flex items-center justify-center shrink-0">
+            <span
+              className={`${
+                isVertical ? 'w-6 h-6 text-[11px]' : 'w-7 h-7 text-xs'
+              } rounded-lg bg-cyan-500/25 border border-cyan-300/50 text-cyan-100 font-bold flex items-center justify-center shrink-0`}
+            >
               {choice.id}
             </span>
-            <span className="text-xs sm:text-[13px] font-semibold text-white leading-snug">
+            <span
+              className={`${
+                isVertical ? 'text-[11px] leading-tight' : 'text-xs sm:text-[13px] leading-snug'
+              } font-semibold text-white`}
+            >
               {choice.label}
             </span>
           </button>
@@ -206,17 +230,21 @@ export const SceneViewport: React.FC<SceneViewportProps> = ({
       }`}
     >
       {/* Animated Patient Scene Background */}
-      <div className={`absolute inset-0 overflow-hidden ${cprActive ? 'scene-cpr-bounce' : ''}`}>
+      <div
+        className={`absolute ${
+          isVertical ? 'inset-x-0 top-0 h-[56%]' : 'inset-0'
+        } overflow-hidden ${cprActive ? 'scene-cpr-bounce' : ''}`}
+      >
         {prevScene && (
           <div
             className="absolute inset-0 transition-opacity duration-300 ease-out"
             style={{ opacity: fading ? 0 : 1 }}
           >
-            <SceneMediaLayer scene={prevScene} />
+            <SceneMediaLayer scene={prevScene} wideFit={isVertical} />
           </div>
         )}
         <div className="absolute inset-0 transition-opacity duration-300 ease-in">
-          <SceneMediaLayer scene={activeScene} />
+          <SceneMediaLayer scene={activeScene} wideFit={isVertical} />
         </div>
       </div>
 
@@ -246,48 +274,68 @@ export const SceneViewport: React.FC<SceneViewportProps> = ({
 
       {/* Active Simulation HUD (Only Clinical Scenario + Raw Monitor + Choices) */}
       {!isEndNode ? (
-        <div className="relative z-10 h-full flex flex-col justify-between p-3 sm:p-4 gap-3">
+        <div
+          className={`relative z-10 h-full flex flex-col justify-between ${
+            isVertical ? 'p-2 gap-1.5' : 'p-3 sm:p-4 gap-3'
+          }`}
+        >
           {/* TOP BAR: Clinical vignette + reading/countdown indicator */}
-          <div className="flex items-start justify-between gap-2.5">
+          <div className="flex items-start justify-between gap-2">
             <div
-              className={`max-w-2xl rounded-xl backdrop-blur-md px-3.5 py-2.5 shadow-lg transition-all border ${
+              className={`max-w-2xl rounded-xl backdrop-blur-md ${
+                isVertical ? 'px-2.5 py-1.5' : 'px-3.5 py-2.5'
+              } shadow-lg transition-all border ${
                 nodePhase === 'reading'
                   ? 'bg-slate-950/90 border-cyan-400/70 ring-2 ring-cyan-400/25'
                   : 'bg-slate-950/80 border-white/15'
               }`}
             >
               {nodePhase === 'reading' && (
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-cyan-300">
-                    <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
+                <div className="flex items-center justify-between gap-2 mb-0.5">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-cyan-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
                     Đang đọc bệnh cảnh...
                   </span>
                   {onSkipReading && (
                     <button
                       type="button"
                       onClick={onSkipReading}
-                      className="text-[10px] font-semibold px-2 py-0.5 rounded bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 border border-cyan-400/40 transition"
+                      className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 border border-cyan-400/40 transition"
                     >
                       Bỏ qua →
                     </button>
                   )}
                 </div>
               )}
-              <p className="text-xs sm:text-sm font-medium text-slate-100 leading-relaxed">
+              <p
+                className={`${
+                  isVertical ? 'text-[11px] leading-snug' : 'text-xs sm:text-sm leading-relaxed'
+                } font-medium text-slate-100`}
+              >
                 {clinicalText}
               </p>
             </div>
 
             {nodePhase === 'reading' ? (
-              <div className="px-3 py-2 rounded-xl bg-cyan-950/85 backdrop-blur-md border border-cyan-400/50 flex items-center gap-1.5 shrink-0 shadow-lg">
+              <div
+                className={`${
+                  isVertical ? 'px-2 py-1.5' : 'px-3 py-2'
+                } rounded-xl bg-cyan-950/85 backdrop-blur-md border border-cyan-400/50 flex items-center gap-1 shrink-0 shadow-lg`}
+              >
                 <span className="text-xs">🎙️</span>
-                <span className="font-mono-tech text-xs font-bold text-cyan-200">ĐỌC</span>
+                <span className="font-mono-tech text-[11px] font-bold text-cyan-200">ĐỌC</span>
               </div>
             ) : (
-              <div className="px-3 py-2 rounded-xl bg-slate-950/85 backdrop-blur-md border border-amber-400/50 flex items-center gap-1.5 shrink-0 shadow-lg">
+              <div
+                className={`${
+                  isVertical ? 'px-2.5 py-1.5' : 'px-3 py-2'
+                } rounded-xl bg-slate-950/85 backdrop-blur-md border border-amber-400/50 flex items-center gap-1 shrink-0 shadow-lg`}
+              >
                 <span className="text-[10px] uppercase font-semibold text-slate-400">⏱</span>
                 <span
-                  className={`font-mono-tech text-base font-bold tabular-nums ${
+                  className={`font-mono-tech ${
+                    isVertical ? 'text-sm' : 'text-base'
+                  } font-bold tabular-nums ${
                     timerRemaining <= 5 ? 'text-red-400 animate-pulse' : 'text-amber-300'
                   }`}
                 >
@@ -297,11 +345,11 @@ export const SceneViewport: React.FC<SceneViewportProps> = ({
             )}
           </div>
 
-          {/* BOTTOM DOCK: Responsive Horizontal (Monitor left + Choices right) vs Vertical (Monitor stacked above Choices) */}
+          {/* BOTTOM DOCK: Responsive Horizontal (Monitor left + Choices right) vs Vertical (Ultra-compact Monitor + Choices) */}
           {isVertical ? (
-            <div className="flex flex-col gap-2.5">
+            <div className="flex flex-col gap-1.5">
               {renderFeedbackToast()}
-              <EcgMonitor vitals={vitals} compact />
+              <EcgMonitor vitals={vitals} ultraCompact />
               {renderChoicesGrid()}
             </div>
           ) : (

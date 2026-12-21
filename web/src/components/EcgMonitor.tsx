@@ -5,13 +5,18 @@ import type { Vitals } from '@shared/types';
 interface EcgMonitorProps {
   vitals: Vitals;
   compact?: boolean;
+  ultraCompact?: boolean;
 }
 
 /**
  * Pure bedside ECG II & vitals monitor — intentionally omits diagnostic labels
  * (e.g., "Asystole", "VF", "CHB") so the learner interprets the waveform directly.
  */
-export const EcgMonitor: React.FC<EcgMonitorProps> = ({ vitals, compact = false }) => {
+export const EcgMonitor: React.FC<EcgMonitorProps> = ({
+  vitals,
+  compact = false,
+  ultraCompact = false,
+}) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const patternRef = useRef(vitals.ecg);
 
@@ -134,43 +139,43 @@ export const EcgMonitor: React.FC<EcgMonitorProps> = ({ vitals, compact = false 
       </div>
 
       {/* Waveform + Numeric Vitals */}
-      <div className={`grid ${compact ? 'grid-cols-12' : 'grid-cols-12'} monitor-grid`}>
+      <div className="grid grid-cols-12 monitor-grid">
         <div
           className={`${
-            compact ? 'col-span-8 h-24' : 'col-span-8 h-28'
+            ultraCompact ? 'col-span-8 h-[68px]' : compact ? 'col-span-8 h-24' : 'col-span-8 h-28'
           } relative border-r border-emerald-500/20`}
         >
           <canvas ref={canvasRef} className="w-full h-full block" />
         </div>
 
-        <div className="col-span-4 flex flex-col justify-around divide-y divide-emerald-500/20 px-2.5 py-1">
+        <div className="col-span-4 flex flex-col justify-around divide-y divide-emerald-500/20 px-2 py-0.5">
           <div className="flex items-baseline justify-between gap-1">
-            <span className="text-[10px] text-slate-400 font-semibold">HR</span>
+            <span className="text-[9px] text-slate-400 font-semibold">HR</span>
             <span
               className={`font-mono-tech ${
-                compact ? 'text-lg' : 'text-xl'
+                ultraCompact ? 'text-base' : compact ? 'text-lg' : 'text-xl'
               } font-bold tabular-nums leading-none ${hrColorClass}`}
             >
               {vitals.hr}
             </span>
           </div>
 
-          <div className="flex items-baseline justify-between gap-1 pt-1">
-            <span className="text-[10px] text-slate-400 font-semibold">BP</span>
+          <div className="flex items-baseline justify-between gap-1 pt-0.5">
+            <span className="text-[9px] text-slate-400 font-semibold">BP</span>
             <span
               className={`font-mono-tech ${
-                compact ? 'text-xs' : 'text-sm'
+                ultraCompact ? 'text-[11px]' : compact ? 'text-xs' : 'text-sm'
               } font-bold text-cyan-300 tabular-nums leading-none`}
             >
               {vitals.bp}
             </span>
           </div>
 
-          <div className="flex items-baseline justify-between gap-1 pt-1">
-            <span className="text-[10px] text-slate-400 font-semibold">SpO₂</span>
+          <div className="flex items-baseline justify-between gap-1 pt-0.5">
+            <span className="text-[9px] text-slate-400 font-semibold">SpO₂</span>
             <span
               className={`font-mono-tech ${
-                compact ? 'text-sm' : 'text-base'
+                ultraCompact ? 'text-xs' : compact ? 'text-sm' : 'text-base'
               } font-bold text-amber-300 tabular-nums leading-none`}
             >
               {vitals.spo2}%

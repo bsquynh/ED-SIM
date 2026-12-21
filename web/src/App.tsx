@@ -380,9 +380,15 @@ export default function App() {
   const cprActive = isCprNode(currentNodeId, currentNode);
 
   return (
-    <div className="min-h-screen flex flex-col justify-center max-w-6xl mx-auto px-2.5 sm:px-4 py-3">
+    <div
+      className={`${
+        activeLayout === 'vertical'
+          ? 'h-[100dvh] overflow-hidden'
+          : 'min-h-[100dvh] justify-center'
+      } flex flex-col max-w-6xl mx-auto px-2 sm:px-4 py-1.5 sm:py-3`}
+    >
       {/* Compact Control Header */}
-      <header className="flex flex-col gap-2 mb-3">
+      <header className="flex flex-col gap-1.5 mb-1.5 sm:mb-3 shrink-0">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center shrink-0 shadow">
@@ -508,8 +514,12 @@ export default function App() {
         </div>
       </header>
 
-      {/* Single Unified Clinical Frame (Horizontal on Web, Vertical on Phone) */}
-      <main className="w-full flex justify-center">
+      {/* Single Unified Clinical Frame (Horizontal on Web, Vertical 1-screen on Phone) */}
+      <main
+        className={`w-full flex justify-center ${
+          activeLayout === 'vertical' ? 'flex-1 min-h-0 overflow-hidden' : ''
+        }`}
+      >
         <SceneViewport
           layout={activeLayout}
           scene={currentNode.scene || 'bradycardia'}

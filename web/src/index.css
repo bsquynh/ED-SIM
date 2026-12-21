@@ -33,16 +33,16 @@ body {
   background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
 }
 
-/* Continuous subtle Ken Burns zoom/pan camera motion */
+/* Subtle wide-angle Ken Burns motion (keeps full room framing visible) */
 @keyframes kenBurns {
   0% {
     transform: scale(1.0) translate3d(0%, 0%, 0);
   }
   50% {
-    transform: scale(1.07) translate3d(-1.4%, -1.0%, 0);
+    transform: scale(1.025) translate3d(-0.6%, -0.4%, 0);
   }
   100% {
-    transform: scale(1.0) translate3d(0.6%, 0.4%, 0);
+    transform: scale(1.0) translate3d(0.4%, 0.2%, 0);
   }
 }
 

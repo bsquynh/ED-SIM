@@ -7,6 +7,7 @@ class AudioEngine {
   private enabled = true;
   private speechFallbackTimer: number | null = null;
   private currentAudio: HTMLAudioElement | null = null;
+  private speechSessionId = 0;
 
   public isEnabled(): boolean {
     return this.enabled;
@@ -24,18 +25,25 @@ class AudioEngine {
   }
 
   public stopSpeech(): void {
+    this.speechSessionId += 1;
     if (this.speechFallbackTimer !== null) {
       window.clearTimeout(this.speechFallbackTimer);
       this.speechFallbackTimer = null;
     }
     if (this.currentAudio) {
+      const a = this.currentAudio;
+      this.currentAudio = null;
+      a.onloadedmetadata = null;
+      a.onended = null;
+      a.onerror = null;
       try {
-        this.currentAudio.pause();
-        this.currentAudio.src = '';
+        a.pause();
+        a.currentTime = 0;
+        a.removeAttribute('src');
+        a.load();
       } catch {
         // ignore
       }
-      this.currentAudio = null;
     }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       try {
@@ -48,8 +56,7 @@ class AudioEngine {
 
   /**
    * Play pre-generated Vietnamese neural TTS MP3 (`/assets/audio/narration/<caseId>/<nodeId>.mp3`)
-   * when sound is enabled. Falls back ONLY to a genuine Vietnamese browser voice if available,
-   * never to an English voice. When muted or unavailable, uses a comfortable silent reading timer.
+   * with strict session-ID locking so two voices can NEVER overlap.
    */
   public speakClinicalText(
     text: string,
@@ -59,26 +66,30 @@ class AudioEngine {
     onAutoplayBlocked?: () => void
   ): void {
     this.stopSpeech();
+    const sessionId = this.speechSessionId;
     const cleanText = normalizeMedicalVi(text);
-    // Fixed reading phase strictly under 5s (max 4.8s)
     const MAX_READING_MS = 4800;
     const estimatedMs = Math.min(4500, Math.max(2600, cleanText.length * 45));
 
     let finished = false;
     const finishOnce = () => {
-      if (finished) return;
+      if (finished || sessionId !== this.speechSessionId) return;
       finished = true;
       if (this.speechFallbackTimer !== null) {
         window.clearTimeout(this.speechFallbackTimer);
         this.speechFallbackTimer = null;
       }
       if (this.currentAudio) {
+        const a = this.currentAudio;
+        this.currentAudio = null;
+        a.onloadedmetadata = null;
+        a.onended = null;
+        a.onerror = null;
         try {
-          this.currentAudio.pause();
+          a.pause();
         } catch {
           // ignore
         }
-        this.currentAudio = null;
       }
       onDone();
     };
@@ -89,11 +100,13 @@ class AudioEngine {
     }
 
     const fallbackToVietnameseSpeechOrTimer = () => {
+      if (sessionId !== this.speechSessionId) return;
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         const voices = window.speechSynthesis.getVoices();
         const viVoice = voices.find((v) => v.lang.toLowerCase().startsWith('vi'));
         if (viVoice) {
           try {
+            window.speechSynthesis.cancel();
             const utter = new SpeechSynthesisUtterance(cleanText);
             utter.lang = 'vi-VN';
             utter.voice = viVoice;
@@ -112,18 +125,22 @@ class AudioEngine {
     };
 
     if (caseId && nodeId) {
-      const audio = new Audio(`${import.meta.env.BASE_URL}assets/audio/narration/${caseId}/${nodeId}.mp3`);
+      const audio = new Audio(
+        `${import.meta.env.BASE_URL}assets/audio/narration/${caseId}/${nodeId}.mp3`
+      );
       this.currentAudio = audio;
 
-      // Safety stall guard (never cuts off normal speech — waits for onended)
       this.speechFallbackTimer = window.setTimeout(finishOnce, 12000);
 
       audio.onloadedmetadata = () => {
-        if (this.currentAudio !== audio || !Number.isFinite(audio.duration) || audio.duration <= 0) {
+        if (
+          sessionId !== this.speechSessionId ||
+          this.currentAudio !== audio ||
+          !Number.isFinite(audio.duration) ||
+          audio.duration <= 0
+        ) {
           return;
         }
-        // If clip is slightly longer than 4.6s, gently adjust playbackRate so the full
-        // sentence finishes naturally under ~4.7s without ever being cut off mid-word.
         if (audio.duration > 4.6) {
           audio.playbackRate = Math.min(1.28, audio.duration / 4.5);
         }
@@ -135,10 +152,12 @@ class AudioEngine {
       };
 
       audio.onended = () => {
-        if (this.currentAudio === audio) this.currentAudio = null;
+        if (sessionId !== this.speechSessionId) return;
         finishOnce();
       };
+
       audio.onerror = () => {
+        if (sessionId !== this.speechSessionId) return;
         if (this.currentAudio === audio) this.currentAudio = null;
         if (this.speechFallbackTimer !== null) {
           window.clearTimeout(this.speechFallbackTimer);
@@ -146,22 +165,35 @@ class AudioEngine {
         }
         fallbackToVietnameseSpeechOrTimer();
       };
+
       const playPromise = audio.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch((err) => {
-          if (this.currentAudio === audio) this.currentAudio = null;
-          if (this.speechFallbackTimer !== null) {
-            window.clearTimeout(this.speechFallbackTimer);
-            this.speechFallbackTimer = null;
-          }
-          // If browser blocked autoplay before first user gesture, notify UI to unlock on first tap
-          if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) {
-            onAutoplayBlocked?.();
-            this.speechFallbackTimer = window.setTimeout(finishOnce, estimatedMs);
-            return;
-          }
-          fallbackToVietnameseSpeechOrTimer();
-        });
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            // If superseded while play() was pending, immediately silence this stale audio
+            if (sessionId !== this.speechSessionId) {
+              try {
+                audio.pause();
+                audio.currentTime = 0;
+              } catch {
+                // ignore
+              }
+            }
+          })
+          .catch((err) => {
+            if (sessionId !== this.speechSessionId) return;
+            if (this.currentAudio === audio) this.currentAudio = null;
+            if (this.speechFallbackTimer !== null) {
+              window.clearTimeout(this.speechFallbackTimer);
+              this.speechFallbackTimer = null;
+            }
+            if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) {
+              onAutoplayBlocked?.();
+              this.speechFallbackTimer = window.setTimeout(finishOnce, estimatedMs);
+              return;
+            }
+            fallbackToVietnameseSpeechOrTimer();
+          });
       }
       return;
     }
