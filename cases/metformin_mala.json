@@ -6,13 +6,18 @@
   "description": "Người bệnh nữ 68 tuổi đái tháo đường type 2 đang uống Metformin, tiêu chảy mất nước 3 ngày gây suy thận cấp (Creatinine 480 µmol/L), lơ mơ, thở nhanh sâu, pH 6.98, Lactate 16.5 mmol/L, HA 82/50 mmHg.",
   "difficulty": "Advanced",
   "estimatedMinutes": 5,
-  "tags": ["Toxicology", "Metformin", "Lactic Acidosis", "Dialysis"],
+  "tags": [
+    "Toxicology",
+    "Metformin",
+    "Lactic Acidosis",
+    "Dialysis"
+  ],
   "startNode": "start",
   "nodes": {
     "start": {
       "category": "Tầng 1 · Hồi sức ban đầu & Nhận diện MALA",
       "title": "Toan lactic rất nặng (pH 6.98, Lactate 16.5 mmol/L) trên nền dùng Metformin + suy thận cấp",
-      "scene": "bradycardia",
+      "scene": "older_female_distress",
       "statusBadge": "TOAN LACTIC NẶNG",
       "statusColor": "red",
       "vitals": {
@@ -71,7 +76,7 @@
     "mala_dialysis": {
       "category": "Tầng 2 · Biện pháp loại bỏ Metformin triệt để",
       "title": "Huyết áp tạm giữ 94/58 mmHg với vận mạch nhưng pH vẫn 7.02, Lactate 15.8 mmol/L",
-      "scene": "pacing",
+      "scene": "older_female_distress",
       "statusBadge": "LỌC MÁU CẤP CỨU",
       "statusColor": "red",
       "vitals": {
@@ -131,7 +136,7 @@
       "end": true,
       "success": true,
       "title": "Lọc máu cứu sống thành công ca Ngộ độc Metformin (MALA)!",
-      "scene": "stable",
+      "scene": "older_female_stable",
       "statusBadge": "HOÀN TẤT · HR 82",
       "statusColor": "green",
       "vitals": {
@@ -148,7 +153,7 @@
       "end": true,
       "success": false,
       "title": "Hồi sức thất bại — Cần xem lại phác đồ MALA",
-      "scene": "arrest",
+      "scene": "older_female_arrest",
       "statusBadge": "THẤT BẠI",
       "statusColor": "red",
       "vitals": {

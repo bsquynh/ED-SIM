@@ -6,13 +6,18 @@
   "description": "Người bệnh nam 32 tuổi sau tiêm kháng sinh tĩnh mạch 5 phút đột ngột nổi mề đay toàn thân, khò khè rít thanh quản, khó thở, huyết áp tụt 70/42 mmHg. Thực hành cấp cứu sốc phản vệ theo chuẩn Bộ Y tế & AHA.",
   "difficulty": "Intermediate",
   "estimatedMinutes": 5,
-  "tags": ["Emergency", "Anaphylaxis", "Adrenaline", "Airway"],
+  "tags": [
+    "Emergency",
+    "Anaphylaxis",
+    "Adrenaline",
+    "Airway"
+  ],
   "startNode": "start",
   "nodes": {
     "start": {
       "category": "Tầng 1 · Phát hiện & Xử trí tức thì",
       "title": "Sốc phản vệ độ III — Co thắt phế quản & tụt huyết áp nặng",
-      "scene": "bradycardia",
+      "scene": "young_male_distress",
       "statusBadge": "PHẢN VỆ ĐỘ III",
       "statusColor": "red",
       "vitals": {
@@ -71,7 +76,7 @@
     "anaph_refractory": {
       "category": "Tầng 2 · Đánh giá sau 5 phút",
       "title": "Sau 5 phút huyết áp vẫn 76/48 mmHg, còn tiếng rít thanh quản!",
-      "scene": "pacing",
+      "scene": "young_male_distress",
       "statusBadge": "SỐC KÉO DÀI",
       "statusColor": "red",
       "vitals": {
@@ -130,7 +135,7 @@
     "anaph_vf_arrest": {
       "category": "Tầng 2b · Biến chứng Code Blue",
       "title": "Biến chứng: Bolus Adrenaline IV quá liều gây Rung thất!",
-      "scene": "arrest",
+      "scene": "young_male_arrest",
       "statusBadge": "RUNG THẤT · CPR",
       "statusColor": "red",
       "cprActive": true,
@@ -191,7 +196,7 @@
     "anaph_post_care": {
       "category": "Tầng 3 · Theo dõi pha 2",
       "title": "Huyết động đã ổn định — Chiến lược theo dõi sau phản vệ",
-      "scene": "pacing",
+      "scene": "young_male_distress",
       "statusBadge": "ỔN ĐỊNH",
       "statusColor": "green",
       "vitals": {
@@ -251,7 +256,7 @@
       "end": true,
       "success": true,
       "title": "Xử trí thành công Sốc phản vệ độ III!",
-      "scene": "stable",
+      "scene": "young_male_stable",
       "statusBadge": "HOÀN TẤT · HR 82",
       "statusColor": "green",
       "vitals": {
@@ -268,7 +273,7 @@
       "end": true,
       "success": false,
       "title": "Hồi sức thất bại — Cần xem lại phác đồ Sốc phản vệ",
-      "scene": "arrest",
+      "scene": "young_male_arrest",
       "statusBadge": "THẤT BẠI",
       "statusColor": "red",
       "vitals": {

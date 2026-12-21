@@ -6,13 +6,18 @@
   "description": "Người bệnh nữ 28 tuổi trễ kinh 6 tuần, đột ngột đau bụng dưới dữ dội lan lên vai, chóng mặt ngất, bụng chướng đề kháng, HA 70/40 mmHg. Thực hành chẩn đoán nhanh tại giường (eFAST) và xử trí mổ cấp cứu cầm máu.",
   "difficulty": "Intermediate",
   "estimatedMinutes": 4,
-  "tags": ["Emergency", "Hemorrhage", "eFAST", "Surgery"],
+  "tags": [
+    "Emergency",
+    "Hemorrhage",
+    "eFAST",
+    "Surgery"
+  ],
   "startNode": "start",
   "nodes": {
     "start": {
       "category": "Tầng 1 · Chẩn đoán nhanh tại giường",
       "title": "Sốc mất máu cấp ở nữ trẻ đau bụng dưới — Nghi xuất huyết nội",
-      "scene": "bradycardia",
+      "scene": "young_female_distress",
       "statusBadge": "XUẤT HUYẾT NỘI",
       "statusColor": "red",
       "vitals": {
@@ -71,7 +76,7 @@
     "efast_positive": {
       "category": "Tầng 2 · Xác nhận dịch ổ bụng lượng nhiều",
       "title": "eFAST dương tính dịch ổ bụng lượng nhiều, test thai (+), Hb 6.8 g/dL!",
-      "scene": "pacing",
+      "scene": "young_female_distress",
       "statusBadge": "MỔ CẤP CỨU",
       "statusColor": "red",
       "vitals": {
@@ -130,7 +135,7 @@
     "hemorrhage_arrest": {
       "category": "Tầng 2b · Biến chứng Code Blue",
       "title": "Biến chứng: Ngưng tim do xuất huyết nội ồ ạt!",
-      "scene": "arrest",
+      "scene": "young_female_arrest",
       "statusBadge": "NGƯNG TIM · CPR",
       "statusColor": "red",
       "cprActive": true,
@@ -192,7 +197,7 @@
       "end": true,
       "success": true,
       "title": "Phẫu thuật cầm máu thành công — Người bệnh qua cơn nguy kịch!",
-      "scene": "stable",
+      "scene": "young_female_stable",
       "statusBadge": "HOÀN TẤT · HR 84",
       "statusColor": "green",
       "vitals": {
@@ -209,7 +214,7 @@
       "end": true,
       "success": false,
       "title": "Hồi sức thất bại — Cần xem lại phác đồ Xuất huyết nội",
-      "scene": "arrest",
+      "scene": "young_female_arrest",
       "statusBadge": "THẤT BẠI",
       "statusColor": "red",
       "vitals": {

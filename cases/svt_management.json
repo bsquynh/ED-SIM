@@ -6,13 +6,19 @@
   "description": "Người bệnh nữ 29 tuổi khỏe mạnh đột ngột hồi hộp, tim đập rất nhanh đều 196 l/p, phức bộ hẹp đều. Thực hành nghiệm pháp cường phế vị cải tiến, tiêm Adenosine đúng kỹ thuật và xử trí khi chuyển trạng thái không ổn định.",
   "difficulty": "Intermediate",
   "estimatedMinutes": 4,
-  "tags": ["ACLS", "SVT", "Adenosine", "Valsalva", "Cardioversion"],
+  "tags": [
+    "ACLS",
+    "SVT",
+    "Adenosine",
+    "Valsalva",
+    "Cardioversion"
+  ],
   "startNode": "start",
   "nodes": {
     "start": {
       "category": "Tầng 1 · Tiếp nhận",
       "title": "Nhịp nhanh phức bộ hẹp đều 196 l/p — Huyết động ổn định",
-      "scene": "bradycardia",
+      "scene": "young_female_distress",
       "statusBadge": "NHỊP NHANH ĐỀU",
       "statusColor": "amber",
       "vitals": {
@@ -72,7 +78,7 @@
     "svt_adenosine": {
       "category": "Tầng 2 · Thuốc đầu tay",
       "title": "Modified Valsalva chưa cắt cơn — Dùng thuốc đầu tay",
-      "scene": "pacing",
+      "scene": "young_female_distress",
       "statusBadge": "DÙNG THUỐC",
       "statusColor": "amber",
       "vitals": {
@@ -131,7 +137,7 @@
     "svt_second_dose": {
       "category": "Tầng 3 · Liều lặp lại",
       "title": "Liều Adenosine 6 mg chưa cắt hẳn cơn — Bước kế tiếp?",
-      "scene": "pacing",
+      "scene": "young_female_distress",
       "statusBadge": "CHƯA CẮT CƠN",
       "statusColor": "cyan",
       "vitals": {
@@ -191,7 +197,7 @@
     "svt_unstable": {
       "category": "Tầng 3b · Chuyển trạng thái không ổn định",
       "title": "Huyết động xấu đi — Đau ngực, choáng váng, HA tụt 76/48!",
-      "scene": "pacing",
+      "scene": "young_female_distress",
       "statusBadge": "TỤT HUYẾT ÁP",
       "statusColor": "red",
       "vitals": {
@@ -253,7 +259,7 @@
       "end": true,
       "success": true,
       "title": "Cắt cơn SVT thành công — Về nhịp xoang ổn định!",
-      "scene": "stable",
+      "scene": "young_female_stable",
       "statusBadge": "HOÀN TẤT · HR 76",
       "statusColor": "green",
       "vitals": {
@@ -270,7 +276,7 @@
       "end": true,
       "success": false,
       "title": "Biến chứng nặng — Cần xem lại phác đồ SVT",
-      "scene": "arrest",
+      "scene": "young_female_arrest",
       "statusBadge": "THẤT BẠI",
       "statusColor": "red",
       "vitals": {

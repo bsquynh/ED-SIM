@@ -6,13 +6,19 @@
   "description": "Người bệnh nữ 24 tuổi đái tháo đường type 1 bỏ tiêm Insulin 2 ngày, nôn nhiều, thở nhanh sâu, đường huyết 28.5 mmol/L, pH 7.08, ceton máu 5.2 mmol/L, K+ 3.1 mmol/L. Thực hành thứ tự vàng trong cấp cứu DKA.",
   "difficulty": "Advanced",
   "estimatedMinutes": 5,
-  "tags": ["Emergency", "DKA", "Endocrine", "Potassium", "Insulin"],
+  "tags": [
+    "Emergency",
+    "DKA",
+    "Endocrine",
+    "Potassium",
+    "Insulin"
+  ],
   "startNode": "start",
   "nodes": {
     "start": {
       "category": "Tầng 1 · Hồi sức dịch ban đầu",
       "title": "Toan ceton đái tháo đường nặng — Mất nước & thở Kussmaul",
-      "scene": "bradycardia",
+      "scene": "young_female_distress",
       "statusBadge": "TOAN CETON NẶNG",
       "statusColor": "amber",
       "vitals": {
@@ -71,7 +77,7 @@
     "dka_potassium_trap": {
       "category": "Tầng 2 · Bẫy Kali máu (< 3.3 mmol/L)",
       "title": "Kết quả điện giải về: K+ 3.1 mmol/L! Có bắt đầu Insulin ngay không?",
-      "scene": "pacing",
+      "scene": "young_female_distress",
       "statusBadge": "K+ 3.1 mmol/L",
       "statusColor": "red",
       "vitals": {
@@ -130,7 +136,7 @@
     "dka_hypok_arrest": {
       "category": "Tầng 2b · Biến chứng Code Blue",
       "title": "Biến chứng: Hạ Kali kịch phát gây Rung thất mất mạch!",
-      "scene": "arrest",
+      "scene": "young_female_arrest",
       "statusBadge": "RUNG THẤT · CPR",
       "statusColor": "red",
       "cprActive": true,
@@ -191,7 +197,7 @@
     "dka_insulin_glucose": {
       "category": "Tầng 3 · Chuyển tiếp Glucose & Đóng khoảng trống anion",
       "title": "Đường huyết hạ xuống 11.0 mmol/L nhưng pH vẫn 7.22, ceton vẫn cao!",
-      "scene": "pacing",
+      "scene": "young_female_distress",
       "statusBadge": "ĐIỀU CHỈNH INSULIN",
       "statusColor": "cyan",
       "vitals": {
@@ -251,7 +257,7 @@
       "end": true,
       "success": true,
       "title": "Xử trí thành công DKA — Hết toan ceton & an toàn!",
-      "scene": "stable",
+      "scene": "young_female_stable",
       "statusBadge": "HOÀN TẤT · HR 78",
       "statusColor": "green",
       "vitals": {
@@ -268,7 +274,7 @@
       "end": true,
       "success": false,
       "title": "Biến chứng nặng — Cần xem lại phác đồ DKA",
-      "scene": "arrest",
+      "scene": "young_female_arrest",
       "statusBadge": "THẤT BẠI",
       "statusColor": "red",
       "vitals": {

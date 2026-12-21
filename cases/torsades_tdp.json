@@ -6,13 +6,18 @@
   "description": "Người bệnh nữ 54 tuổi tiền sử tiêu chảy kéo dài và đang dùng kháng sinh nhóm macrolide, nhập cấp cứu vì hồi hộp, choáng váng, ngất thoáng qua. Thực hành nhận diện sóng xoắn đỉnh, dùng Magnesium sulfate, tránh thuốc kéo dài QT và đảo ngược khi mất mạch.",
   "difficulty": "Advanced",
   "estimatedMinutes": 5,
-  "tags": ["ACLS", "Torsades", "Long QT", "MgSO4"],
+  "tags": [
+    "ACLS",
+    "Torsades",
+    "Long QT",
+    "MgSO4"
+  ],
   "startNode": "start",
   "nodes": {
     "start": {
       "category": "Tầng 1 · Tiếp nhận",
       "title": "Cơn xoắn đỉnh có mạch — Huyết động còn tạm ổn",
-      "scene": "bradycardia",
+      "scene": "older_female_distress",
       "statusBadge": "XOẮN ĐỈNH",
       "statusColor": "amber",
       "vitals": {
@@ -71,7 +76,7 @@
     "amio_worsened_tdp": {
       "category": "Tầng 1b · Biến chứng do thuốc",
       "title": "Amiodarone làm QT dài thêm — Cơn xoắn đỉnh nặng lên, tụt áp!",
-      "scene": "arrest",
+      "scene": "older_female_arrest",
       "statusBadge": "TỤT ÁP NẶNG",
       "statusColor": "red",
       "vitals": {
@@ -131,7 +136,7 @@
     "post_mg_recurrent": {
       "category": "Tầng 2 · Diễn tiến sau MgSO4",
       "title": "Cơn tái phát mạnh hơn kèm tụt huyết áp nặng!",
-      "scene": "pacing",
+      "scene": "older_female_distress",
       "statusBadge": "TÁI PHÁT NẶNG",
       "statusColor": "red",
       "vitals": {
@@ -192,7 +197,7 @@
     "tdp_pulseless": {
       "category": "Tầng 2b · Code Blue",
       "title": "Biến chứng: Xoắn đỉnh thoái hóa thành ngưng tim mất mạch!",
-      "scene": "arrest",
+      "scene": "older_female_arrest",
       "statusBadge": "NGƯNG TIM · CPR",
       "statusColor": "red",
       "cprActive": true,
@@ -253,7 +258,7 @@
     "electrolyte_fix": {
       "category": "Tầng 3 · Dự phòng tái phát",
       "title": "Đã cắt cơn — Kết quả K+ 2.6 mmol/L, Mg2+ 1.1 mg/dL, QTc 560 ms",
-      "scene": "pacing",
+      "scene": "older_female_distress",
       "statusBadge": "ỔN ĐỊNH TẠM",
       "statusColor": "cyan",
       "vitals": {
@@ -313,7 +318,7 @@
       "end": true,
       "success": true,
       "title": "Kiểm soát hoàn toàn Xoắn đỉnh — Người bệnh an toàn!",
-      "scene": "stable",
+      "scene": "older_female_stable",
       "statusBadge": "HOÀN TẤT · HR 78",
       "statusColor": "green",
       "vitals": {
@@ -330,7 +335,7 @@
       "end": true,
       "success": false,
       "title": "Hồi sức thất bại — Cần xem lại phác đồ Xoắn đỉnh",
-      "scene": "arrest",
+      "scene": "older_female_arrest",
       "statusBadge": "THẤT BẠI",
       "statusColor": "red",
       "vitals": {

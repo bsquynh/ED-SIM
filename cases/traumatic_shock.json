@@ -6,13 +6,19 @@
   "description": "Người bệnh nam 26 tuổi tai nạn xe máy tốc độ cao, biến dạng khung chậu và đùi phải, da xanh tái, mạch 138 l/p, HA 72/44 mmHg. Thực hành hồi sức kiểm soát tổn thương (Damage Control Resuscitation).",
   "difficulty": "Advanced",
   "estimatedMinutes": 5,
-  "tags": ["Trauma", "Shock", "ATLS", "TXA", "MTP"],
+  "tags": [
+    "Trauma",
+    "Shock",
+    "ATLS",
+    "TXA",
+    "MTP"
+  ],
   "startNode": "start",
   "nodes": {
     "start": {
       "category": "Tầng 1 · Kiểm soát chảy máu & Đường truyền",
       "title": "Sốc mất máu độ III–IV sau tai nạn giao thông vỡ khung chậu",
-      "scene": "bradycardia",
+      "scene": "young_male_distress",
       "statusBadge": "SỐC MẤT MÁU",
       "statusColor": "red",
       "vitals": {
@@ -71,7 +77,7 @@
     "trauma_txa": {
       "category": "Tầng 2 · Thuốc chống tiêu sợi huyết & Huyết áp mục tiêu",
       "title": "Tai nạn xảy ra 45 phút trước — Hồi sức kiểm soát tổn thương",
-      "scene": "pacing",
+      "scene": "young_male_distress",
       "statusBadge": "HỒI SỨC MÁU",
       "statusColor": "amber",
       "vitals": {
@@ -130,7 +136,7 @@
     "trauma_arrest": {
       "category": "Tầng 2b · Biến chứng Code Blue",
       "title": "Biến chứng: Ngưng tim do mất máu khối lượng lớn!",
-      "scene": "arrest",
+      "scene": "young_male_arrest",
       "statusBadge": "NGƯNG TIM CHẤN THƯƠNG",
       "statusColor": "red",
       "cprActive": true,
@@ -191,7 +197,7 @@
     "trauma_definitive": {
       "category": "Tầng 3 · Cầm máu triệt để",
       "title": "Siêu âm eFAST âm tính ổ bụng — Chảy máu động mạch chậu",
-      "scene": "pacing",
+      "scene": "young_male_distress",
       "statusBadge": "CẦM MÁU TRIỆT ĐỂ",
       "statusColor": "cyan",
       "vitals": {
@@ -251,7 +257,7 @@
       "end": true,
       "success": true,
       "title": "Kiểm soát sốc chấn thương thành công — Người bệnh ổn định!",
-      "scene": "stable",
+      "scene": "young_male_stable",
       "statusBadge": "HOÀN TẤT · HR 86",
       "statusColor": "green",
       "vitals": {
@@ -268,7 +274,7 @@
       "end": true,
       "success": false,
       "title": "Hồi sức thất bại — Cần xem lại phác đồ Sốc chấn thương",
-      "scene": "arrest",
+      "scene": "young_male_arrest",
       "statusBadge": "THẤT BẠI",
       "statusColor": "red",
       "vitals": {

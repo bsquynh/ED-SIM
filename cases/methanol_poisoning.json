@@ -6,13 +6,18 @@
   "description": "Người bệnh nam 45 tuổi uống rượu không rõ nguồn gốc 18 giờ trước, nhập cấp cứu vì nhìn mờ như sương mù, thở nhanh sâu, pH 7.05, HCO3- 6 mmol/L, Anion Gap 32. Thực hành cấp cứu ngộ độc Methanol.",
   "difficulty": "Advanced",
   "estimatedMinutes": 5,
-  "tags": ["Toxicology", "Methanol", "Acidosis", "Dialysis"],
+  "tags": [
+    "Toxicology",
+    "Methanol",
+    "Acidosis",
+    "Dialysis"
+  ],
   "startNode": "start",
   "nodes": {
     "start": {
       "category": "Tầng 1 · Nhận diện & Chặn chuyển hóa độc chất",
       "title": "Toan chuyển hóa nặng + nhìn mờ sau uống rượu không rõ nguồn gốc",
-      "scene": "bradycardia",
+      "scene": "young_male_distress",
       "statusBadge": "NGỘ ĐỘC RƯỢU",
       "statusColor": "red",
       "vitals": {
@@ -71,7 +76,7 @@
     "methanol_dialysis": {
       "category": "Tầng 2 · Loại bỏ độc chất triệt để",
       "title": "Người bệnh có tổn thương thị giác + pH 7.05 nặng — Bước sống còn tiếp theo?",
-      "scene": "pacing",
+      "scene": "young_male_distress",
       "statusBadge": "CHỈ ĐỊNH LỌC MÁU",
       "statusColor": "red",
       "vitals": {
@@ -131,7 +136,7 @@
       "end": true,
       "success": true,
       "title": "Giải độc & Lọc máu thành công — Cứu sống người bệnh & thị lực!",
-      "scene": "stable",
+      "scene": "young_male_stable",
       "statusBadge": "HOÀN TẤT · HR 82",
       "statusColor": "green",
       "vitals": {
@@ -148,7 +153,7 @@
       "end": true,
       "success": false,
       "title": "Biến chứng nặng — Cần xem lại phác đồ Ngộ độc Methanol",
-      "scene": "arrest",
+      "scene": "young_male_arrest",
       "statusBadge": "THẤT BẠI",
       "statusColor": "red",
       "vitals": {
