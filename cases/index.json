@@ -111,6 +111,14 @@
       "subtitle": "Suy thận cấp · Lactate 16.5 · Lọc máu cấp cứu",
       "difficulty": "Advanced",
       "tags": ["Toxicology", "Metformin", "Lactic Acidosis", "Dialysis"]
+    },
+    {
+      "id": "hs_troponin_nsteacs",
+      "file": "hs_troponin_nsteacs.json",
+      "title": "Troponin Siêu Nhạy (hs-Troponin) & NSTE-ACS",
+      "subtitle": "AvoidingED Bài 55 · Ngưỡng theo giới · Giá trị Delta 2 giờ",
+      "difficulty": "Advanced",
+      "tags": ["Cardiology", "AvoidingED-55", "hs-Troponin", "NSTE-ACS"]
     }
   ]
 }

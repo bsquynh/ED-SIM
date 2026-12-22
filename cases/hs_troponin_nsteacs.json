@@ -1,0 +1,286 @@
+{
+  "id": "hs_troponin_nsteacs",
+  "version": "1.0.0",
+  "title": "Troponin Siêu Nhạy (hs-Troponin) — Bẫy Ngưỡng Theo Giới & Giá Trị Delta",
+  "subtitle": "AvoidingED Bài 55 · Đơn vị ng/L · Bách phân vị 99 ở nữ · Delta 2–3 giờ & NSTE-ACS",
+  "description": "Dựa theo Bài 55 (Section IV - Cardiology, Avoiding Common Errors in the Emergency Department): Người bệnh nữ 58 tuổi đau tức ngực trái 2 giờ, ECG ban đầu chưa ST chênh lên, hs-Troponin I là 22 ng/L. Thực hành nhận diện ngưỡng bách phân vị 99 thấp hơn ở nữ giới, sử dụng giá trị delta 2–3 giờ và đánh giá có cấu trúc NSTE-ACS.",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 5,
+  "tags": ["Cardiology", "AvoidingED-55", "hs-Troponin", "NSTE-ACS", "Delta"],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "category": "Tầng 1 · Bẫy ngưỡng theo giới & đơn vị ng/L",
+      "title": "hs-Troponin I 22 ng/L ở người bệnh nữ đau ngực — Bình thường hay bất thường?",
+      "scene": "older_female_distress",
+      "statusBadge": "ĐAU NGỰC CẤP",
+      "statusColor": "amber",
+      "vitals": {
+        "hr": 88,
+        "bp": "138/84",
+        "spo2": 97,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang 88 bpm · Chưa ST chênh lên rõ",
+        "pacer": null
+      },
+      "clinicalText": "Nữ 58 tuổi đau tức ngực trái 2 giờ, điện tâm đồ chưa ST chênh lên, hs-Troponin I là 22 ng/L. Bước tiếp theo?",
+      "prompt": "Người bệnh nữ 58 tuổi đau nặng ngực trái 2 giờ, ECG chưa ST chênh lên, hs-Troponin I ban đầu 22 ng/L. Nhận định và bước tiếp theo?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa lập kế hoạch delta",
+        "tag": "suboptimal",
+        "points": -10,
+        "next": "delta_rise_nsteacs",
+        "feedback": "Cần lưu ý ngưỡng bách phân vị 99 ở nữ thấp hơn nam và lặp lại hs-Troponin sau 2–3 giờ để tính giá trị delta."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Nhận diện 22 ng/L đã vượt ngưỡng bách phân vị 99 ở nữ, theo dõi có cấu trúc và lặp hs-Troponin sau 2 giờ tính delta",
+          "tag": "optimal",
+          "points": 25,
+          "next": "delta_rise_nsteacs",
+          "feedback": "Chuẩn Bài 55! hs-Troponin đo bằng đơn vị ng/L và ngưỡng bách phân vị 99 ở nữ thấp hơn nam (ví dụ ~15–16 ng/L so với ~34 ng/L ở nam). Một giá trị delta 2–3 giờ giúp xác định hoặc loại trừ thiếu máu cơ tim sớm."
+        },
+        {
+          "id": "B",
+          "label": "Đợi đủ 6–12 giờ làm 3 lần troponin quy ước mới đánh giá tiếp",
+          "tag": "suboptimal",
+          "points": -10,
+          "next": "delta_rise_nsteacs",
+          "feedback": "Ưu điểm lớn của hs-Troponin là chỉ cần 1 giá trị delta sau 2–3 giờ thay cho làm troponin nhiều lần kéo dài 6–12 giờ, giúp rút ngắn thời gian lưu cấp cứu."
+        },
+        {
+          "id": "C",
+          "label": "Áp ngưỡng nam giới (34 ng/L), kết luận bình thường và cho người bệnh xuất viện ngay",
+          "tag": "critical",
+          "points": -30,
+          "next": "missed_mi_arrest",
+          "feedback": "Sai lầm kinh điển! Bỏ quên sự khác biệt ngưỡng theo giới làm bỏ sót hội chứng vành cấp ở nữ — người bệnh đột ngột ngã gục ngay khi chuẩn bị rời viện!"
+        },
+        {
+          "id": "D",
+          "label": "Bỏ qua con số 22 ng/L vì nghĩ quá nhỏ, chỉ kê thuốc dạ dày cho về",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "hs-Troponin tính bằng ng/L (nhạy gấp 10–100 lần xét nghiệm cũ). Bỏ sót giá trị vượt bách phân vị 99 trên người bệnh đau ngực dẫn đến đột tử ngoài viện!"
+        }
+      ]
+    },
+    "delta_rise_nsteacs": {
+      "category": "Tầng 2 · Đánh giá giá trị Delta (2 giờ)",
+      "title": "hs-Troponin I sau 2 giờ tăng vọt từ 22 ng/L lên 98 ng/L!",
+      "scene": "older_female_distress",
+      "statusBadge": "DELTA TĂNG RÕ",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 104,
+        "bp": "132/82",
+        "spo2": 96,
+        "ecg": "sinus_tachy",
+        "ecgLabel": "Nhịp xoang nhanh 104 bpm · Tổn thương cơ tim cấp",
+        "pacer": null
+      },
+      "clinicalText": "Sau 2 giờ, người bệnh vẫn tức ngực nhẹ, hs-Troponin I tăng từ 22 lên 98 ng/L. Chẩn đoán và xử trí?",
+      "prompt": "Giá trị delta sau 2 giờ tăng rõ rệt (22 → 98 ng/L) kèm triệu chứng đau ngực thiếu máu. Hướng xử trí chuẩn?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa khởi trị NSTE-ACS",
+        "tag": "critical",
+        "points": -20,
+        "next": "missed_mi_arrest",
+        "feedback": "Trì hoãn xử trí NSTE-ACS khi động học troponin tăng nhanh làm nguy cơ loạn nhịp thất tăng cao!"
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Chẩn đoán NMCT cấp Type 1 (NSTE-ACS): khởi trị kháng kết tập tiểu cầu, kháng đông, siêu âm tim & hội chẩn can thiệp mạch vành",
+          "tag": "optimal",
+          "points": 25,
+          "next": "nsteacs_strategy",
+          "feedback": "Chính xác! Theo Định nghĩa toàn cầu lần 4 (ESC 2018), tổn thương cơ tim cấp (tăng/giảm troponin > bách phân vị 99) kèm bằng chứng thiếu máu cơ tim xác định NMCT cấp Type 1 — cần điều trị NSTE-ACS có cấu trúc."
+        },
+        {
+          "id": "B",
+          "label": "Nghĩ chỉ là tăng troponin nhẹ không đặc hiệu, tiếp tục theo dõi không dùng thuốc chống huyết khối",
+          "tag": "critical",
+          "points": -25,
+          "next": "missed_mi_arrest",
+          "feedback": "Động học tăng rõ rệt (delta +76 ng/L) kèm đau ngực là NMCT cấp Type 1 thật sự — trì hoãn điều trị dẫn đến biến chứng rung thất!"
+        },
+        {
+          "id": "C",
+          "label": "Tiêm thuốc tiêu sợi huyết tĩnh mạch khẩn cấp ngay lập tức",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Chống chỉ định! Tiêu sợi huyết không dùng cho NSTE-ACS (không có ST chênh lên) vì không giảm tử vong mà tăng nguy cơ xuất huyết nội sọ."
+        },
+        {
+          "id": "D",
+          "label": "Cho xuất viện hẹn khám ngoại trú tuần sau vì điện tâm đồ không có ST chênh lên",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "NSTE-ACS có động học troponin tăng mạnh có nguy cơ tử vong và tái nhồi máu rất cao nếu cho về!"
+        }
+      ]
+    },
+    "missed_mi_arrest": {
+      "category": "Tầng 2b · Biến chứng Code Blue",
+      "title": "Biến chứng: Tắc mạch vành tiến triển gây Rung thất mất mạch!",
+      "scene": "older_female_arrest",
+      "statusBadge": "RUNG THẤT · CPR",
+      "statusColor": "red",
+      "cprActive": true,
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 64,
+        "ecg": "vf",
+        "ecgLabel": "Rung thất do thiếu máu cơ tim cấp",
+        "pacer": null
+      },
+      "clinicalText": "Người bệnh đột ngột đau ngực dữ dội, mất ý thức, ngưng thở, mất mạch cảnh! Đảo ngược ngay!",
+      "prompt": "Người bệnh đột ngột rơi vào rung thất mất mạch do thiếu máu cơ tim cấp bị bỏ sót. Thao tác cứu nguy?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa phá rung",
+        "tag": "critical",
+        "points": -30,
+        "next": "outcome_failed",
+        "feedback": "Chậm phá rung trong rung thất khiến hồi sức thất bại."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Phá rung không đồng bộ (Defib 200J) + CPR chất lượng cao ngay lập tức",
+          "tag": "optimal",
+          "points": 25,
+          "next": "nsteacs_strategy",
+          "shock": true,
+          "feedback": "Đảo ngược thành công! Phá rung kịp thời kết hợp CPR đã tái lập tuần hoàn (ROSC) để tiếp tục xử trí NSTE-ACS!"
+        },
+        {
+          "id": "B",
+          "label": "Bật chế độ sốc điện đồng bộ (SYNC 100J)",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "shock": true,
+          "feedback": "Chế độ đồng bộ không tìm được sóng R trên nền rung thất nên không phóng xung!"
+        },
+        {
+          "id": "C",
+          "label": "Chỉ tiêm Atropine 1 mg IV và bóp bóng",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Atropine không có tác dụng trong rung thất."
+        },
+        {
+          "id": "D",
+          "label": "Đợi làm thêm mẫu hs-Troponin lần 3 rồi mới xử trí",
+          "tag": "critical",
+          "points": -30,
+          "next": "outcome_failed",
+          "feedback": "Người bệnh đang ngưng tim cần phá rung và CPR ngay!"
+        }
+      ]
+    },
+    "nsteacs_strategy": {
+      "category": "Tầng 3 · Nguyên tắc thực hành hs-Troponin",
+      "title": "Ổn định sau khởi trị — Áp dụng hs-Troponin hiệu quả cao, nguy cơ thấp",
+      "scene": "older_female_distress",
+      "statusBadge": "PHÂN TẦNG NGUY CƠ",
+      "statusColor": "cyan",
+      "vitals": {
+        "hr": 84,
+        "bp": "122/76",
+        "spo2": 98,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang đều 84 bpm · Huyết động ổn định",
+        "pacer": null
+      },
+      "clinicalText": "Người bệnh giảm đau ngực, huyết động ổn định. Nguyên tắc đúng khi diễn giải hs-Troponin tại cấp cứu?",
+      "prompt": "Để tối ưu hóa hiệu quả và tránh lạm dụng thủ thuật khi triển khai hs-Troponin tại cấp cứu, nguyên tắc nào đúng?",
+      "timerSec": 10,
+      "timeoutChoice": {
+        "label": "Hết giờ chưa chốt nguyên tắc",
+        "tag": "suboptimal",
+        "points": -5,
+        "next": "outcome_saved",
+        "feedback": "Luôn diễn giải hs-Troponin theo bối cảnh lâm sàng, ngưỡng giới tính và giá trị delta 2–3 giờ theo phác đồ cấu trúc AHA/ESC."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Diễn giải theo bối cảnh lâm sàng + ngưỡng 99th theo giới + delta 2–3 giờ để phân biệt NMCT Type 1 với tổn thương không do thiếu máu",
+          "tag": "optimal",
+          "points": 25,
+          "next": "outcome_saved",
+          "feedback": "Hoàn hảo! Cách tiếp cận có cấu trúc (AHA/ESC) giúp giảm chụp mạch vành xâm lấn không cần thiết ở nhóm nguy cơ thấp/không do thiếu máu, đồng thời tăng siêu âm tim và xử trí kịp nhóm NSTE-ACS thật sự!"
+        },
+        {
+          "id": "B",
+          "label": "Mọi trường hợp hs-Troponin tăng nhẹ (kể cả viêm cơ tim, suy tim phải) đều phải chụp mạch vành xâm lấn khẩn",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Sai nguyên tắc Bài 55! Tăng hs-Troponin trong bối cảnh không do thiếu máu (viêm cơ tim, căng thất phải, viêm nội tâm mạc) cần diễn giải đúng lý do chỉ định, tránh lạm dụng can thiệp xâm lấn!"
+        },
+        {
+          "id": "C",
+          "label": "Dùng chung một ngưỡng bách phân vị 99 duy nhất cho cả nam và nữ",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Ngưỡng bách phân vị 99 của nữ luôn thấp hơn nam — dùng chung ngưỡng nam làm bỏ sót NMCT ở nữ giới."
+        },
+        {
+          "id": "D",
+          "label": "Không cần tính delta, chỉ cần 1 xét nghiệm duy nhất ở bất kỳ thời điểm nào",
+          "tag": "critical",
+          "points": -25,
+          "next": "outcome_failed",
+          "feedback": "Trừ khi dưới ngưỡng phát hiện (LOD) đủ thời gian quy định, giá trị delta 2–3 giờ là cốt lõi để nhận diện tổn thương cơ tim cấp."
+        }
+      ]
+    },
+    "outcome_saved": {
+      "end": true,
+      "success": true,
+      "title": "Vận dụng xuất sắc hs-Troponin — Người bệnh NSTE-ACS an toàn!",
+      "scene": "older_female_stable",
+      "statusBadge": "HOÀN TẤT · HR 76",
+      "statusColor": "green",
+      "vitals": {
+        "hr": 76,
+        "bp": "120/74",
+        "spo2": 99,
+        "ecg": "sinus_normal",
+        "ecgLabel": "Nhịp xoang đều 76 bpm ổn định",
+        "pacer": null
+      },
+      "summary": "Bạn đã tránh được toàn bộ các lỗi kinh điển của Bài 55 (AvoidingED): nhận diện đơn vị ng/L, áp dụng ngưỡng bách phân vị 99 riêng cho nữ giới, sử dụng giá trị delta 2 giờ và xử trí NSTE-ACS có cấu trúc!"
+    },
+    "outcome_failed": {
+      "end": true,
+      "success": false,
+      "title": "Xử trí chưa đạt — Cần ôn lại Bài 55 (hs-Troponin)",
+      "scene": "older_female_arrest",
+      "statusBadge": "THẤT BẠI",
+      "statusColor": "red",
+      "vitals": {
+        "hr": 0,
+        "bp": "--/--",
+        "spo2": 0,
+        "ecg": "asystole",
+        "ecgLabel": "Đường đẳng điện kéo dài",
+        "pacer": null
+      },
+      "summary": "Sai lầm khi diễn giải ngưỡng theo giới, bỏ qua giá trị delta 2–3 giờ hoặc xử trí sai NSTE-ACS đã dẫn đến biến chứng nặng."
+    }
+  }
+}

@@ -63,5 +63,9 @@
   "traumatic_shock/trauma_definitive": "115292e4eeff",
   "hhs_crisis/hhs_insulin": "1b2c2e65a8de",
   "dka_crisis/dka_potassium_trap": "fd78a94da8a2",
-  "metformin_mala/start": "c1a2723e4a8a"
+  "metformin_mala/start": "c1a2723e4a8a",
+  "hs_troponin_nsteacs/delta_rise_nsteacs": "80f987d77139",
+  "hs_troponin_nsteacs/missed_mi_arrest": "d9497631c7c7",
+  "hs_troponin_nsteacs/nsteacs_strategy": "3bb15018a2cb",
+  "hs_troponin_nsteacs/start": "6a2199cc3cd0"
 }
